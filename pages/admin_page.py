@@ -13,6 +13,7 @@ class AdminPage:
         #####################################################################################################################
         # User Management section identifiers
         #####################################################################################################################
+        self.admin_user_management_system_users_label = page.locator("//h5[contains(.,'System Users')]")
         self.search_button = page.get_by_role("button", name="Search")
         self.username_field = page.get_by_role("textbox").nth(1)
         self.reset_button = page.locator("xpath=//button[@type='button'][contains(.,'Reset')]")
