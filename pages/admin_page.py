@@ -14,6 +14,7 @@ class AdminPage:
         # User Management section identifiers
         #####################################################################################################################
         self.admin_user_management_system_users_label = page.locator("//h5[contains(.,'System Users')]")
+        # Search user
         self.search_button = page.get_by_role("button", name="Search")
         self.username_field = page.get_by_role("textbox").nth(1)
         self.reset_button = page.locator("xpath=//button[@type='button'][contains(.,'Reset')]")
@@ -22,13 +23,21 @@ class AdminPage:
         self.employee_name_field = page.get_by_role("textbox", name="Type for hints...")
         self.status_dropdown = page.get_by_text("Status-- Select --")
         self.enabled_option = page.get_by_role("option", name="Enabled")
+        self.search_user_result_found = page.locator("xpath=//span[contains(., 'Record Found') or contains(., 'Records Found')]")
+        self.steve_smith_user_found = page.get_by_role("table").get_by_text("Steve Smith")
+        # Add User
         self.add_button = page.locator("//button[contains(.,'Add')]")
+        self.admin_user_management_add_user_header = page.locator("//h6[contains(.,'Add User')]")
         self.user_role_dropdown = page.locator("(//div[@class='oxd-select-text-input'][contains(.,'-- Select --')])[1]")
         self.employee_name_field_suggestion = page.get_by_text("FName Mname LName")
         self.create_username_field = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div/form/div[1]/div/div[4]/div/div[2]/input")
         self.create_password_field = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div/form/div[2]/div/div[1]/div/div[2]/input")
         self.confirm_create_password_field = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div/form/div[2]/div/div[2]/div/div[2]/input")
         self.save_button = page.get_by_role("button", name="Save")
+        self.admin_new_user_successfully_saved_message = page.locator("xpath=//p[contains(.,'Successfully Saved')]")
+        # Delete User
+        self.admin_user_successfully_deleted_message = page.locator("xpath=//p[contains(.,'Successfully Deleted')]")
+        self.admin_user_delete_prompt = page.get_by_text("Are you Sure?")
         self.delete_button = page.get_by_role("button", name=" Yes, Delete")
         self.user_records = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div[2]/div[2]/div/span")
         # Bulk Delete

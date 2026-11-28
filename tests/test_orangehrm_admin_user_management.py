@@ -1,5 +1,5 @@
 '''
-(11/6) - 13 Tests
+(11/28) - 14 Tests
 PREREQUISITES:
 An employee 'Smith Smith (steve.smith)' exists
 '''
@@ -125,17 +125,17 @@ def test_AdminSectionUserManagementUserCleanup(shared_page):
     print("Will click on admin option on the menu")
     admin_page.click_admin_menu()
     print("Clicked on admin option on the menu - will verify the System Users header")
-    expect(shared_page.get_by_role("heading", name="System Users")).to_be_visible(timeout=25000)
+    expect(admin_page.admin_user_management_system_users_label).to_be_visible(timeout=25000)
     print("Verified the System Users header - will click on the Trash Bin icon of the to be deleted item")
     try:
         admin_page.click_trashbin_of_tobedeleted_item("steve.smith")
         print("Clicked on the trashbin - will confirm that the Are you sure? pop-up is displayed")
-        expect(shared_page.get_by_text("Are you Sure?")).to_be_visible(timeout=25000)
-        expect(shared_page.get_by_role("button", name=" Yes, Delete")).to_be_visible(timeout=25000)
+        expect(admin_page.admin_user_delete_prompt).to_be_visible(timeout=30000)
+        expect(admin_page.delete_button).to_be_visible(timeout=30000)
         print("Are you Sure? pop-up was displayed - will click on the Delete button")
         admin_page.click_delete_button()
         print("Clicked on the Delete button")
-        expect(shared_page.get_by_text("Successfully Deleted")).to_be_visible(timeout=25000)
+        expect(admin_page.admin_user_successfully_deleted_message).to_be_visible(timeout=30000)
         print("Verified that the Successfully Deleted toast message was displayed")
     except:
         print("User was NOT deleted - most likely it was already deleted")
@@ -147,16 +147,16 @@ def test_CreateEmployeeForUserManagementUseCases(shared_page):
     try:
         pim_page.click_pim_menu()
         print("First try - Clicked PIM menu option")
-        expect(shared_page.get_by_role("heading", name="Employee Information"))
+        expect(pim_page.pim_employee_information_header).to_be_visible(timeout=30000)
         print("First try - Verified Employee Information header - will now click on the Add button")
     except:
         print("2nd try - Will go tot he PIM landing page via URL instead")
         shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewEmployeeList", timeout=35000)
-        expect(shared_page.get_by_role("heading", name="Employee Information"))
+        expect(pim_page.pim_employee_information_header).to_be_visible(timeout=30000)
         print("2nd try - Verified Employee Information header - will now click on the Add button")
     pim_page.click_pim_employee_list_add_employee_button()
     print("Clicked on Add button - will verify the Add Employee header")
-    expect(shared_page.get_by_role("heading", name="Add Employee")).to_be_visible(timeout=25000)
+    expect(pim_page.pim_add_employee_header).to_be_visible(timeout=30000)
     print("Verified Add Employee header - will enter the First Name")
     pim_page.click_pim_employee_add_employee_first_name_field()
     pim_page.enter_pim_employee_add_employee_first_name_field_value("Steve")
@@ -169,7 +169,7 @@ def test_CreateEmployeeForUserManagementUseCases(shared_page):
     print("Entered the employee id, will click on the Save button")
     try:
         pim_page.click_pim_employee_add_employee_save_button()
-        expect(shared_page.get_by_text("Successfully Saved")).to_be_visible(timeout=25000)
+        expect(pim_page.pim_employee_add_employee_successfully_saved_message).to_be_visible(timeout=30000)
         print("User was successfully created")
     except:
         print("User was NOT created - most likely it already exists")
@@ -184,25 +184,26 @@ def test_AccessAdminSection(shared_page):
         print("1st try - Will click on admin option on the menu")
         admin_page.click_admin_menu()
         print("1st try - Clicked on admin option on the menu")
-        expect(shared_page.get_by_role("heading", name="System Users")).to_be_visible(timeout=25000)
+        expect(admin_page.admin_user_management_system_users_label).to_be_visible(timeout=30000)
         print("1st try - Verified System Users heading is visible on the admin page")
     except:
         print("2nd try - will go to Admin section via URL")
         shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewSystemUsers", timeout=35000)
         print("2nd try - accessed the Admin section via URL")
-        expect(shared_page.get_by_role("heading", name="System Users")).to_be_visible(timeout=25000)
+        expect(admin_page.admin_user_management_system_users_label).to_be_visible(timeout=30000)
         print("2nd try - Verified System Users heading is visible on the admin page")
     print("Ended test_AccessAdminSection transaction")
 
 def test_AdminSectionUserManagementAddUser(shared_page):
     print("\nStarting test_AdminSectionUserManagementAddUser transaction")
     admin_page = AdminPage(shared_page)
-    print("Will click on admin option on the menu")
+    print("Will click on admin option on the menu - will verify the System Users header")
     admin_page.click_admin_menu()
-    print("Clicked on the admin option - will click on the Add button")
+    expect(admin_page.admin_user_management_system_users_label).to_be_visible(timeout=30000)
+    print("Clicked on the admin option and verified the System Users header - will click on the Add button")
     admin_page.click_add_button()
     print("Clicked on the Add button")
-    expect(shared_page.get_by_role("heading", name="Add User")).to_be_visible(timeout=25000)
+    expect(admin_page.admin_user_management_add_user_header).to_be_visible(timeout=30000)
     print("Verified that we're on the Add User page")
     print("Will click on the user role dropdown")
     admin_page.click_user_role_dropdown()
@@ -239,7 +240,7 @@ def test_AdminSectionUserManagementAddUser(shared_page):
         print("2nd attempt - Entered password for the 2nd time will click on Save button")
     admin_page.click_save_button()
     print("Clicked on the Save button")
-    expect(shared_page.get_by_text("Successfully Saved")).to_be_visible(timeout=25000)
+    expect(admin_page.admin_new_user_successfully_saved_message).to_be_visible(timeout=30000)
     print("Verified Successfully Saved toast message")
     print("\nEnded test_AdminSectionUserManagementAddUser transaction")
 
@@ -254,8 +255,8 @@ def test_AdminSectionUserManagementSearchByUsername(shared_page):
     print("Will click on search button")
     admin_page.click_search_button()
     print("Clicked on search button")
-    shared_page.wait_for_selector("//span[contains(.,'Record Found')] | //span[contains(.,'Records Found')]")
-    shared_page.get_by_role("table").get_by_text("Steve Smith")
+    expect(admin_page.search_user_result_found).to_be_visible(timeout=30000)
+    expect(admin_page.steve_smith_user_found).to_be_visible(timeout=30000)
     print("Verified that the username 'steve.smith' is visible in the search results")
     print("Ended test_AdminSectionUserManagementSearchByUsername transaction")
 
@@ -273,8 +274,8 @@ def test_AdminSectionUserManagementSearchByUserRole(shared_page):
     print("Will click on search button")
     admin_page.click_search_button()
     print("Clicked on search button")
-    shared_page.wait_for_selector("//span[contains(.,'Record Found')] | //span[contains(.,'Records Found')]")
-    shared_page.get_by_role("table").get_by_text("Steve Smith")
+    expect(admin_page.search_user_result_found).to_be_visible(timeout=30000)
+    expect(admin_page.steve_smith_user_found).to_be_visible(timeout=30000)
     print("Verified that the user with role 'Admin' is visible in the search results")
     print("Ended test_AdminSectionUserManagementSearchByUserRole transaction")
 
@@ -291,8 +292,8 @@ def test_AdminSectionUserManagementSearchByEmployeeName(shared_page):
         admin_page.enter_employee_name("Steve Smith")
         print("First try - Entered employee name (Steve Smith) in the search field")
         print("First try - Clicked on employee name that was populated in the search field")
-        shared_page.wait_for_selector("//span[contains(.,'Record Found')] | //span[contains(.,'Records Found')]")
-        expect(shared_page.get_by_role("cell", name="Steve Smith").first).to_be_visible(timeout=30000)
+        expect(admin_page.search_user_result_found).to_be_visible(timeout=30000)
+        expect(admin_page.steve_smith_user_found.first).to_be_visible(timeout=30000)
         print("Verified that the employee with name 'Steve Smith' is visible in the search results")
     except:
         print("2nd try = will click on the reset button")
@@ -305,8 +306,8 @@ def test_AdminSectionUserManagementSearchByEmployeeName(shared_page):
         admin_page.enter_employee_name("Steve Smith")
         print("2nd try - Entered employee name (Steve Smith) in the search field")
         print("2nd try - Clicked on employee name that was populated in the search field")
-        shared_page.wait_for_selector("//span[contains(.,'Record Found')] | //span[contains(.,'Records Found')]")
-        expect(shared_page.get_by_role("cell", name="Steve Smith").first).to_be_visible(timeout=30000)
+        expect(admin_page.search_user_result_found).to_be_visible(timeout=30000)
+        expect(admin_page.steve_smith_user_found.first).to_be_visible(timeout=30000)
         print("2nd try - Verified that the employee with name 'Steve Smith' is visible in the search results")
     print("Ended test_AdminSectionUserManagementSearchByEmployeeName transaction")
 
@@ -324,7 +325,7 @@ def test_AdminSectionUserManagementSearchByStatus(shared_page):
     print("Will click on search button")
     admin_page.click_search_button()
     print("Clicked on search button")
-    shared_page.wait_for_selector("//span[contains(.,'Record Found')] | //span[contains(.,'Records Found')]")
+    expect(admin_page.search_user_result_found).to_be_visible(timeout=30000)
     print("Verified that the user with status 'Enabled' is visible in the search results")
     print("Ended test_AdminSectionUserManagementSearchByStatus transaction")
 
@@ -338,21 +339,22 @@ def test_AdminSectionUserManagementDeleteUser(shared_page):
     print("Verified the System Users header - will click on the Trash Bin icon of the to be deleted item")
     admin_page.click_trashbin_of_tobedeleted_item("steve.smith")
     print("Clicked on the trashbin - will confirm that the Are you sure? pop-up is displayed")
-    expect(shared_page.get_by_text("Are you Sure?")).to_be_visible(timeout=25000)
-    expect(shared_page.get_by_role("button", name=" Yes, Delete")).to_be_visible(timeout=25000)
+    expect(admin_page.admin_user_delete_prompt).to_be_visible(timeout=30000)
+    expect(admin_page.delete_button).to_be_visible(timeout=30000)
     print("Are you Sure? pop-up was displayed - will click on the Delete button")
     admin_page.click_delete_button()
     print("Clicked on the Delete button")
-    expect(shared_page.get_by_text("Successfully Deleted")).to_be_visible(timeout=25000)
+    expect(admin_page.admin_user_successfully_deleted_message).to_be_visible(timeout=30000)
     print("Verified that the Successfully Deleted toast message was displayed")
     print("\nEnded test_AdminSectionUserManagementDeleteUser transaction")
 
 def test_Logout(shared_page):
     print("\nStarting test_Logout transaction")
     logout_page = LogoutPage(shared_page)
+    login_page = LoginPage(shared_page)
     print("Will click on logout option on the menu")
     logout_page.click_logout()
     print("Clicked on logout option on the menu")
-    expect(shared_page.get_by_role("button", name="Login")).to_be_visible(timeout=25000)
+    expect(login_page.login_submit_button).to_be_visible(timeout=30000)
     print("Verified Login button is visible on the login page after logout")
     print("Ended test_Logout transaction")

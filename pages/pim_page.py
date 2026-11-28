@@ -8,6 +8,7 @@ class PIMPage:
         self.pim_menu = page.locator("xpath=//span[@class='oxd-text oxd-text--span oxd-main-menu-item--name'][contains(.,'PIM')]")
 
         # Employee List / Add Employee
+        self.pim_add_employee_header = page.locator("xpath=//h6[contains(.,'Add Employee')]")
         self.pim_employee_list_add_button = page.locator("xpath=//button[@type='button'][contains(.,'Add')]")
         self.pim_employee_add_employee_first_name_field = page.locator("xpath=//input[@placeholder='First Name']")
         self.pim_employee_add_employee_middle_name_field = page.locator("xpath=//input[@placeholder='Middle Name']")
@@ -38,6 +39,7 @@ class PIMPage:
         self.pim_employee_edit_employee_successfully_saved_message = page.locator("xpath=//p[contains(.,'Successfully Saved')]")
 
         # Employee List / Search Employee
+        self.pim_employee_information_header = page.locator("xpath=//h5[contains(.,'Employee Information')]")
         self.pim_employee_list_employee_name_field = page.get_by_role("textbox", name="Type for hints...").first
         self.pim_employee_list_employee_search_button = page.get_by_role("button", name="Search")
         self.pim_employee_list_reset_button = page.get_by_role("button", name="Reset")
