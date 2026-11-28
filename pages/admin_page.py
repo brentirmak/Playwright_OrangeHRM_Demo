@@ -191,6 +191,7 @@ class AdminPage:
         self.memberships_submenu = page.get_by_role("menuitem", name="Memberships")
 
         # Skills
+        self.qualifications_skills_header = page.locator("xpath=//h6[contains(.,'Skills')]")
         self.qualifications_skills_add_button = page.locator("xpath=//button[@type='button'][contains(.,'Add')]")
         self.qualifications_add_skill_header = page.locator("xpath=//h6[@class='oxd-text oxd-text--h6 orangehrm-main-title'][contains(.,'Add Skill')]")
         self.qualifications_add_skill_name_field = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div/form/div[1]/div/div[2]/input")
@@ -200,6 +201,7 @@ class AdminPage:
         self.qualifications_successfully_deleted_message = page.locator("xpath=//p[contains(.,'Successfully Deleted')]")
 
         # Education
+        self.qualifications_education_header = page.locator("xpath=//h6[contains(.,'Education')]")
         self.qualifications_education_add_button = page.locator("xpath=//button[@type='button'][contains(.,'Add')]")
         self.qualifications_add_education_header = page.locator("xpath=//h6[@class='oxd-text oxd-text--h6 orangehrm-main-title'][contains(.,'Add Education')]")
         self.qualifications_add_education_level_field = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div/form/div[1]/div/div[2]/input")
@@ -208,13 +210,20 @@ class AdminPage:
         self.qualifications_education_successfully_deleted_message = page.locator("xpath=//p[contains(.,'Successfully Deleted')]")
 
         # Licenses
+        self.qualifications_licenses_header = page.locator("xpath=//h6[contains(.,'Licenses')]")
         self.qualifications_licenses_add_button = page.locator("xpath=//button[@type='button'][contains(.,'Add')]")
         self.qualifications_add_license_header = page.locator("xpath=//h6[@class='oxd-text oxd-text--h6 orangehrm-main-title'][contains(.,'Add License')]")
         self.qualifications_add_license_name_field = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div/form/div[1]/div/div[2]/input")
         self.qualifications_add_license_save_button = page.locator("xpath=//button[@type='submit'][contains(.,'Save')]")
         self.qualifications_license_successfully_added_message = page.locator("xpath=//p[contains(.,'Successfully Saved')]")
         self.qualifications_license_successfully_deleted_message = page.locator("xpath=//p[contains(.,'Successfully Deleted')]")
-                                                                            
+
+        # Languages
+        self.qualifications_languages_header = page.locator("xpath=//h6[contains(.,'Languages')]")
+
+        # Memberships
+        self.qualifications_memberships_header = page.locator("xpath=//h6[contains(.,'Memberships')]")
+
         #####################################################################################################################
         # Nationalities/Corporate Branding section
         #####################################################################################################################

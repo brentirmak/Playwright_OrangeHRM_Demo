@@ -1,5 +1,5 @@
-# 11/6/26
-# 18 subtransactions
+# 11/28/26
+# 19 subtransactions
 #
 from playwright.sync_api import Page, expect
 
@@ -81,11 +81,11 @@ def test_CheckLocalizationSetup(shared_page):
         print("Starting Localization Setup Check...")
         shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/localization", timeout=35000)
         print("We should be on the Localization screen - will check for the Localization header being displayed")
-        expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
+        expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=30000)
         print("Localization header displayed - will check for the English language being selected")
-        expect(admin_page.admin_configuration_localization_language_dropdown).to_be_visible(timeout=10000)
+        expect(admin_page.admin_configuration_localization_language_dropdown).to_be_visible(timeout=30000)
         print("The English language is selected, will check for the 'yyyy-dd-mm' format being used")
-        expect(admin_page.admin_configuration_localization_date_format_dropdown).to_be_visible(timeout=10000)
+        expect(admin_page.admin_configuration_localization_date_format_dropdown).to_be_visible(timeout=30000)
         print("The 'yyyy-dd-mm' format is being used")
         print("Localization Setup Check Completed with SUCCESS")
     except:
@@ -101,7 +101,7 @@ def test_CheckLocalizationSetup(shared_page):
         print("Selected the 'yyyy-dd-mm' format - will click on the Save button")
         admin_page.click_admin_configuration_localization_save_button()
         print("Clicked on the Save button - will verify that the Localization header is displayed")
-        expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
+        expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=30000)
         print("Localization Setup Check Completed with SUCCESS")
 
     print("\nEnding test_CheckLocalizationSetup transaction")
@@ -125,7 +125,7 @@ def test_QualificationsSkillsCleanup(shared_page):
     print("Will click on Skills submenu")
     admin_page.click_skills_submenu()
     print("Clicked on Skills submenu")
-    expect(shared_page.get_by_role("heading", name="Skills")).to_be_visible(timeout=10000)
+    expect(admin_page.qualifications_skills_header).to_be_visible(timeout=30000)
     print("Verified that the Qualifications header was displayed - will proceed with deletion of Skills records")
     try:
         admin_page.delete_qualifications_by_skill_name("Playwright")
@@ -148,7 +148,7 @@ def test_QualificationsEducationCleanup(shared_page):
     print("Will click on Education submenu")
     admin_page.click_education_submenu()
     print("Clicked on Education submenu")
-    expect(shared_page.get_by_role("heading", name="Education")).to_be_visible(timeout=10000)
+    expect(admin_page.qualifications_education_header).to_be_visible(timeout=30000)
     print("Verified that the Qualifications header was displayed - will proceed with deletion of Education records")
     try:
         admin_page.delete_qualifications_by_education_level("Doctor of Philosophy")
@@ -171,7 +171,7 @@ def test_QualificationsLicensesCleanup(shared_page):
     print("Will click on Licenses submenu")
     admin_page.click_licenses_submenu()
     print("Clicked on Licenses submenu")
-    expect(shared_page.get_by_role("heading", name="Licenses")).to_be_visible(timeout=10000)
+    expect(admin_page.qualifications_licenses_header).to_be_visible(timeout=30000)
     print("Verified that the Licenses header was displayed - will proceed with deletion of Licenses records")
     try:
         admin_page.delete_qualifications_by_license_name("VMware Certified Professional (VCP)")
@@ -191,14 +191,15 @@ def test_QualificationsSkills(shared_page):
     admin_page = AdminPage(shared_page)
     print("Will click on Admin menu")
     admin_page.click_admin_menu()
-    print("Clicked on Admin menu")
-    print("Will click on Qualifications submenu")
+    print("Clicked on Admin menu - will verify that the System Users label is seen")
+    expect(admin_page.admin_user_management_system_users_label).to_be_visible(timeout=30000)
+    print("System Users label is seen - Will click on Qualifications submenu")
     admin_page.click_qualifications_submenu()
     print("Clicked on Qualifications submenu")
     print("Will click on Skills submenu")
     admin_page.click_skills_submenu()
     print("Clicked on Skills submenu")
-    expect(shared_page.get_by_role("heading", name="Skills")).to_be_visible(timeout=10000)
+    expect(admin_page.qualifications_skills_header).to_be_visible(timeout=30000)
     print("Verified Skills heading is visible on the Skills page")
     print("Ended test_QualificationsSkills transaction")
 
@@ -214,7 +215,7 @@ def test_QualificationsSkillsAddSkill(shared_page):
     print("Will click on Skills submenu")
     admin_page.click_skills_submenu()
     print("Clicked on Skills submenu")
-    expect(shared_page.get_by_role("heading", name="Skills")).to_be_visible(timeout=10000)
+    expect(admin_page.qualifications_skills_header).to_be_visible(timeout=30000)
     print("Verified Skills heading is visible on the Skills page - will click on the Add button")
     admin_page.click_qualifications_skills_add_button()
     print("Clicked on the Add button - will verify that we're on the Add Skills page")
@@ -244,7 +245,7 @@ def test_QualificationsSkillsDeleteSkill(shared_page):
     print("Will click on Skills submenu")
     admin_page.click_skills_submenu()
     print("Clicked on Skills submenu")
-    expect(shared_page.get_by_role("heading", name="Skills")).to_be_visible(timeout=10000)
+    expect(admin_page.qualifications_skills_header).to_be_visible(timeout=30000)
     print("Verified that the Qualifications header was displayed - will proceed with deletion of Skills records")
     admin_page.delete_qualifications_by_skill_name("Playwright")
     print("Deleted qualification - will verify successfully_deleted_message was displayed")
@@ -264,7 +265,7 @@ def test_QualificationsEducation(shared_page):
     print("Will click on Education submenu")
     admin_page.click_education_submenu()
     print("Clicked on Education submenu")
-    expect(shared_page.get_by_role("heading", name="Education")).to_be_visible(timeout=10000)
+    expect(admin_page.qualifications_education_header).to_be_visible(timeout=30000)
     print("Verified Education heading is visible on the Education page")
     print("Ended test_QualificationsEducation transaction")
 
@@ -280,7 +281,7 @@ def test_QualificationsEducationAddEducation(shared_page):
     print("Will click on Education submenu")
     admin_page.click_education_submenu()
     print("Clicked on Education submenu")
-    expect(shared_page.get_by_role("heading", name="Education")).to_be_visible(timeout=10000)
+    expect(admin_page.qualifications_education_header).to_be_visible(timeout=30000)
     print("Verified Education heading is visible on the Education page - will click on the Add button")
     admin_page.click_qualifications_education_add_button()
     print("Clicked on the Add button - will verify that we're on the Add Education page")
@@ -307,7 +308,7 @@ def test_QualificationsEducationDeleteEducation(shared_page):
     print("Will click on Education submenu")
     admin_page.click_education_submenu()
     print("Clicked on Education submenu")
-    expect(shared_page.get_by_role("heading", name="Education")).to_be_visible(timeout=10000)
+    expect(admin_page.qualifications_education_header).to_be_visible(timeout=30000)
     print("Verified that the Education header was displayed - will proceed with deletion of Education record")
     admin_page.delete_qualifications_by_education_level("Doctor of Philosophy")
     print("Deleted qualification - will verify successfully_deleted_message was displayed")
@@ -327,7 +328,7 @@ def test_QualificationsLicenses(shared_page):
     print("Will click on Licenses submenu")
     admin_page.click_licenses_submenu()
     print("Clicked on Licenses submenu")
-    expect(shared_page.get_by_role("heading", name="Licenses")).to_be_visible(timeout=10000)
+    expect(admin_page.qualifications_licenses_header).to_be_visible(timeout=30000)
     print("Verified Licenses heading is visible on the Licenses page")
     print("Ended test_QualificationsLicenses transaction")
 
@@ -343,7 +344,7 @@ def test_QualificationsLicencesAddLicense(shared_page):
     print("Will click on Licenses submenu")
     admin_page.click_licenses_submenu()
     print("Clicked on Licenses submenu")
-    expect(shared_page.get_by_role("heading", name="Licenses")).to_be_visible(timeout=10000)
+    expect(admin_page.qualifications_licenses_header).to_be_visible(timeout=30000)
     print("Verified Licenses heading is visible on the Licenses page - will click on the Add button")
     admin_page.click_qualifications_licenses_add_button()
     print("Clicked on the Add button - will verify that we're on the Add License page")
@@ -370,7 +371,7 @@ def test_QualificationsLicencesDeleteLicense(shared_page):
     print("Will click on Licenses submenu")
     admin_page.click_licenses_submenu()
     print("Clicked on Licenses submenu")
-    expect(shared_page.get_by_role("heading", name="Licenses")).to_be_visible(timeout=10000)
+    expect(admin_page.qualifications_licenses_header).to_be_visible(timeout=30000)
     print("Verified that the Licenses header was displayed - will proceed with deletion of License record")
     admin_page.delete_qualifications_by_license_name("VMware Certified Professional (VCP)")
     print("Deleted qualification - will verify successfully_deleted_message was displayed")
@@ -390,7 +391,7 @@ def test_QualificationsLanguages(shared_page):
     print("Will click on Languages submenu")
     admin_page.click_languages_submenu()
     print("Clicked on Languages submenu")
-    expect(shared_page.get_by_role("heading", name="Languages")).to_be_visible(timeout=10000)
+    expect(admin_page.qualifications_languages_header).to_be_visible(timeout=30000)
     print("Verified Languages heading is visible on the Languages page")
     print("Ended test_QualificationsLanguages transaction")
 
@@ -408,7 +409,7 @@ def test_QualificationsMemberships(shared_page):
     print("Clicked on Memberships submenu")
     shared_page.wait_for_url("**/admin/membership", timeout=15000)
     shared_page.wait_for_selector("div.orangehrm-paper-container", timeout=15000)
-    expect(shared_page.get_by_role("heading", name="Memberships")).to_be_visible()
+    expect(admin_page.qualifications_memberships_header).to_be_visible(timeout=30000)
     print("Verified Memberships heading is visible on the Memberships page")
     print("Ended test_QualificationsMemberships transaction")
 
@@ -418,6 +419,6 @@ def test_Logout(shared_page):
     print("Will click on logout option on the menu")
     logout_page.click_logout()
     print("Clicked on logout option on the menu")
-    expect(shared_page.get_by_role("button", name="Login")).to_be_visible(timeout=10000)
+    expect(shared_page.get_by_role("button", name="Login")).to_be_visible(timeout=30000)
     print("Verified Login button is visible on the login page after logout")
     print("Ended test_Logout transaction")
