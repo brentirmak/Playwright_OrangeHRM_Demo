@@ -51,7 +51,9 @@ class PIMPage:
         # Employee List / Delete Employee
         self.pim_employee_list_delete_employee_checkbox_field = page.locator(".oxd-table-card-cell-checkbox > .oxd-checkbox-wrapper > label > .oxd-checkbox-input > .oxd-icon")
         self.pim_employee_list_delete_employee_delete_selected_button = page.locator("xpath=//button[contains(.,'Delete Selected')]")
+        self.pim_employee_delete_employee_confirmation_prompt = page.get_by_text("Are you Sure?")
         self.pim_employee_list_delete_employee_confirm_button = page.locator("xpath=//button[@type='button'][contains(.,'Yes, Delete')]")
+        self.pim_employee_delete_successfully_deleted_message = page.locator("xpath=//p[contains(.,'Successfully Deleted')]")
 
         # Bulk Delete
         self.pim_employee_list_bulk_delete_checkbox = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div[2]/div[3]/div/div[1]/div/div[1]/div/label/span/i")
@@ -84,6 +86,7 @@ class PIMPage:
         self.pim_reports_search_report_test_report_icon = page.get_by_role("button").filter(has_text=re.compile(r"^$")).nth(5)
 
         # Reports / Delete Reports
+        self.delete_report_confirmation_prompt = page.get_by_text("Are you Sure?")
         self.delete_button = page.get_by_role("button", name=" Delete Selected")
         self.pim_delete_report_confirm_button = page.get_by_role("button", name=" Yes, Delete")
 

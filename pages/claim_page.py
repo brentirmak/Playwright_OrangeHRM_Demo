@@ -107,6 +107,12 @@ class ClaimPage:
     def click_claim_menu(self):
         self.claim_menu.click()
 
+    def go_to_claim_configuration_events_page(self):
+        self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/claim/viewEvents", timeout=35000)
+
+    def go_to_claim_employee_claims_page(self):
+        self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/claim/viewAssignClaim", timeout=35000)
+
     def click_claim_configuration_tab(self):
         self.claim_configuration_tab.click()
 

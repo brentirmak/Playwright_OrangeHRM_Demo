@@ -25,6 +25,8 @@ class MyInfoPage:
         self.myinfo_upload_picture_successfully_update_message = page.locator("xpath=//p[contains(.,'Successfully Updated')]")
         
         # Personal Details
+        self.personal_details_attachments_header = page.locator("xpath=//h6[contains(.,'Attachments')]")
+        self.personal_details_personal_details_header = page.locator("xpath=//h6[contains(.,'Personal Details')]")
         self.personal_details_firstname_field = page.locator("//input[@name='firstName']")
         self.personal_details_middlename_field = page.get_by_role("textbox", name="Middle Name")
         self.personal_details_lastname_field = page.locator("//input[@name='lastName']")
@@ -34,6 +36,7 @@ class MyInfoPage:
         self.personal_details_save_button = page.locator("(//button[contains(.,'Save')])[1]")
         
         # Contact Details
+        self.contact_details_header = page.locator("xpath=//h6[contains(.,'Contact Details')]")
         self.contact_details_street1_field = page.get_by_role("textbox").nth(1)
         self.contact_details_street2_field = page.get_by_role("textbox").nth(2)
         self.contact_details_city_field = page.get_by_role("textbox").nth(3)
@@ -61,6 +64,7 @@ class MyInfoPage:
         self.emergency_contact_successfully_saved_message = page.locator("//p[contains(.,'Successfully Saved')]")
 
         # Dependents
+        self.dependents_assigned_dependents_header = page.locator("xpath=//h6[contains(.,'Assigned Dependents')]")
         self.dependents_add_dependents_button = page.locator("(//button[@type='button'][contains(.,'Add')])[1]")
         self.dependents_name_field = page.get_by_role("textbox").nth(1)
         self.dependents_relationship_field = page.locator("//div[@class='oxd-select-text-input'][contains(.,'-- Select --')]")
@@ -76,6 +80,7 @@ class MyInfoPage:
         self.dependents_delete_button = page.locator("//button[@type='button'][contains(.,'Yes, Delete')]")
 
         # Immigration
+        self.immigration_assigned_immigration_records_header = page.locator("xpath=//h6[contains(.,'Assigned Immigration Records')]")
         self.immigration_add_record_button = page.locator("(//button[@type='button'][contains(.,'Add')])[1]")
         self.add_immigration_header = page.locator("xpath=//h6[@class='oxd-text oxd-text--h6 orangehrm-main-title'][contains(.,'Add Immigration')]")
         self.immigration_document_type_passport_radio_button = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div/div/div[2]/div[1]/form/div[1]/div/div/div/div[2]/div[1]/div[2]/div/label/span")
@@ -96,6 +101,7 @@ class MyInfoPage:
         self.immigration_successfully_deleted_message = page.locator("xpath=//p[contains(.,'Successfully Deleted')]")
 
         # Qualifications - Work Experience
+        self.qualifications_header = page.locator("xpath=//h6[contains(.,'Qualifications')]")
         self.qualifications_work_experience_add_button = page.locator("xpath=(//button[@type='button'][contains(.,'Add')])[1]")
         self.qualifications_work_experience_add_work_experience_header = page.locator("xpath=//h6[@class='oxd-text oxd-text--h6 orangehrm-main-title'][contains(.,'Add Work Experience')]")
         self.qualifications_work_experience_company_field = page.get_by_role("textbox").nth(1)
@@ -189,6 +195,9 @@ class MyInfoPage:
     
     def click_myinfo_menu(self):
         self.myinfo_menu.click()
+
+    def go_to_myinfo_page(self):
+        self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewPersonalDetails/empNumber/7", timeout=35000)
 
     def click_contact_details_submenu(self):
         self.contact_details_submenu.click()
