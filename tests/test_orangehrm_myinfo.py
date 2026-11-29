@@ -1,5 +1,5 @@
-# 11/06/26
-# 44 subtransactions
+# 11/29/26
+# 43 subtransactions
 #
 # Prequisities:
 # 1) Need to have Content Creation available as a skill
@@ -19,13 +19,13 @@ from pathlib import Path
 
 def test_HomePage(shared_page):
     print("\nStarting test_HomePage transaction")
-    print("Will go to home page")
-    shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login", timeout=35000)
-    print("Loaded home page")
     home_page = HomePage(shared_page)
+    print("Will go to home page")
+    home_page.go_to_homepage()
+    print("Loaded home page")
     home_page.verify_branding_image_visible()
     print("Verified branding image is visible on the home page")
-    print("\nEnded test_HomePage transaction")
+    print("Ended test_HomePage transaction")
 
 def test_LoginPage(shared_page):
     print("\nStarting test_LoginPage transaction")
@@ -33,7 +33,7 @@ def test_LoginPage(shared_page):
     print("Enter username and password and click Login button")
     login_page.login("Admin", "admin123")
     print("Clicked Login button")
-    shared_page.wait_for_url("**/dashboard/index", timeout=15000)
+    login_page.wait_for_login_success()
     try:
         print("Will check for the Dashboard header")
         expect(login_page.dashboard_page_header).to_be_visible(timeout=30000)
@@ -44,7 +44,6 @@ def test_LoginPage(shared_page):
         print("Verified My Actions heading is visible on the dashboard page")
 
     print("Ended test_LoginPage transaction")
-
 ##################################################################################################################
 # START PRECONDITION SETUP - No Input Data Required
 #
@@ -53,7 +52,7 @@ def test_CheckAdminConfigurationModuleStatus(shared_page):
     print("\nStarting test_CheckAdminConfigurationModuleStatus transaction")
     admin_page = AdminPage(shared_page)
     print("Will go to https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules")
-    shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules", timeout=35000)
+    admin_page.go_to_admin_configuration_modules_page()
     try:
         print("Accessed the Modules page - will verify that we see the Modules Configuration header")
         expect(admin_page.admin_configuration_module_configuration_header).to_be_visible(timeout=20000)
@@ -88,7 +87,7 @@ def test_CheckLocalizationSetup(shared_page):
     
     try:
         print("Starting Localization Setup Check...")
-        shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/localization", timeout=35000)
+        admin_page.go_to_admin_configuration_localization_page()
         print("We should be on the Localization screen - will check for the Localization header being displayed")
         expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
         print("Localization header displayed - will check for the English language being selected")
@@ -115,42 +114,6 @@ def test_CheckLocalizationSetup(shared_page):
 
     print("\nEnding test_CheckLocalizationSetup transaction")
 
-def test_RecruitmentPreconditionSetup(shared_page):
-    print("\nStarting test_RecruitmentPreconditionSetup transaction")
-    admin_page = AdminPage(shared_page)
-    
-    try:
-        print("Starting Localization Setup Check...")
-        shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/localization", timeout=35000)
-        print("We should be on the Localization screen - will check for the Localization header being displayed")
-        expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
-        print("Localization header displayed - will check for the English language being selected")
-        expect(admin_page.admin_configuration_localization_language_dropdown).to_be_visible(timeout=10000)
-        print("The English language is selected, will check for the 'yyyy-dd-mm' format being used")
-        expect(admin_page.admin_configuration_localization_date_format_dropdown).to_be_visible(timeout=10000)
-        print("The 'yyyy-dd-mm' format is being used")
-        print("Localization Setup Check Completed with SUCCESS")
-    except:
-        print("Localization Setup Check - FAILED")
-        print("Will click on the Localization Language dropdown")
-        admin_page.click_admin_configuration_localization_language_dropdown()
-        print("Clicked on the Localization Language dropdown - will select the English language")
-
-        admin_page.select_admin_configuration_localization_english_dropdown_option()
-        
-        print("Selected the English language - will now click on the Localization Date format dropdown")
-        admin_page.click_admin_configuration_localization_date_format_dropdown()
-        print("Clicked on the Localization Date format dropdown - will select the 'yyyy-dd-mm' format")
-
-        admin_page.select_admin_configuration_localization_date_option()
-        print("Selected the 'yyyy-dd-mm' format - will click on the Save button")
-        admin_page.click_admin_configuration_localization_save_button()
-        print("Clicked on the Save button - will verify that the Localization header is displayed")
-        expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
-        print("Localization Setup Check Completed with SUCCESS")
-
-    print("\nEnding test_RecruitmentPreconditionSetup transaction")
-
 ##################################################################################################################
 # END PRECONDITION SETUP - No Input Data Required
 #
@@ -164,7 +127,7 @@ def test_CheckSkillPrerequisite(shared_page):
     admin_page = AdminPage(shared_page)
     try:
         print("Going to https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveSkills")
-        shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveSkills", timeout=35000)
+        admin_page.go_to_admin_qualifications_add_skill_page()
         expect(admin_page.qualifications_add_skill_header).to_be_visible(timeout=20000)
         print("Verified that we are on the Add Skill page - will enter the Name")
         admin_page.click_qualifications_add_skill_name_field()
@@ -195,7 +158,7 @@ def test_MyInfoMembershipCleanup(shared_page):
     print("Will access the My Info section/page")
     myinfo_page.click_myinfo_menu()
     print("Clicked on the My Info menu item")
-    expect(shared_page.get_by_role("heading", name="Personal Details")).to_be_visible(timeout=20000)
+    expect(myinfo_page.personal_details_personal_details_header).to_be_visible(timeout=25000)
     print("Will access the Memberships submenu under My Info section/page")
     myinfo_page.click_memberships_submenu()
     print("Clicked on the Memberships submenu item - will verify the Assigned Memberships header")
@@ -241,15 +204,15 @@ def test_MyInfoEmergencyContactCleanup(shared_page):
         print("First try - Will access the My Info section/page")
         myinfo_page.click_myinfo_menu()
         print("First try - Clicked on the My Info menu item")
-        expect(shared_page.get_by_role("heading", name="Personal Details")).to_be_visible(timeout=20000)
+        expect(myinfo_page.personal_details_personal_details_header).to_be_visible(timeout=25000)
         print("First try - Verified that the Personal Details header was displayed - will click on the Emergency Contacts link")
         myinfo_page.click_emergency_contacts_submenu()
         print("First try - Clicked on the Emergency Contacts link - will verify that the Assigned Emergency Contacts header is displayed")
         expect(myinfo_page.emergency_contacts_header).to_be_visible(timeout=20000)
     except:
         print("2nd try - will access the My Info->Personal Details page directly")
-        shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewPersonalDetails/empNumber/7", timeout=35000)
-        expect(shared_page.get_by_role("heading", name="Personal Details")).to_be_visible(timeout=20000)
+        myinfo_page.go_to_myinfo_page()
+        expect(myinfo_page.personal_details_personal_details_header).to_be_visible(timeout=25000)
         print("2nd try - Verified that the Personal Details header was displayed - will click on the Emergency Contacts link")
         myinfo_page.click_emergency_contacts_submenu()
         print("2nd try - Clicked on the Emergency Contacts link - will verify that the Assigned Emergency Contacts header is displayed")
@@ -277,7 +240,7 @@ def test_MyInfoDependentCleanup(shared_page):
     print("Will access the Dependents submenu under My Info section/page")
     myinfo_page.click_dependents_submenu()
     print("Clicked on the Dependents submenu item")
-    expect(shared_page.get_by_role("heading", name="Assigned Dependents")).to_be_visible(timeout=20000)
+    expect(myinfo_page.dependents_assigned_dependents_header).to_be_visible(timeout=25000)
     print("Waiting for dependent records to load...")
     try:
         expect(myinfo_page.dependents_trash_icons.first).to_be_visible(timeout=20000)
@@ -302,11 +265,11 @@ def test_MyInfoImmigrationDocumentCleanup(shared_page):
     print("Will access the My Info section/page")
     myinfo_page.click_myinfo_menu()
     print("Clicked on the My Info menu item")
-    expect(shared_page.get_by_role("heading", name="Personal Details")).to_be_visible(timeout=20000)
+    expect(myinfo_page.personal_details_personal_details_header).to_be_visible(timeout=25000)
     print("Will access the Immigration submenu under My Info section/page")
     myinfo_page.click_immigration_submenu()
     print("Clicked on the Immigration submenu item")
-    expect(shared_page.get_by_role("heading", name="Assigned Immigration Records")).to_be_visible(timeout=20000)
+    expect(myinfo_page.immigration_assigned_immigration_records_header).to_be_visible(timeout=25000)
     print("Waiting for immigration records to load...")
     try:
         expect(myinfo_page.immigration_documents_trash_icons.first).to_be_visible(timeout=20000)
@@ -405,11 +368,11 @@ def test_MyInfoQualifications_WorkExperienceCleanup(shared_page):
     print("Will access the My Info section/page")
     myinfo_page.click_myinfo_menu()
     print("Clicked on the My Info menu item")
-    expect(shared_page.get_by_role("heading", name="Personal Details")).to_be_visible(timeout=20000)
+    expect(myinfo_page.personal_details_personal_details_header).to_be_visible(timeout=25000)
     print("Will access the Qualifications submenu under My Info section/page")
     myinfo_page.click_qualifications_submenu()
     print("Clicked on the Qualifications submenu item")
-    expect(shared_page.get_by_role("heading", name="Qualifications")).to_be_visible(timeout=20000)
+    expect(myinfo_page.qualifications_header).to_be_visible(timeout=25000)
     print("Waiting for work experience records to load...")
     try:
         work_experience_table = shared_page.locator(
@@ -418,7 +381,7 @@ def test_MyInfoQualifications_WorkExperienceCleanup(shared_page):
             "/parent::div"
             "/following-sibling::div[contains(@class,'orangehrm-container')][1]"
         )
-        expect(work_experience_table).to_be_visible(timeout=10000)
+        expect(work_experience_table).to_be_visible(timeout=20000)
         shared_page.wait_for_load_state("networkidle")
         delete_buttons = work_experience_table.locator("button:has(i.bi-trash)")
         record_count = delete_buttons.count()
@@ -445,11 +408,11 @@ def test_MyInfoQualifications_SkillsCleanup(shared_page):
     print("Will access the My Info section/page")
     myinfo_page.click_myinfo_menu()
     print("Clicked on the My Info menu item")
-    expect(shared_page.get_by_role("heading", name="Personal Details")).to_be_visible(timeout=20000)
+    expect(myinfo_page.personal_details_personal_details_header).to_be_visible(timeout=25000)
     print("Will access the Qualifications submenu under My Info section/page")
     myinfo_page.click_qualifications_submenu()
     print("Clicked on the Qualifications submenu item")
-    expect(shared_page.get_by_role("heading", name="Qualifications")).to_be_visible(timeout=20000)
+    expect(myinfo_page.qualifications_header).to_be_visible(timeout=25000)
     print("Waiting for work experience records to load...")
     try:
         skills_table = shared_page.locator(
@@ -485,11 +448,11 @@ def test_MyInfoQualifications_LanguageCleanup(shared_page):
     print("Will access the My Info section/page")
     myinfo_page.click_myinfo_menu()
     print("Clicked on the My Info menu item")
-    expect(shared_page.get_by_role("heading", name="Personal Details")).to_be_visible(timeout=20000)
+    expect(myinfo_page.personal_details_personal_details_header).to_be_visible(timeout=25000)
     print("Will access the Qualifications submenu under My Info section/page")
     myinfo_page.click_qualifications_submenu()
     print("Clicked on the Qualifications submenu item")
-    expect(shared_page.get_by_role("heading", name="Qualifications")).to_be_visible(timeout=20000)
+    expect(myinfo_page.qualifications_header).to_be_visible(timeout=25000)
     print("Waiting for work experience records to load...")
     try:
         skills_table = shared_page.locator(
@@ -525,11 +488,11 @@ def test_MyInfoQualifications_LicenseCleanup(shared_page):
     print("Will access the My Info section/page")
     myinfo_page.click_myinfo_menu()
     print("Clicked on the My Info menu item")
-    expect(shared_page.get_by_role("heading", name="Personal Details")).to_be_visible(timeout=20000)
+    expect(myinfo_page.personal_details_personal_details_header).to_be_visible(timeout=25000)
     print("Will access the Qualifications submenu under My Info section/page")
     myinfo_page.click_qualifications_submenu()
     print("Clicked on the Qualifications submenu item")
-    expect(shared_page.get_by_role("heading", name="Qualifications")).to_be_visible(timeout=20000)
+    expect(myinfo_page.qualifications_header).to_be_visible(timeout=25000)
     print("Waiting for work experience records to load...")
     try:
         license_table = shared_page.locator(
@@ -569,9 +532,9 @@ def test_AccessMyInfoSection(shared_page):
     print("Will access the My Info section/page")
     myinfo_page.click_myinfo_menu()
     print("Clicked on the My Info menu item")
-    expect(shared_page.get_by_role("heading", name="Personal Details")).to_be_visible(timeout=35000)
+    expect(myinfo_page.personal_details_personal_details_header).to_be_visible(timeout=25000)
     print("Verified that the Personal Details header was displayed")
-    expect(shared_page.get_by_role("heading", name="Attachments")).to_be_visible(timeout=35000)
+    expect(myinfo_page.personal_details_attachments_header).to_be_visible(timeout=25000)
     print("Verified that the Attachments header was displayed")
     print("\nEnded test_AccessMyInfoSection transaction")
 
@@ -581,7 +544,7 @@ def test_MyInfoChangeProfilePicture(shared_page):
     print("Will access the My Info section/page")
     myinfo_page.click_myinfo_menu()
     print("Clicked on the My Info menu item")
-    expect(shared_page.get_by_role("heading", name="Personal Details")).to_be_visible(timeout=35000)
+    expect(myinfo_page.personal_details_personal_details_header).to_be_visible(timeout=25000)
     print("Verified that the Personal Details header was displayed - will now click on the picture")
     myinfo_page.click_myinfo_picture()
     print("Clicked on the profile picture - will verify we're on the Change Profile Picture screen")
@@ -602,11 +565,11 @@ def test_MyInfoUpdatePersonalDetails(shared_page):
         print("First try - Will access the My Info section/page")
         myinfo_page.click_myinfo_menu()
         print("First try - Clicked on the My Info menu item")
-        expect(shared_page.get_by_role("heading", name="Personal Details")).to_be_visible(timeout=35000)
+        expect(myinfo_page.personal_details_personal_details_header).to_be_visible(timeout=25000)
     except:
         print("2nd try - Will access the My Info page via URL")
-        shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewPersonalDetails/empNumber/7", timeout=35000)
-        expect(shared_page.get_by_role("heading", name="Personal Details")).to_be_visible(timeout=35000)
+        myinfo_page.go_to_myinfo_page()
+        expect(myinfo_page.personal_details_personal_details_header).to_be_visible(timeout=25000)
         print("2nd try - Accessed the My Info page via URL")
     print("Verified that the Personal Details header was displayed - will edit First Name")
     myinfo_page.click_personal_details_firstname_field()
@@ -639,7 +602,7 @@ def test_AccessMyInfoContactDetailsSubmenu(shared_page):
     print("Clicked on the Contact Details submenu item")
     expect(shared_page.get_by_role("heading", name="Contact Details")).to_be_visible(timeout=35000)
     print("Verified that the Contact Details header was displayed")
-    expect(shared_page.get_by_role("heading", name="Attachments")).to_be_visible(timeout=35000)
+    expect(myinfo_page.personal_details_attachments_header).to_be_visible(timeout=25000)
     print("Verified that the Attachments header was displayed")
     print("\nEnded test_AccessMyInfoContactDetailsSubmenu transaction")
 
@@ -649,11 +612,11 @@ def test_MyInfoUpdateContactDetails(shared_page):
     print("Will access the My Info section/page")
     myinfo_page.click_myinfo_menu()
     print("Clicked on the My Info menu item")
-    expect(shared_page.get_by_role("heading", name="Personal Details")).to_be_visible(timeout=35000)
+    expect(myinfo_page.personal_details_personal_details_header).to_be_visible(timeout=25000)
     print("Verified that the Personal Details header was displayed - will click on Contact Details link")
     myinfo_page.click_contact_details_submenu()
     print("Clicked on the Contact Details submenu item")
-    expect(shared_page.get_by_role("heading", name="Contact Details")).to_be_visible(timeout=35000)
+    expect(myinfo_page.contact_details_header).to_be_visible(timeout=25000)
     print("Verified that we're on the Contact Details page - will change the Street1 value")
     myinfo_page.click_contact_details_street1_field()
     myinfo_page.enter_contact_details_street1_value("123 Street Ave")
@@ -686,7 +649,7 @@ def test_AccessMyInfoEmergencyContactsSubmenu(shared_page):
     print("Clicked on the Emergency Contacts submenu item")
     expect(shared_page.get_by_role("heading", name="Assigned Emergency Contacts")).to_be_visible(timeout=35000)
     print("Verified that the Assigned Emergency Contacts header was displayed")
-    expect(shared_page.get_by_role("heading", name="Attachments")).to_be_visible(timeout=35000)
+    expect(myinfo_page.personal_details_attachments_header).to_be_visible(timeout=25000)
     print("Verified that the Attachments header was displayed")
     print("\nEnded test_AccessMyInfoEmergencyContactsSubmenu transaction")
 
@@ -696,7 +659,7 @@ def test_MyInfoAddEmergencyContactsDetails(shared_page):
     print("Will access the My Info section/page")
     myinfo_page.click_myinfo_menu()
     print("Clicked on the My Info menu item")
-    expect(shared_page.get_by_role("heading", name="Personal Details")).to_be_visible(timeout=35000)
+    expect(myinfo_page.personal_details_personal_details_header).to_be_visible(timeout=25000)
     try:
         print("First try - Verified that the Personal Details header was displayed - will click on the Emergency Contacts link")
         myinfo_page.click_emergency_contacts_submenu()
@@ -704,7 +667,7 @@ def test_MyInfoAddEmergencyContactsDetails(shared_page):
         expect(myinfo_page.emergency_contacts_header).to_be_visible(timeout=35000)
     except:
         print("2nd try - wiil acces the Emergency Contact Details page via URL")
-        shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewEmergencyContacts/empNumber/7", timeout=35000)
+        myinfo_page.go_to_myinfo_page()
         expect(myinfo_page.emergency_contacts_header).to_be_visible(timeout=35000)
         print("2nd try - Accessed the Emergency Contact Details page")
     print("Verified that the Assigned Emergency Contacts header is displayed - will add new Emergency contact")
@@ -738,7 +701,7 @@ def test_MyInfoDeleteEmergencyContactsDetails(shared_page):
     print("Will access the My Info section/page")
     myinfo_page.click_myinfo_menu()
     print("Clicked on the My Info menu item")
-    expect(shared_page.get_by_role("heading", name="Personal Details")).to_be_visible(timeout=35000)
+    expect(myinfo_page.personal_details_personal_details_header).to_be_visible(timeout=25000)
     print("Verified that the Personal Details header was displayed - will click on the Emergency Contacts link")
     myinfo_page.click_emergency_contacts_submenu()
     print("Clicked on the Emergency Contacts link - will verify that the Assigned Emergency Contacts header is displayed")
@@ -760,7 +723,7 @@ def test_AccessMyInfoDependentsSubmenu(shared_page):
     print("Clicked on the Dependents submenu item")
     expect(shared_page.get_by_role("heading", name="Assigned Dependents")).to_be_visible(timeout=35000)
     print("Verified that the Assigned Dependents header was displayed")
-    expect(shared_page.get_by_role("heading", name="Attachments")).to_be_visible(timeout=35000)
+    expect(myinfo_page.personal_details_attachments_header).to_be_visible(timeout=25000)
     print("Verified that the Attachments header was displayed")
     print("\nEnded test_AccessMyInfoDependentsSubmenu transaction")
 
@@ -770,7 +733,7 @@ def test_MyInfoAddDependent(shared_page):
     print("Will access the My Info section/page")
     myinfo_page.click_myinfo_menu()
     print("Clicked on the My Info menu item")
-    expect(shared_page.get_by_role("heading", name="Personal Details")).to_be_visible(timeout=35000)
+    expect(myinfo_page.personal_details_personal_details_header).to_be_visible(timeout=25000)
     print("Will access the Dependents submenu under My Info section/page")
     myinfo_page.click_dependents_submenu()
     print("Clicked on the Dependents submenu item")
@@ -833,7 +796,7 @@ def test_AccessMyInfoImmigrationSubmenu(shared_page):
     print("Clicked on the Immigration submenu item")
     expect(shared_page.get_by_role("heading", name="Assigned Immigration Records")).to_be_visible(timeout=35000)
     print("Verified that the Assigned Immigration Records header was displayed")
-    expect(shared_page.get_by_role("heading", name="Attachments")).to_be_visible(timeout=35000)  
+    expect(myinfo_page.personal_details_attachments_header).to_be_visible(timeout=25000)
     print("Verified that the Attachments header was displayed")
     print("\nEnded test_AccessMyInfoImmigrationSubmenu transaction")
 
@@ -894,7 +857,7 @@ def test_AccessMyInfoJobSubmenu(shared_page):
     print("Clicked on the Job submenu item")
     expect(shared_page.get_by_role("heading", name="Job Details")).to_be_visible(timeout=35000)
     print("Verified that the Job Details header was displayed")
-    expect(shared_page.get_by_role("heading", name="Attachments")).to_be_visible(timeout=35000)
+    expect(myinfo_page.personal_details_attachments_header).to_be_visible(timeout=25000)
     print("Verified that the Attachments header was displayed")
     print("\nEnded test_AccessMyInfoJobSubmenu transaction")
 
@@ -906,7 +869,7 @@ def test_AccessMyInfoSalarySubmenu(shared_page):
     print("Clicked on the Salary submenu item")
     expect(shared_page.get_by_role("heading", name="Assigned Salary Components")).to_be_visible(timeout=35000)
     print("Verified that the Assigned Salary Components header was displayed")
-    expect(shared_page.get_by_role("heading", name="Attachments")).to_be_visible(timeout=35000)
+    expect(myinfo_page.personal_details_attachments_header).to_be_visible(timeout=25000)
     print("Verified that the Attachments header was displayed")
     print("\nEnded test_AccessMyInfoSalarySubmenu transaction")
 
@@ -920,7 +883,7 @@ def test_AccessMyInfoReportToSubmenu(shared_page):
     print("Verified that the Report to header was displayed")
     expect(shared_page.get_by_role("heading", name="Assigned Subordinates")).to_be_visible(timeout=35000)
     print("Verified that the Assigned Subordinates header was displayed")
-    expect(shared_page.get_by_role("heading", name="Attachments")).to_be_visible(timeout=35000)
+    expect(myinfo_page.personal_details_attachments_header).to_be_visible(timeout=25000)
     print("Verified that the Attachments header was displayed")
     print("\nEnded test_AccessMyInfoReportToSubmenu transaction")
 
@@ -936,7 +899,7 @@ def test_AccessMyInfoQualificationsSubmenu(shared_page):
     print("Verified that the Work Experience header was displayed")
     expect(shared_page.get_by_role("heading", name="Education")).to_be_visible(timeout=35000)
     print("Verified that the Education header was displayed")
-    expect(shared_page.get_by_role("heading", name="Attachments")).to_be_visible(timeout=35000)
+    expect(myinfo_page.personal_details_attachments_header).to_be_visible(timeout=25000)
     print("Verified that the Attachments header was displayed")
     print("\nEnded test_AccessMyInfoQualificationsSubmenu transaction")
 
@@ -1019,7 +982,7 @@ def test_MyInfoAddQualificationsSkills(shared_page):
     print("Will access the My Info section/page")
     myinfo_page.click_myinfo_menu()
     print("Clicked on the My Info menu item")
-    expect(shared_page.get_by_role("heading", name="Personal Details")).to_be_visible(timeout=35000)
+    expect(myinfo_page.personal_details_personal_details_header).to_be_visible(timeout=25000)
     print("Will access the Qualifications submenu under My Info section/page")
     myinfo_page.click_qualifications_submenu()
     print("Clicked on the Qualifications submenu item")
@@ -1050,7 +1013,7 @@ def test_MyInfoAddQualificationsLanguage(shared_page):
     print("Will access the My Info section/page")
     myinfo_page.click_myinfo_menu()
     print("Clicked on the My Info menu item")
-    expect(shared_page.get_by_role("heading", name="Personal Details")).to_be_visible(timeout=35000)
+    expect(myinfo_page.personal_details_personal_details_header).to_be_visible(timeout=25000)
     print("Will access the Qualifications submenu under My Info section/page")
     myinfo_page.click_qualifications_submenu()
     print("Clicked on the Qualifications submenu item")
@@ -1080,7 +1043,7 @@ def test_MyInfoAddQualificationsLicense(shared_page):
     print("Will access the My Info section/page")
     myinfo_page.click_myinfo_menu()
     print("Clicked on the My Info menu item")
-    expect(shared_page.get_by_role("heading", name="Personal Details")).to_be_visible(timeout=35000)
+    expect(myinfo_page.personal_details_personal_details_header).to_be_visible(timeout=25000)
     print("Will access the Qualifications submenu under My Info section/page")
     myinfo_page.click_qualifications_submenu()
     print("Clicked on the Qualifications submenu item")
@@ -1114,11 +1077,11 @@ def test_MyInfoDeleteQualificationsLicense(shared_page):
     print("Will access the My Info section/page")
     myinfo_page.click_myinfo_menu()
     print("Clicked on the My Info menu item")
-    expect(shared_page.get_by_role("heading", name="Personal Details")).to_be_visible(timeout=35000)
+    expect(myinfo_page.personal_details_personal_details_header).to_be_visible(timeout=25000)
     print("Will access the Qualifications submenu under My Info section/page")
     myinfo_page.click_qualifications_submenu()
     print("Clicked on the Qualifications submenu item")
-    expect(shared_page.get_by_role("heading", name="Qualifications")).to_be_visible(timeout=35000)
+    expect(myinfo_page.qualifications_header).to_be_visible(timeout=25000)
     print("Verified that the Qualifications header was displayed - will proceed with deletion of Licenses records")
     myinfo_page.delete_qualifications_by_license_name("Microsoft Certified Systems Engineer (MCSE)")
     print("Deleted qualification - will verify successfully_deleted_message was displayed")
@@ -1132,11 +1095,11 @@ def test_MyInfoDeleteQualificationsLanguage(shared_page):
     print("Will access the My Info section/page")
     myinfo_page.click_myinfo_menu()
     print("Clicked on the My Info menu item")
-    expect(shared_page.get_by_role("heading", name="Personal Details")).to_be_visible(timeout=35000)
+    expect(myinfo_page.personal_details_personal_details_header).to_be_visible(timeout=25000)
     print("Will access the Qualifications submenu under My Info section/page")
     myinfo_page.click_qualifications_submenu()
     print("Clicked on the Qualifications submenu item")
-    expect(shared_page.get_by_role("heading", name="Qualifications")).to_be_visible(timeout=35000)
+    expect(myinfo_page.qualifications_header).to_be_visible(timeout=25000)
     print("Verified that the Qualifications header was displayed - will proceed with deletion of Languages records")
     myinfo_page.delete_qualifications_by_language_name("Spanish")
     print("Deleted qualification - will verify successfully_deleted_message was displayed")
@@ -1150,11 +1113,11 @@ def test_MyInfoDeleteQualificationsSkills(shared_page):
     print("Will access the My Info section/page")
     myinfo_page.click_myinfo_menu()
     print("Clicked on the My Info menu item")
-    expect(shared_page.get_by_role("heading", name="Personal Details")).to_be_visible(timeout=35000)
+    expect(myinfo_page.personal_details_personal_details_header).to_be_visible(timeout=25000)
     print("Will access the Qualifications submenu under My Info section/page")
     myinfo_page.click_qualifications_submenu()
     print("Clicked on the Qualifications submenu item")
-    expect(shared_page.get_by_role("heading", name="Qualifications")).to_be_visible(timeout=35000)
+    expect(myinfo_page.qualifications_header).to_be_visible(timeout=25000)
     print("Verified that the Qualifications header was displayed - will proceed with deletion of Skills records")
     myinfo_page.delete_qualifications_by_skill_name("Content Creation")
     print("Deleted qualification - will verify successfully_deleted_message was displayed")
@@ -1168,11 +1131,11 @@ def test_MyInfoDeleteQualificationsWorkExperience(shared_page):
     print("Will access the My Info section/page")
     myinfo_page.click_myinfo_menu()
     print("Clicked on the My Info menu item")
-    expect(shared_page.get_by_role("heading", name="Personal Details")).to_be_visible(timeout=35000)
+    expect(myinfo_page.personal_details_personal_details_header).to_be_visible(timeout=25000)
     print("Will access the Qualifications submenu under My Info section/page")
     myinfo_page.click_qualifications_submenu()
     print("Clicked on the Qualifications submenu item")
-    expect(shared_page.get_by_role("heading", name="Qualifications")).to_be_visible(timeout=35000)
+    expect(myinfo_page.qualifications_header).to_be_visible(timeout=25000)
     print("Verified that the Qualifications header is displayed - will proceed with the deletion of the company record")
     myinfo_page.delete_qualification_by_work_experience_company_name("TigerFly")
     print("Deleted work experience - will verify that the deletion was successful message was displayed")
@@ -1192,7 +1155,7 @@ def test_AccessMyInfoMembershipsSubmenu(shared_page):
         print("2nd attempt - Verifying that the Assigned Memberships header was displayed")
         expect(shared_page.get_by_role("heading", name="Assigned Memberships")).to_be_visible(timeout=35000)
         print("2nd attempt - Verified that the Assigned Memberships header was displayed")
-    expect(shared_page.get_by_role("heading", name="Attachments")).to_be_visible(timeout=35000)
+    expect(myinfo_page.personal_details_attachments_header).to_be_visible(timeout=25000)
     print("Verified that the Attachments header was displayed")
     print("\nEnded test_AccessMyInfoMembershipsSubmenu transaction")
     
@@ -1202,7 +1165,7 @@ def test_MyInfoAddMembership(shared_page):
     print("Will access the My Info section/page")
     myinfo_page.click_myinfo_menu()
     print("Clicked on the My Info menu item")
-    expect(shared_page.get_by_role("heading", name="Personal Details")).to_be_visible(timeout=35000)
+    expect(myinfo_page.personal_details_personal_details_header).to_be_visible(timeout=25000)
     print("Will access the Memberships submenu under My Info section/page")
     myinfo_page.click_memberships_submenu()
     print("Clicked on the Memberships submenu item - will verify the Assigned Memberships header")
@@ -1236,7 +1199,7 @@ def test_MyInfoDeleteMembership(shared_page):
     print("Will access the My Info section/page")
     myinfo_page.click_myinfo_menu()
     print("Clicked on the My Info menu item")
-    expect(shared_page.get_by_role("heading", name="Personal Details")).to_be_visible(timeout=35000)
+    expect(myinfo_page.personal_details_personal_details_header).to_be_visible(timeout=25000)
     print("Will access the Memberships submenu under My Info section/page")
     myinfo_page.click_memberships_submenu()
     print("Clicked on the Memberships submenu item - will verify the Assigned Memberships header")
