@@ -1,5 +1,5 @@
 '''
-(11/6) - 8 Tests
+(11/29) - 9 Tests
 Preconditions: None
 '''
 import time, re
@@ -12,10 +12,10 @@ from pages.logout_page import LogoutPage
 
 def test_HomePage(shared_page):
     print("\nStarting test_HomePage transaction")
-    print("Will go to home page")
-    shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login", timeout=35000)
-    print("Loaded home page")
     home_page = HomePage(shared_page)
+    print("Will go to home page")
+    home_page.go_to_homepage()
+    print("Loaded home page")
     home_page.verify_branding_image_visible()
     print("Verified branding image is visible on the home page")
     print("Ended test_HomePage transaction")
@@ -26,7 +26,7 @@ def test_LoginPage(shared_page):
     print("Enter username and password and click Login button")
     login_page.login("Admin", "admin123")
     print("Clicked Login button")
-    shared_page.wait_for_url("**/dashboard/index", timeout=15000)
+    login_page.wait_for_login_success()
     try:
         print("Will check for the Dashboard header")
         expect(login_page.dashboard_page_header).to_be_visible(timeout=30000)
@@ -46,7 +46,7 @@ def test_CheckAdminConfigurationModuleStatus(shared_page):
     print("\nStarting test_CheckAdminConfigurationModuleStatus transaction")
     admin_page = AdminPage(shared_page)
     print("Will go to https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules")
-    shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules", timeout=35000)
+    admin_page.go_to_admin_configuration_modules_page()
     try:
         print("Accessed the Modules page - will verify that we see the Modules Configuration header")
         expect(admin_page.admin_configuration_module_configuration_header).to_be_visible(timeout=20000)
@@ -81,7 +81,7 @@ def test_CheckLocalizationSetup(shared_page):
     
     try:
         print("Starting Localization Setup Check...")
-        shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/localization", timeout=35000)
+        admin_page.go_to_admin_configuration_localization_page()
         print("We should be on the Localization screen - will check for the Localization header being displayed")
         expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
         print("Localization header displayed - will check for the English language being selected")
@@ -118,7 +118,7 @@ def test_AdminSectionUserManagementBulkCleanup(shared_page):
     print("Will click on admin option on the menu")
     admin_page.click_admin_menu()
     print("Clicked on admin option on the menu - will verify the System Users header")
-    expect(shared_page.get_by_role("heading", name="System Users")).to_be_visible(timeout=10000)
+    expect(admin_page.admin_user_management_system_users_label).to_be_visible(timeout=20000)
     print("Will capture the current user count")
 
     admin_page.user_records.wait_for(state="visible")
@@ -163,7 +163,7 @@ def test_AdminSectionJobTitlesBulkCleanup(shared_page):
     print("Will click on Job Titles submenu under Job submenu")
     admin_page.click_job_titles_submenu()
     print("Clicked on Job Titles submenu under Job submenu")
-    expect(shared_page.get_by_role("columnheader", name="Job Description")).to_be_visible(timeout=10000)
+    expect(admin_page.admin_job_titles_job_description_column_header).to_be_visible(timeout=20000)
     expect(admin_page.admin_job_titles_header).to_be_visible(timeout=20000)
     try:
         print("Verified that we're on the Job Titles page - scanning for records to cleanup...")
@@ -226,7 +226,7 @@ def test_QualificationsSkillsBulkCleanup(shared_page):
     print("Will click on Skills submenu")
     admin_page.click_skills_submenu()
     print("Clicked on Skills submenu")
-    expect(shared_page.get_by_role("heading", name="Skills")).to_be_visible(timeout=10000)
+    expect(admin_page.qualifications_skills_header).to_be_visible(timeout=20000)
     print("Verified that the Skills header was displayed - will proceed with scanning for records to cleanup")
     
     try:
@@ -274,7 +274,7 @@ def test_PIMPageEmployeeBulkCleanup(shared_page):
     pim_page = PIMPage(shared_page)
     pim_page.click_pim_menu()
     print("Clicked PIM menu option")
-    expect(shared_page.get_by_role("heading", name="Employee Information"))
+    expect(pim_page.pim_employee_information_header).to_be_visible(timeout=25000)
     print("Verified Employee Information header")
 
     print("Will capture the current user count")
