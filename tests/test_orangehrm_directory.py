@@ -1,5 +1,5 @@
 '''
-(11/5) - 9 Tests
+(11/29) - 10 Tests
 Precondition: An employee (Software Engineer) needs to exist
 Precondition Check/Setup: Exists
 '''
@@ -17,10 +17,10 @@ from pages.logout_page import LogoutPage
 
 def test_HomePage(shared_page):
     print("\nStarting test_HomePage transaction")
-    print("Will go to home page")
-    shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login", timeout=35000)
-    print("Loaded home page")
     home_page = HomePage(shared_page)
+    print("Will go to home page")
+    home_page.go_to_homepage()
+    print("Loaded home page")
     home_page.verify_branding_image_visible()
     print("Verified branding image is visible on the home page")
     print("Ended test_HomePage transaction")
@@ -31,7 +31,7 @@ def test_LoginPage(shared_page):
     print("Enter username and password and click Login button")
     login_page.login("Admin", "admin123")
     print("Clicked Login button")
-    shared_page.wait_for_url("**/dashboard/index", timeout=15000)
+    login_page.wait_for_login_success()
     try:
         print("Will check for the Dashboard header")
         expect(login_page.dashboard_page_header).to_be_visible(timeout=30000)
@@ -51,14 +51,14 @@ def test_CheckAdminConfigurationModuleStatus(shared_page):
     print("\nStarting test_CheckAdminConfigurationModuleStatus transaction")
     admin_page = AdminPage(shared_page)
     print("Will go to https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules")
-    shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules", timeout=35000)
+    admin_page.go_to_admin_configuration_modules_page()
     try:
         print("Accessed the Modules page - will verify that we see the Modules Configuration header")
-        expect(admin_page.admin_configuration_module_configuration_header).to_be_visible(timeout=30000)
+        expect(admin_page.admin_configuration_module_configuration_header).to_be_visible(timeout=20000)
         print("Verified that we see the Modules Configuration header - will check individual slider status and toggle if needed")
     except:
         print("2nd try - Will verify that we see the Modules Configuration header")
-        expect(admin_page.admin_configuration_modules_admin_module_label).to_be_visible(timeout=30000)
+        expect(admin_page.admin_configuration_modules_admin_module_label).to_be_visible(timeout=20000)
         print("2nd try - Verified that we see the Admin Module label - will check individual slider status and toggle if needed")
     print("Checking Leave Module Slider")
     admin_page.verify_admin_configuration_modules_leave_module_slider_status()
@@ -86,7 +86,7 @@ def test_CheckLocalizationSetup(shared_page):
     
     try:
         print("Starting Localization Setup Check...")
-        shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/localization", timeout=35000)
+        admin_page.go_to_admin_configuration_localization_page()
         print("We should be on the Localization screen - will check for the Localization header being displayed")
         expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
         print("Localization header displayed - will check for the English language being selected")
@@ -113,6 +113,7 @@ def test_CheckLocalizationSetup(shared_page):
 
     print("\nEnding test_CheckLocalizationSetup transaction")
 
+
 ##################################################################################################################
 # END PRECONDITION SETUP - No Input Data Required
 #
@@ -126,11 +127,11 @@ def test_PIMPageEmployeeListCreateEmployee(shared_page):
     pim_page = PIMPage(shared_page)
     pim_page.click_pim_menu()
     print("Clicked PIM menu option")
-    expect(shared_page.get_by_role("heading", name="Employee Information"))
+    expect(pim_page.pim_employee_information_header).to_be_visible(timeout=25000)
     print("Verified Employee Information header - will now click on the Add button")
     pim_page.click_pim_employee_list_add_employee_button()
     print("Clicked on Add button - will verify the Add Employee header")
-    expect(shared_page.get_by_role("heading", name="Add Employee")).to_be_visible(timeout=10000)
+    expect(pim_page.pim_add_employee_header).to_be_visible(timeout=25000)
     print("Verified Add Employee header - will enter the First Name")
     pim_page.click_pim_employee_add_employee_first_name_field()
     pim_page.enter_pim_employee_add_employee_first_name_field_value("Chris")
@@ -143,7 +144,7 @@ def test_PIMPageEmployeeListCreateEmployee(shared_page):
     print("Entered the employee id, will click on the Save button")
     try:
         pim_page.click_pim_employee_add_employee_save_button()
-        expect(shared_page.get_by_text("Successfully Saved")).to_be_visible(timeout=10000)
+        expect(pim_page.pim_employee_add_employee_successfully_saved_message).to_be_visible(timeout=20000)
         print("Verified that the employee was created - will verify that we're on the Personal Details page")
         expect(pim_page.pim_employee_edit_employee_personal_details_header).to_be_visible(timeout=30000)
         print("We are on the Personal Details page - will select the gender")
