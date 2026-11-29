@@ -1,5 +1,5 @@
 # 11/6/26
-# 14 subtransactions
+# 15 subtransactions
 #
 from playwright.sync_api import Page, expect
 from conftest import shared_page
@@ -11,10 +11,10 @@ import time
 
 def test_HomePage(shared_page):
     print("\nStarting test_HomePage transaction")
-    print("Will go to home page")
-    shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login", timeout=35000)
-    print("Loaded home page")
     home_page = HomePage(shared_page)
+    print("Will go to home page")
+    home_page.go_to_homepage()
+    print("Loaded home page")
     home_page.verify_branding_image_visible()
     print("Verified branding image is visible on the home page")
     print("Ended test_HomePage transaction")
@@ -25,7 +25,7 @@ def test_LoginPage(shared_page):
     print("Enter username and password and click Login button")
     login_page.login("Admin", "admin123")
     print("Clicked Login button")
-    shared_page.wait_for_url("**/dashboard/index", timeout=15000)
+    login_page.wait_for_login_success()
     try:
         print("Will check for the Dashboard header")
         expect(login_page.dashboard_page_header).to_be_visible(timeout=30000)
@@ -45,7 +45,7 @@ def test_CheckAdminConfigurationModuleStatus(shared_page):
     print("\nStarting test_CheckAdminConfigurationModuleStatus transaction")
     admin_page = AdminPage(shared_page)
     print("Will go to https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules")
-    shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules", timeout=35000)
+    admin_page.go_to_admin_configuration_modules_page()
     try:
         print("Accessed the Modules page - will verify that we see the Modules Configuration header")
         expect(admin_page.admin_configuration_module_configuration_header).to_be_visible(timeout=20000)
@@ -80,13 +80,13 @@ def test_CheckLocalizationSetup(shared_page):
     
     try:
         print("Starting Localization Setup Check...")
-        shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/localization", timeout=35000)
+        admin_page.go_to_admin_configuration_localization_page()
         print("We should be on the Localization screen - will check for the Localization header being displayed")
-        expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=30000)
+        expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
         print("Localization header displayed - will check for the English language being selected")
-        expect(admin_page.admin_configuration_localization_language_dropdown).to_be_visible(timeout=30000)
+        expect(admin_page.admin_configuration_localization_language_dropdown).to_be_visible(timeout=10000)
         print("The English language is selected, will check for the 'yyyy-dd-mm' format being used")
-        expect(admin_page.admin_configuration_localization_date_format_dropdown).to_be_visible(timeout=30000)
+        expect(admin_page.admin_configuration_localization_date_format_dropdown).to_be_visible(timeout=10000)
         print("The 'yyyy-dd-mm' format is being used")
         print("Localization Setup Check Completed with SUCCESS")
     except:
@@ -102,7 +102,7 @@ def test_CheckLocalizationSetup(shared_page):
         print("Selected the 'yyyy-dd-mm' format - will click on the Save button")
         admin_page.click_admin_configuration_localization_save_button()
         print("Clicked on the Save button - will verify that the Localization header is displayed")
-        expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=30000)
+        expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
         print("Localization Setup Check Completed with SUCCESS")
 
     print("\nEnding test_CheckLocalizationSetup transaction")
@@ -141,12 +141,12 @@ def test_AccessNationalitiesCorporateBranding(shared_page):
     print("Will click on Nationalities submenu")
     admin_page.click_nationalities_submenu()
     print("Clicked on Nationalities submenu")
-    expect(shared_page.get_by_role("heading", name="Nationalities")).to_be_visible(timeout=30000)
+    expect(admin_page.nationalities_header).to_be_visible(timeout=30000)
     print("Verified Nationalities heading is visible on the Nationalities page")
     print("Will click on Corporate Branding submenu")
     admin_page.click_corporate_branding_submenu()
     print("Clicked on Corporate Branding submenu")
-    expect(shared_page.get_by_role("heading", name="Corporate Branding")).to_be_visible(timeout=30000)
+    expect(admin_page.corporate_branding_header).to_be_visible(timeout=20000)
     print("Verified Corporate Branding heading is visible on the Corporate Branding page")
     print("Ended test_AccessNationalitiesCorporateBranding transaction")
 
@@ -158,7 +158,7 @@ def test_CorporateBrandingUpdatePrimaryColor(shared_page):
     print("Clicked on Admin menu - will now click on Corporate Branding submenu")
     admin_page.click_corporate_branding_submenu()
     print("Clicked on Corporate Branding submenu")
-    expect(shared_page.get_by_role("heading", name="Corporate Branding")).to_be_visible(timeout=30000)
+    expect(admin_page.corporate_branding_header).to_be_visible(timeout=20000)
     print("Will now change the Primary Color")
     admin_page.click_corporate_branding_primary_color()
     print("Clicked on primary color icon - will now enter a new HEX value")
@@ -179,7 +179,7 @@ def test_CorporateBrandingUpdateSecondaryColor(shared_page):
     print("Clicked on Admin menu - will now click on Corporate Branding submenu")
     admin_page.click_corporate_branding_submenu()
     print("Clicked on Corporate Branding submenu")
-    expect(shared_page.get_by_role("heading", name="Corporate Branding")).to_be_visible(timeout=30000)
+    expect(admin_page.corporate_branding_header).to_be_visible(timeout=20000)
     print("Will now change the Secondary Color")
     admin_page.click_corporate_branding_secondary_color()
     print("Clicked on secondary color icon - will now enter a new HEX value")
@@ -200,7 +200,7 @@ def test_CorporateBrandingUpdatePrimaryFontColor(shared_page):
     print("Clicked on Admin menu - will now click on Corporate Branding submenu")
     admin_page.click_corporate_branding_submenu()
     print("Clicked on Corporate Branding submenu")
-    expect(shared_page.get_by_role("heading", name="Corporate Branding")).to_be_visible(timeout=30000)
+    expect(admin_page.corporate_branding_header).to_be_visible(timeout=20000)
     print("Will now change the Primary Font Color")
     admin_page.click_corporate_branding_primary_font_color()
     print("Clicked on primary color icon - will now enter a new HEX value")
@@ -221,7 +221,7 @@ def test_CorporateBrandingUpdateSecondaryFontColor(shared_page):
     print("Clicked on Admin menu - will now click on Corporate Branding submenu")
     admin_page.click_corporate_branding_submenu()
     print("Clicked on Corporate Branding submenu")
-    expect(shared_page.get_by_role("heading", name="Corporate Branding")).to_be_visible(timeout=30000)
+    expect(admin_page.corporate_branding_header).to_be_visible(timeout=20000)
     print("Will now change the Secondary Font Color")
     admin_page.click_corporate_branding_secondary_font_color()
     print("Clicked on secondary color icon - will now enter a new HEX value")
@@ -242,7 +242,7 @@ def test_CorporateBrandingUpdatePrimaryGradientColor1(shared_page):
     print("Clicked on Admin menu - will now click on Corporate Branding submenu")
     admin_page.click_corporate_branding_submenu()
     print("Clicked on Corporate Branding submenu")
-    expect(shared_page.get_by_role("heading", name="Corporate Branding")).to_be_visible(timeout=30000)
+    expect(admin_page.corporate_branding_header).to_be_visible(timeout=20000)
     print("Will now change the Primary Gradient Color1")
     admin_page.click_corporate_branding_primary_gradient_color1()
     print("Clicked on primary gradient color1 icon - will now enter a new HEX value")
@@ -263,7 +263,7 @@ def test_CorporateBrandingUpdatePrimaryGradientColor2(shared_page):
     print("Clicked on Admin menu - will now click on Corporate Branding submenu")
     admin_page.click_corporate_branding_submenu()
     print("Clicked on Corporate Branding submenu")
-    expect(shared_page.get_by_role("heading", name="Corporate Branding")).to_be_visible(timeout=30000)
+    expect(admin_page.corporate_branding_header).to_be_visible(timeout=20000)
     print("Will now change the Primary Gradient Color2")
     admin_page.click_corporate_branding_primary_gradient_color2()
     print("Clicked on primary gradient color2 icon - will now enter a new HEX value")
