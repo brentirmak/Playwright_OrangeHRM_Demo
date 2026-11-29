@@ -15,10 +15,10 @@ import time
 
 def test_HomePage(shared_page):
     print("\nStarting test_HomePage transaction")
-    print("Will go to home page")
-    shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login", timeout=35000)
-    print("Loaded home page")
     home_page = HomePage(shared_page)
+    print("Will go to home page")
+    home_page.go_to_homepage()
+    print("Loaded home page")
     home_page.verify_branding_image_visible()
     print("Verified branding image is visible on the home page")
     print("Ended test_HomePage transaction")
@@ -29,7 +29,7 @@ def test_LoginPage(shared_page):
     print("Enter username and password and click Login button")
     login_page.login("Admin", "admin123")
     print("Clicked Login button")
-    shared_page.wait_for_url("**/dashboard/index", timeout=15000)
+    login_page.wait_for_login_success()
     try:
         print("Will check for the Dashboard header")
         expect(login_page.dashboard_page_header).to_be_visible(timeout=30000)
@@ -41,6 +41,7 @@ def test_LoginPage(shared_page):
 
     print("Ended test_LoginPage transaction")
 
+
 ##################################################################################################################
 # START PRECONDITION SETUP - No Input Data Required
 #
@@ -49,7 +50,7 @@ def test_CheckAdminConfigurationModuleStatus(shared_page):
     print("\nStarting test_CheckAdminConfigurationModuleStatus transaction")
     admin_page = AdminPage(shared_page)
     print("Will go to https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules")
-    shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules", timeout=35000)
+    admin_page.go_to_admin_configuration_modules_page()
     try:
         print("Accessed the Modules page - will verify that we see the Modules Configuration header")
         expect(admin_page.admin_configuration_module_configuration_header).to_be_visible(timeout=20000)
@@ -84,13 +85,13 @@ def test_CheckLocalizationSetup(shared_page):
     
     try:
         print("Starting Localization Setup Check...")
-        shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/localization", timeout=35000)
+        admin_page.go_to_admin_configuration_localization_page()
         print("We should be on the Localization screen - will check for the Localization header being displayed")
-        expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=25000)
+        expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
         print("Localization header displayed - will check for the English language being selected")
-        expect(admin_page.admin_configuration_localization_language_dropdown).to_be_visible(timeout=25000)
+        expect(admin_page.admin_configuration_localization_language_dropdown).to_be_visible(timeout=10000)
         print("The English language is selected, will check for the 'yyyy-dd-mm' format being used")
-        expect(admin_page.admin_configuration_localization_date_format_dropdown).to_be_visible(timeout=25000)
+        expect(admin_page.admin_configuration_localization_date_format_dropdown).to_be_visible(timeout=10000)
         print("The 'yyyy-dd-mm' format is being used")
         print("Localization Setup Check Completed with SUCCESS")
     except:
@@ -106,7 +107,7 @@ def test_CheckLocalizationSetup(shared_page):
         print("Selected the 'yyyy-dd-mm' format - will click on the Save button")
         admin_page.click_admin_configuration_localization_save_button()
         print("Clicked on the Save button - will verify that the Localization header is displayed")
-        expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=25000)
+        expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
         print("Localization Setup Check Completed with SUCCESS")
 
     print("\nEnding test_CheckLocalizationSetup transaction")
@@ -335,7 +336,7 @@ def test_AdminSectionUserManagementDeleteUser(shared_page):
     print("Will click on admin option on the menu")
     admin_page.click_admin_menu()
     print("Clicked on admin option on the menu - will verify the System Users header")
-    expect(shared_page.get_by_role("heading", name="System Users")).to_be_visible(timeout=25000)
+    expect(admin_page.admin_user_management_system_users_label).to_be_visible(timeout=25000)
     print("Verified the System Users header - will click on the Trash Bin icon of the to be deleted item")
     admin_page.click_trashbin_of_tobedeleted_item("steve.smith")
     print("Clicked on the trashbin - will confirm that the Are you sure? pop-up is displayed")
