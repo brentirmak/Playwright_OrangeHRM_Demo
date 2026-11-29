@@ -1,5 +1,5 @@
 '''
-(11/6) - 25 Tests
+(11/28) - 26 Tests
 '''
 import re
 from playwright.sync_api import Page, expect
@@ -308,9 +308,9 @@ def test_AdminSectionPayGradesSubmenu(shared_page):
         print("First try - Verified Currency column header is visible on the Pay Grades submenu page")
     except:
         print("2nd try - Will directly go to https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewPayGrades")
-        shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewPayGrades", timeout=35000)
+        admin_page.go_to_admin_configuration_pay_grades_page()
         print("2nd try - accessed the URL - will verify that Currency column is displayed")
-        expect(shared_page.get_by_role("columnheader", name="Currency")).to_be_visible(timeout=20000)
+        expect(admin_page.admin_job_pay_grades_currency_column_header).to_be_visible(timeout=20000)
         print("2nd try - Verified Currency column header is visible on the Pay Grades submenu page")
     print("Ended test_AdminSectionPayGradesSubmenu transaction")
 
@@ -347,9 +347,9 @@ def test_AdminSectionEmploymentStatusSubmenu(shared_page):
     print("Will click on Employment Status submenu under Job submenu")
     admin_page.click_employment_status_submenu()
     print("Clicked on Employment Status submenu under Job submenu")
-    expect(shared_page.get_by_role("columnheader", name="Employment Status")).to_be_visible(timeout=20000)
+    expect(admin_page.admin_job_employment_status_column_header).to_be_visible(timeout=20000)
     print("Verified Employment Status column header is visible on the Employment Status submenu page")
-    expect(shared_page.get_by_text("Full-Time Permanent")).to_be_visible(timeout=20000)
+    expect(admin_page.admin_job_employment_status_full_time_permanent_record).to_be_visible(timeout=20000)
     print("Verified Full-Time Permanent employment status is visible on the Employment Status submenu page")
     print("Ended test_AdminSectionEmploymentStatusSubmenu transaction")
 
@@ -362,7 +362,7 @@ def test_AdminSectionJobAddEmploymentStatus(shared_page):
     print("Will click on Employment Status submenu under Job submenu")
     admin_page.click_employment_status_submenu()
     print("Clicked on Employment Status submenu- will verify that we're on the Employment Status page")
-    expect(shared_page.get_by_role("columnheader", name="Employment Status")).to_be_visible(timeout=20000)
+    expect(admin_page.admin_job_employment_status_column_header).to_be_visible(timeout=20000)
     print("Verified that we are on the Employment Status page - will click on the Add button")
     admin_page.click_admin_job_employment_status_add_button()
     print("Clicked on the Add button - will verify that we're on the Add Employment Status page")
@@ -387,13 +387,13 @@ def test_AdminSectionJobCategoriesSubmenu(shared_page):
         print("1st try - Will click on Job Categories submenu under Job submenu")
         admin_page.click_job_categories_submenu()
         print("1st try - Clicked on Job Categories submenu under Job submenu")
-        expect(shared_page.get_by_role("columnheader", name="Job Category")).to_be_visible(timeout=20000)
+        expect(admin_page.admin_job_categories_job_category_column_header).to_be_visible(timeout=20000)
         print("1st try - Verified Job Category column header is visible on the Job Categories submenu page")
     except:
         print("2nd try - Will access the Admin->Job Categories section via URL")
-        shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/jobCategory", timeout=35000)
+        admin_page.go_to_admin_job_categories_page()
         print("2nd try - Accessed the Admin->Job Categories section via URL")
-        expect(shared_page.get_by_role("columnheader", name="Job Category")).to_be_visible(timeout=20000)
+        expect(admin_page.admin_job_categories_job_category_column_header).to_be_visible(timeout=20000)
         print("2nd try - Verified Job Category column header is visible on the Job Categories submenu page")
     try:
         expect(shared_page.get_by_text("Officials and Managers")).to_be_visible(timeout=20000)
@@ -413,7 +413,7 @@ def test_AdminSectionJobAddJobCategories(shared_page):
     print("Will click on Job Categories submenu under Job submenu")
     admin_page.click_job_categories_submenu()
     print("Clicked on Job Categories submenu under Job submenu")
-    expect(shared_page.get_by_role("columnheader", name="Job Category")).to_be_visible(timeout=20000)
+    expect(admin_page.admin_job_categories_job_category_column_header).to_be_visible(timeout=20000)
     print("Verified that we're on the Job Categories page - will click on the Add button")
     admin_page.click_admin_job_categories_add_button()
     print("Clicked on the Add button - will verify that we're on the Add Job Category page")
@@ -436,7 +436,7 @@ def test_AdminSectionWorkShiftsSubmenu(shared_page):
     print("Will click on Work Shifts submenu under Job submenu")
     admin_page.click_work_shifts_submenu()
     print("Clicked on Work Shifts submenu under Job submenu")
-    expect(shared_page.get_by_role("columnheader", name="Hours Per Day")).to_be_visible(timeout=20000)
+    expect(admin_page.admin_job_work_shifts_hours_per_day_column_header).to_be_visible(timeout=20000)
     print("Verified Hours Per Day column header is visible on the Work Shifts submenu page")
     print("Ended test_AdminSectionWorkShiftsSubmenu transaction")
 
@@ -449,7 +449,7 @@ def test_AdminSectionJobAddWorkShift(shared_page):
     print("Will click on Work Shifts submenu under Job submenu")
     admin_page.click_work_shifts_submenu()
     print("Clicked on Work Shifts submenu under Job submenu")
-    expect(shared_page.get_by_role("columnheader", name="Hours Per Day")).to_be_visible(timeout=20000)
+    expect(admin_page.admin_job_work_shifts_hours_per_day_column_header).to_be_visible(timeout=20000)
     print("Verified that we're on the Work Shifts page - will click on the Add button")
     admin_page.click_admin_job_work_shifts_add_button()
     print("Clicked on the Add button - will verify that we're on the Add Work Shift page")
@@ -473,7 +473,7 @@ def test_AdminSectionJobDeleteWorkShift(shared_page):
     print("Will click on Work Shifts submenu under Job submenu")
     admin_page.click_work_shifts_submenu()
     print("Clicked on Work Shifts submenu under Job submenu")
-    expect(shared_page.get_by_role("columnheader", name="Hours Per Day")).to_be_visible(timeout=20000)
+    expect(admin_page.admin_job_work_shifts_hours_per_day_column_header).to_be_visible(timeout=20000)
     print("Verified that we're on the Work Shifts page - will click on the checkbox of the to be deleted item")
     admin_page.click_admin_job_work_shifts_click_checkbox_by_shift("Default Shift")
     print("Clicked on the checkbox for the to be deleted item - will click on the Delete Selected button")
@@ -493,7 +493,7 @@ def test_AdminSectionJobDeleteJobCategories(shared_page):
     print("Will click on Job Categories submenu under Job submenu")
     admin_page.click_job_categories_submenu()
     print("Clicked on Job Categories submenu under Job submenu")
-    expect(shared_page.get_by_role("columnheader", name="Job Category")).to_be_visible(timeout=20000)
+    expect(admin_page.admin_job_categories_header).to_be_visible(timeout=20000)
     print("Verified that we're on the Job Categories page - will click on the checkbox of the to be deleted item")
     admin_page.click_admin_job_categories_click_checkbox_by_category("Engineering")
     print("Clicked on the checkbox for the to be deleted item - will click on the Delete Selected button")
@@ -514,7 +514,7 @@ def test_AdminSectionJobDeleteEmploymentStatus(shared_page):
     print("Will click on Employment Status submenu under Job submenu")
     admin_page.click_employment_status_submenu()
     print("Clicked on Employment Status submenu- will verify that we're on the Employment Status page")
-    expect(shared_page.get_by_role("columnheader", name="Employment Status")).to_be_visible(timeout=20000)
+    expect(admin_page.admin_job_employment_status_header).to_be_visible(timeout=20000)
     print("Verified that we are on the Employment Status page - will click on the checkbox of the to be deleted item")
     admin_page.click_admin_job_employment_status_click_checkbox_by_status("Full-Time Contract-To-Hire")
     print("Clicked on the checkbox for the to be deleted item - will click on the Delete Selected button")
@@ -556,7 +556,7 @@ def test_AdminSectionJobTitlesDeleteJobTitles(shared_page):
     print("Will click on Job Titles submenu under Job submenu")
     admin_page.click_job_titles_submenu()
     print("Clicked on Job Titles submenu under Job submenu")
-    expect(shared_page.get_by_role("columnheader", name="Job Description")).to_be_visible(timeout=20000)
+    expect(admin_page.admin_job_titles_job_description_column_header).to_be_visible(timeout=20000)
     expect(admin_page.admin_job_titles_header).to_be_visible(timeout=20000)
     print("Verified that we're on the Job Titles page - will proceed with the test record deletion")
     admin_page.click_admin_job_titles_click_checkbox_by_jobtitle("CloudOps Engineer")
