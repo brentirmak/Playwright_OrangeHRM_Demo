@@ -72,6 +72,7 @@ class AdminPage:
 
         # Add Pay Grades Identifiers
         self.admin_job_pay_grades_header = page.locator("xpath=//h6[contains(.,'Pay Grades')]")
+        self.admin_job_pay_grades_currency_column_header = page.locator("xpath=//div[@class='oxd-table-header-cell oxd-padding-cell oxd-table-th'][contains(.,'Currency')]")
         self.admin_job_pay_grades_add_button = page.locator("xpath=//button[contains(.,'Add')]")
         self.admin_job_pay_grades_add_pay_grade_header = page.locator("xpath=//h6[contains(.,'Add Pay Grade')]")
         self.admin_job_pay_grades_add_pay_grade_field = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div/form/div[1]/div/div/div/div[2]/input")
@@ -241,6 +242,7 @@ class AdminPage:
         # Nationalities/Corporate Branding section
         #####################################################################################################################
         self.nationalities_submenu = page.get_by_role("link", name="Nationalities")
+        self.nationalities_header = page.locator("xpath=//h6[contains(.,'Nationalities')]")
         self.nationalities_add_button = page.locator("xpath=//button[@type='button'][contains(.,'Add')]")
         self.nationalities_add_nationality_header = page.locator("xpath=//h6[@class='oxd-text oxd-text--h6 orangehrm-main-title'][contains(.,'Add Nationality')]")
         self.nationalities_add_nationality_field = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div/form/div[1]/div/div[2]/input")
@@ -253,6 +255,7 @@ class AdminPage:
         self.nationalities_successfully_deleted_message = page.locator("xpath=//p[contains(.,'Successfully Deleted')]")
 
         self.corporate_branding_submenu = page.get_by_role("link", name="Corporate Branding")
+        self.corporate_branding_header = page.locator("xpath=//h6[contains(.,'Corporate Branding')]")
         self.corporate_branding_primary_color = page.locator("xpath=(//div[contains(@class,'oxd-color-input-preview')])[1]")
         self.corporate_branding_primary_color_field = page.get_by_role("alert").get_by_role("textbox")
         self.corporate_branding_secondary_color = page.locator("xpath=(//div[contains(@class,'oxd-color-input-preview')])[2]")
@@ -442,6 +445,9 @@ class AdminPage:
     #####################################################################################################################
     # Job section methods
     #####################################################################################################################
+    def go_to_admin_job_categories_page(self):
+        self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/jobCategory", timeout=35000)
+    
     def click_job_submenu(self):
         self.job_submenu.click()
         self.page.wait_for_load_state("networkidle")
@@ -490,6 +496,10 @@ class AdminPage:
         self.admin_job_titles_delete_job_title_delete_confirmation_button.click()
 
     # Add Pay Grade methods
+
+    def go_to_admin_configuration_pay_grades_page(self):
+        self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewPayGrades", timeout=35000)
+
     def click_admin_job_pay_grades_add_button(self):
         self.admin_job_pay_grades_add_button.click()
 
@@ -792,6 +802,10 @@ class AdminPage:
     #####################################################################################################################
     # Qualifications section methods
     #####################################################################################################################
+    
+    def go_to_admin_qualifications_add_skill_page(self):
+        self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveSkills", timeout=35000)
+
     def click_qualifications_submenu(self):
         self.qualifications_submenu.click()
         self.page.wait_for_load_state("networkidle")
@@ -983,6 +997,9 @@ class AdminPage:
     #####################################################################################################################
     # Configuration section methods
     #####################################################################################################################
+
+    def go_to_admin_user_management_page(self):
+        self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewSystemUsers", timeout=35000)
 
     def go_to_admin_configuration_modules_page(self):
         self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules", timeout=35000)
