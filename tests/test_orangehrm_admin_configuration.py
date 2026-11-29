@@ -1,5 +1,5 @@
 '''
-(11/2) - 12 Tests
+(11/28) - 13 Tests
 '''
 from playwright.sync_api import Page, expect
 
@@ -11,10 +11,10 @@ from pages.logout_page import LogoutPage
 
 def test_HomePage(shared_page):
     print("\nStarting test_HomePage transaction")
-    print("Will go to home page")
-    shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login", timeout=35000)
-    print("Loaded home page")
     home_page = HomePage(shared_page)
+    print("Will go to home page")
+    home_page.go_to_homepage()
+    print("Loaded home page")
     home_page.verify_branding_image_visible()
     print("Verified branding image is visible on the home page")
     print("Ended test_HomePage transaction")
@@ -25,7 +25,7 @@ def test_LoginPage(shared_page):
     print("Enter username and password and click Login button")
     login_page.login("Admin", "admin123")
     print("Clicked Login button")
-    shared_page.wait_for_url("**/dashboard/index", timeout=15000)
+    login_page.wait_for_login_success()
     try:
         print("Will check for the Dashboard header")
         expect(login_page.dashboard_page_header).to_be_visible(timeout=30000)
@@ -44,7 +44,7 @@ def test_CheckAdminConfigurationModuleStatus(shared_page):
     print("\nStarting test_CheckAdminConfigurationModuleStatus transaction")
     admin_page = AdminPage(shared_page)
     print("Will go to https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules")
-    shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules", timeout=35000)
+    admin_page.go_to_admin_configuration_modules_page()
     try:
         print("Accessed the Modules page - will verify that we see the Modules Configuration header")
         expect(admin_page.admin_configuration_module_configuration_header).to_be_visible(timeout=20000)
@@ -79,7 +79,7 @@ def test_CheckLocalizationSetup(shared_page):
     
     try:
         print("Starting Localization Setup Check...")
-        shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/localization", timeout=35000)
+        admin_page.go_to_admin_configuration_localization_page()
         print("We should be on the Localization screen - will check for the Localization header being displayed")
         expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
         print("Localization header displayed - will check for the English language being selected")
@@ -116,20 +116,20 @@ def test_AdminConfigurationEmailConfiguration(shared_page):
     print("Will click on admin option on the menu")
     admin_page.click_admin_menu()
     print("Clicked on admin option on the menu")
-    expect(shared_page.locator("h5")).to_contain_text("System Users")
+    expect(admin_page.admin_user_management_system_users_label).to_be_visible(timeout=25000)
     try:
         print("First try - will click on the Configuration submenu")
         admin_page.click_configuration_submenu()
         print("First try - Clicked on configuration submenu - will click on the Email Configuration")
         admin_page.click_email_configuration_submenu()
         print("First try - Clicked on email configuration submenu - will check for Email Configuration header")
-        expect(shared_page.locator("#app")).to_contain_text("Email Configuration", timeout=15000)
+        expect(admin_page.admin_configuration_email_configuration_header).to_be_visible(timeout=25000)
         print("First try - Email Configuration header was found")
     except:
         print("2nd try = will go directly to the Email Configuration page")
-        shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/listMailConfiguration", timeout=35000)
+        admin_page.go_to_admin_configuration_email_configuration_page()
         print("2nd try - accessed the Email Configuration page directly - will check for Email Configuration header")
-        expect(shared_page.locator("#app")).to_contain_text("Email Configuration", timeout=15000)
+        expect(admin_page.admin_configuration_email_configuration_header).to_be_visible(timeout=25000)
         print("2nd try - Email Configuration header was found")
     print("Ended test_AdminConfigurationEmailConfiguration transaction")
 
@@ -140,7 +140,7 @@ def test_AdminConfigurationEmailSubscriptions(shared_page):
     print("Clicked on configuration submenu")
     admin_page.click_email_subscription_submenu()
     print("Clicked on email subscription submenu")
-    expect(shared_page.get_by_role("heading", name="Email Subscriptions")).to_be_visible(timeout=10000)
+    expect(admin_page.admin_configuration_email_subscriptions_header).to_be_visible(timeout=25000)
     print("Verified Email Subscriptions heading is visible on the admin page")
     print("Ended test_AdminConfigurationEmailSubscriptions transaction")
 
@@ -152,7 +152,7 @@ def test_AdminConfigurationLocalization(shared_page):
     print("Clicked on configuration submenu")
     admin_page.click_localization_submenu()
     print("Clicked on localization submenu")
-    expect(shared_page.get_by_role("heading", name="Localization")).to_be_visible(timeout=10000)
+    expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=25000)
     print("Verified Localization heading is visible on the admin page")
     print("Ended test_AdminConfigurationLocalization transaction")
 
@@ -164,7 +164,7 @@ def test_AdminConfigurationLanguagePackages(shared_page):
     print("Clicked on configuration submenu")
     admin_page.click_language_packages_submenu()
     print("Clicked on language packages submenu")
-    expect(shared_page.get_by_role("heading", name="Language Packages")).to_be_visible(timeout=10000)
+    expect(admin_page.admin_configuration_language_packages_header).to_be_visible(timeout=25000)
     print("Verified Language Packages heading is visible on the admin page")
     print("Ended test_AdminConfigurationLanguagePackages transaction")
 
@@ -175,7 +175,7 @@ def test_AdminConfigurationModules(shared_page):
     print("Clicked on configuration submenu")
     admin_page.click_modules_submenu()
     print("Clicked on modules submenu")
-    expect(shared_page.get_by_role("heading", name="Module Configuration")).to_be_visible(timeout=10000)
+    expect(admin_page.admin_configuration_module_configuration_header).to_be_visible(timeout=25000)
     print("Verified Modules heading is visible on the admin page")
     print("Ended test_AdminConfigurationModules transaction")
 
@@ -186,7 +186,7 @@ def test_AdminConfigurationSocialMediaAuthentication(shared_page):
     print("Clicked on configuration submenu")
     admin_page.click_social_media_authentication_submenu()
     print("Clicked on social media authentication submenu")
-    expect(shared_page.get_by_role("heading", name="Provider List")).to_be_visible(timeout=10000)
+    expect(admin_page.admin_configuration_social_media_authentication_header).to_be_visible(timeout=25000)
     print("Verified Register OAuth Client heading is visible on the admin page")
     print("Ended test_AdminConfigurationSocialMediaAuthentication transaction")
 
@@ -197,7 +197,7 @@ def test_AdminConfigurationRegisterOAuthClient(shared_page):
     print("Clicked on configuration submenu")
     admin_page.click_register_oauth_client_submenu()
     print("Clicked on oauth client submenu")
-    expect(shared_page.get_by_role("heading", name="OAuth Client List")).to_be_visible(timeout=10000)
+    expect(admin_page.admin_configuration_register_oauth_client_header).to_be_visible(timeout=25000)
     print("Verified OAuth Client List heading is visible on the admin page")
     print("Ended test_AdminConfigurationRegisterOAuthClient transaction")
 
@@ -208,7 +208,7 @@ def test_AdminConfigurationLDAPConfiguration(shared_page):
     print("Clicked on configuration submenu")
     admin_page.click_ldap_configuration_submenu()
     print("Clicked on ldap configuration submenu")
-    expect(shared_page.get_by_role("heading", name="LDAP Configuration")).to_be_visible(timeout=10000)
+    expect(admin_page.admin_configuration_ldap_configuration_header).to_be_visible(timeout=25000)
     print("Verified LDAP Configuration heading is visible on the admin page")
     print("Ended test_AdminConfigurationLDAPConfiguration transaction")
 

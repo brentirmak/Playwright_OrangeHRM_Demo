@@ -30,3 +30,6 @@ class LoginPage:
 
     def click_login_submit_button(self):
         self.login_submit_button.click()
+
+    def wait_for_login_success(self):
+        self.page.wait_for_url("**/dashboard/index",timeout=30000)

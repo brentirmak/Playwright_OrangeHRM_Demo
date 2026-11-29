@@ -301,13 +301,34 @@ class AdminPage:
         self.admin_configuration_modules_save_button = page.locator("xpath=//button[contains(.,'Save')]")
         self.admin_configuration_modules_successfully_saved_message = page.locator("xpath=//p[contains(.,'Successfully Saved')]")
 
+        # Configuration - Email Configuration
+        self.admin_configuration_email_configuration_header = page.locator("xpath=//p[contains(.,'Email Configuration')]")
+
+        # Configuration - Email Subscriptions
+        self.admin_configuration_email_subscriptions_header = page.locator("xpath=//h6[contains(.,'Email Subscriptions')]")
+
         # Configuration - Localization
         self.admin_configuration_localization_localization_header = page.locator("xpath=//h6[contains(.,'Localization')]")
         self.admin_configuration_localization_language_dropdown = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div/form/div[1]/div/div/div/div[2]/div/div[1]/div[2]/i")
         self.admin_configuration_localization_english_option = page.locator("xpath=//div[@role='option'][contains(.,'English (United States)')]")
         self.admin_configuration_localization_date_format_dropdown = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div/form/div[2]/div/div/div/div[2]/div/div[1]/div[2]/i")
         self.admin_configuration_localization_date_option = page.locator("xpath=//span[contains(.,'yyyy-mm-dd')]")
-    
+
+        # Configuration - Language Packages
+        self.admin_configuration_language_packages_header = page.locator("xpath=//h6[contains(.,'Language Packages')]")
+
+        # Configuration - Module Configuration
+        self.admin_configuration_module_configuration_header = page.locator("xpath=//h6[contains(.,'Module Configuration')]")
+
+        # Configuration - Social Media Authentication
+        self.admin_configuration_social_media_authentication_header = page.locator("xpath=//h6[contains(.,'Provider List')]")
+
+        # Configuration - Register OAuth Client
+        self.admin_configuration_register_oauth_client_header = page.locator("xpath=//h6[contains(.,'OAuth Client List')]")
+
+        # Configuration - LDAP Configuration
+        self.admin_configuration_ldap_configuration_header = page.locator("xpath=//h6[contains(.,'LDAP Configuration')]")
+
         self.admin_configuration_localization_save_button = page.locator("xpath=//button[@type='submit']")
     #####################################################################################################################
     # Admin page/section methods
@@ -958,9 +979,16 @@ class AdminPage:
     #####################################################################################################################
     # Configuration section methods
     #####################################################################################################################
+
+    def go_to_admin_configuration_modules_page(self):
+        self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules", timeout=35000)
+
     def click_configuration_submenu(self):
         self.configuration_submenu.click()
         self.page.wait_for_load_state("networkidle")
+
+    def go_to_admin_configuration_email_configuration_page(self):
+        self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/listMailConfiguration", timeout=35000)
 
     def click_email_configuration_submenu(self):
         self.email_configuration_submenu.click()
@@ -997,6 +1025,8 @@ class AdminPage:
     #
     # Admin/Confguration - Localization Methods
     #
+    def go_to_admin_configuration_localization_page(self):
+        self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/localization", timeout=35000)
 
     def click_admin_configuration_localization_language_dropdown(self):
         self.admin_configuration_localization_language_dropdown.click()
