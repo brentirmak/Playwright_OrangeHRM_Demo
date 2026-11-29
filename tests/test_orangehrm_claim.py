@@ -1,5 +1,5 @@
 '''
-(11/6) - 14 Tests
+(11/28) - 15 Tests
 '''
 from datetime import datetime, timedelta
 from playwright.sync_api import Page, expect
@@ -16,10 +16,10 @@ shared_data = {}
 
 def test_HomePage(shared_page):
     print("\nStarting test_HomePage transaction")
-    print("Will go to home page")
-    shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login", timeout=35000)
-    print("Loaded home page")
     home_page = HomePage(shared_page)
+    print("Will go to home page")
+    home_page.go_to_homepage()
+    print("Loaded home page")
     home_page.verify_branding_image_visible()
     print("Verified branding image is visible on the home page")
     print("Ended test_HomePage transaction")
@@ -30,7 +30,7 @@ def test_LoginPage(shared_page):
     print("Enter username and password and click Login button")
     login_page.login("Admin", "admin123")
     print("Clicked Login button")
-    shared_page.wait_for_url("**/dashboard/index", timeout=15000)
+    login_page.wait_for_login_success()
     try:
         print("Will check for the Dashboard header")
         expect(login_page.dashboard_page_header).to_be_visible(timeout=30000)
@@ -42,6 +42,7 @@ def test_LoginPage(shared_page):
 
     print("Ended test_LoginPage transaction")
 
+
 ##################################################################################################################
 # START PRECONDITION SETUP - No Input Data Required
 #
@@ -50,7 +51,7 @@ def test_CheckAdminConfigurationModuleStatus(shared_page):
     print("\nStarting test_CheckAdminConfigurationModuleStatus transaction")
     admin_page = AdminPage(shared_page)
     print("Will go to https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules")
-    shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules", timeout=35000)
+    admin_page.go_to_admin_configuration_modules_page()
     try:
         print("Accessed the Modules page - will verify that we see the Modules Configuration header")
         expect(admin_page.admin_configuration_module_configuration_header).to_be_visible(timeout=20000)
@@ -85,7 +86,7 @@ def test_CheckLocalizationSetup(shared_page):
     
     try:
         print("Starting Localization Setup Check...")
-        shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/localization", timeout=35000)
+        admin_page.go_to_admin_configuration_localization_page()
         print("We should be on the Localization screen - will check for the Localization header being displayed")
         expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
         print("Localization header displayed - will check for the English language being selected")
@@ -125,11 +126,11 @@ def test_CreateEmployeeForClaimUseCases(shared_page):
     pim_page = PIMPage(shared_page)
     pim_page.click_pim_menu()
     print("Clicked PIM menu option")
-    expect(shared_page.get_by_role("heading", name="Employee Information"))
+    expect(pim_page.pim_employee_information_header).to_be_visible(timeout=20000)
     print("Verified Employee Information header - will now click on the Add button")
     pim_page.click_pim_employee_list_add_employee_button()
     print("Clicked on Add button - will verify the Add Employee header")
-    expect(shared_page.get_by_role("heading", name="Add Employee")).to_be_visible(timeout=10000)
+    expect(pim_page.pim_add_employee_header).to_be_visible(timeout=25000)
     print("Verified Add Employee header - will enter the First Name")
     pim_page.click_pim_employee_add_employee_first_name_field()
     pim_page.enter_pim_employee_add_employee_first_name_field_value("FN_ClaimTest")
@@ -142,7 +143,7 @@ def test_CreateEmployeeForClaimUseCases(shared_page):
     print("Entered the employee id, will click on the Save button")
     try:
         pim_page.click_pim_employee_add_employee_save_button()
-        expect(shared_page.get_by_text("Successfully Saved")).to_be_visible(timeout=10000)
+        expect(pim_page.pim_employee_add_employee_successfully_saved_message).to_be_visible(timeout=25000)
         print("User was successfully created")
     except:
         print("User was NOT created - most likely it already exists")
@@ -164,7 +165,7 @@ def test_ClaimConfigurationEventsEventCleanup(shared_page):
         expect(claim_page.claim_configuration_events_header).to_be_visible(timeout=20000)
     except:
         print("2nd try - will go to the Claim->Configuration->Events page via URL")
-        shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/claim/viewEvents", timeout=35000)
+        claim_page.go_to_claim_configuration_events_page()
         print("2nd try - Accessed the Events page via URL - will confirm that we're on the Events page")
         expect(claim_page.claim_configuration_events_header).to_be_visible(timeout=20000)
 
@@ -265,7 +266,7 @@ def test_ClaimConfigurationEventsAddExpenseType(shared_page):
         claim_page.click_claim_configuration_tab()
     except:
         print("2nd Attempt - Navigating directly to the URL")
-        shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/claim/viewAssignClaim", timeout=35000)
+        claim_page.go_to_claim_employee_claims_page()
         expect(claim_page.claim_employee_claims_header).to_be_visible(timeout=20000)
         print("2nd try - Verified that we're on the Employee Claims page - will now click on the Configuration tab")
         claim_page.click_claim_configuration_tab()
@@ -300,7 +301,7 @@ def test_ClaimAssignClaim(shared_page):
         expect(claim_page.claim_employee_claims_header).to_be_visible(timeout=20000)
     except:
         print("2nd Attempt - Navigating directly to the URL")
-        shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/claim/viewAssignClaim", timeout=35000)
+        claim_page.go_to_claim_employee_claims_page()
         expect(claim_page.claim_employee_claims_header).to_be_visible(timeout=20000)
     print("Verified that we're on the Employee Claims page - will click on the Assign Claim tab")
     claim_page.click_claim_assign_claim_tab()
@@ -385,7 +386,7 @@ def test_ClaimConfigurationEventsDeleteExpenseType(shared_page):
         expect(claim_page.claim_employee_claims_header).to_be_visible(timeout=20000)
     except:
         print("2nd Attempt - Navigating directly to the URL")
-        shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/claim/viewAssignClaim", timeout=35000)
+        claim_page.go_to_claim_employee_claims_page()
         expect(claim_page.claim_employee_claims_header).to_be_visible(timeout=20000)
     print("Verified that we're on the Employee Claims page - will now click on the Configuration tab")
     claim_page.click_claim_configuration_tab()
@@ -427,7 +428,7 @@ def test_ClaimConfigurationEventsDeleteEvent(shared_page):
         expect(claim_page.claim_employee_claims_header).to_be_visible(timeout=20000)
     except:
         print("2nd Attempt - Navigating directly to the URL")
-        shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/claim/viewAssignClaim", timeout=35000)
+        claim_page.go_to_claim_employee_claims_page()
         expect(claim_page.claim_employee_claims_header).to_be_visible(timeout=20000)
     print("Verified that we're on the Employee Claims page - will now click on the Configuration tab")
     claim_page.click_claim_configuration_tab()
@@ -463,7 +464,7 @@ def test_DeleteEmployeeForClaimUseCases(shared_page):
     pim_page = PIMPage(shared_page)
     pim_page.click_pim_menu()
     print("Clicked PIM menu option")
-    expect(shared_page.get_by_role("heading", name="Employee Information"))
+    expect(pim_page.pim_employee_information_header).to_be_visible(timeout=25000)
     print("Verified Employee Information header")
     pim_page.click_pim_employee_list_employee_name_field()
     pim_page.enter_pim_employee_list_employee_name_field_value("FN_ClaimTest LN_ClaimTest")
@@ -477,10 +478,10 @@ def test_DeleteEmployeeForClaimUseCases(shared_page):
     print("Clicked on the checkbox associated with the record to delete")
     pim_page.click_pim_employee_list_delete_employee_delete_selected_button()
     print("Clicked on the delete button")
-    expect(shared_page.get_by_text("Are you Sure?")).to_be_visible(timeout=10000)
+    expect(pim_page.pim_employee_delete_employee_confirmation_prompt).to_be_visible(timeout=25000)
     pim_page.click_pim_reports_delete_report_confirm_button()
     print("Clicked on the confirm delete button")
-    expect(shared_page.get_by_text("Successfully deleted")).to_be_visible(timeout=10000)
+    expect(pim_page.pim_employee_delete_successfully_deleted_message).to_be_visible(timeout=25000)
     print("Verified that the Successfully Deleted toast message was displayed")
     print("\nEnded test_DeleteEmployeeForClaimUseCases transaction")
 
