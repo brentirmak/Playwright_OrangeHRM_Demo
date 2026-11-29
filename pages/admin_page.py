@@ -58,6 +58,7 @@ class AdminPage:
 
         # Add Job Title identifiers
         self.admin_job_titles_header = page.locator("xpath=//h6[contains(.,'Job Titles')]")
+        self.admin_job_titles_job_description_column_header = page.locator("xpath=//div[@class='oxd-table-header-cell oxd-padding-cell oxd-table-th'][contains(.,'Job Description')]")
         self.admin_job_titles_add_button = page.locator("xpath=//button[@type='button'][contains(.,'Add')]")
         self.admin_job_titles_add_job_title_header = page.locator("xpath=//h6[@class='oxd-text oxd-text--h6 orangehrm-main-title'][contains(.,'Add Job Title')]")
         self.admin_job_titles_add_job_title_field = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div/form/div[1]/div/div[2]/input")
@@ -84,6 +85,7 @@ class AdminPage:
 
         # Add Employment Status identifiers
         self.admin_job_employment_status_header = page.locator("xpath=//h6[contains(.,'Employment Status')]")
+        self.admin_job_employment_status_column_header = page.locator("xpath=//div[@class='oxd-table-header-cell oxd-padding-cell oxd-table-th'][contains(.,'Employment Status')]")
         self.admin_job_employment_status_add_button = page.locator("xpath=//button[contains(.,'Add')]")
         self.admin_job_employment_status_add_employment_status_header = page.locator("xpath=//h6[contains(.,'Add Employment Status')]")
         self.admin_job_employment_status_add_employment_status_name_field = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div/form/div[1]/div/div[2]/input")
@@ -99,6 +101,7 @@ class AdminPage:
 
         # Add Job Categories identifiers
         self.admin_job_categories_header = page.locator("xpath=//h6[contains(.,'Job Categories')]")
+        self.admin_job_categories_job_category_column_header = page.locator("xpath=//div[@class='oxd-table-header-cell oxd-padding-cell oxd-table-th'][contains(.,'Job Category')]")
         self.admin_job_categories_add_button = page.locator("xpath=//button[contains(.,'Add')]")
         self.admin_job_categories_add_job_category_header = page.locator("xpath=//h6[contains(.,'Add Job Category')]")
         self.admin_job_categories_add_job_category_field = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div/form/div[1]/div/div[2]/input")
@@ -112,6 +115,7 @@ class AdminPage:
 
         # Add Work Shifts identifiers
         self.admin_job_work_shifts_header = page.locator("xpath=//h6[contains(.,'Work Shifts')]")
+        self.admin_job_work_shifts_hours_per_day_column_header = page.locator("xpath=//div[@class='oxd-table-header-cell oxd-padding-cell oxd-table-th'][contains(.,'Hours Per Day')]")
         self.admin_job_work_shifts_add_button = page.locator("xpath=//button[contains(.,'Add')]")
         self.admin_job_work_shifts_add_work_shift_header = page.locator("xpath=//h6[contains(.,'Add Work Shift')]")
         self.admin_job_work_shifts_add_work_shift_name_field = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div/form/div[1]/div/div/div/div[2]/input")

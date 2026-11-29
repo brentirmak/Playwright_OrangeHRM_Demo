@@ -11,10 +11,10 @@ from pages.logout_page import LogoutPage
 
 def test_HomePage(shared_page):
     print("\nStarting test_HomePage transaction")
-    print("Will go to home page")
-    shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login", timeout=35000)
-    print("Loaded home page")
     home_page = HomePage(shared_page)
+    print("Will go to home page")
+    home_page.go_to_homepage()
+    print("Loaded home page")
     home_page.verify_branding_image_visible()
     print("Verified branding image is visible on the home page")
     print("Ended test_HomePage transaction")
@@ -25,7 +25,7 @@ def test_LoginPage(shared_page):
     print("Enter username and password and click Login button")
     login_page.login("Admin", "admin123")
     print("Clicked Login button")
-    shared_page.wait_for_url("**/dashboard/index", timeout=15000)
+    login_page.wait_for_login_success()
     try:
         print("Will check for the Dashboard header")
         expect(login_page.dashboard_page_header).to_be_visible(timeout=30000)
@@ -45,7 +45,7 @@ def test_CheckAdminConfigurationModuleStatus(shared_page):
     print("\nStarting test_CheckAdminConfigurationModuleStatus transaction")
     admin_page = AdminPage(shared_page)
     print("Will go to https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules")
-    shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules", timeout=35000)
+    admin_page.go_to_admin_configuration_modules_page()
     try:
         print("Accessed the Modules page - will verify that we see the Modules Configuration header")
         expect(admin_page.admin_configuration_module_configuration_header).to_be_visible(timeout=20000)
@@ -80,13 +80,13 @@ def test_CheckLocalizationSetup(shared_page):
     
     try:
         print("Starting Localization Setup Check...")
-        shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/localization", timeout=35000)
+        admin_page.go_to_admin_configuration_localization_page()
         print("We should be on the Localization screen - will check for the Localization header being displayed")
-        expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=20000)
+        expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
         print("Localization header displayed - will check for the English language being selected")
-        expect(admin_page.admin_configuration_localization_language_dropdown).to_be_visible(timeout=20000)
+        expect(admin_page.admin_configuration_localization_language_dropdown).to_be_visible(timeout=10000)
         print("The English language is selected, will check for the 'yyyy-dd-mm' format being used")
-        expect(admin_page.admin_configuration_localization_date_format_dropdown).to_be_visible(timeout=20000)
+        expect(admin_page.admin_configuration_localization_date_format_dropdown).to_be_visible(timeout=10000)
         print("The 'yyyy-dd-mm' format is being used")
         print("Localization Setup Check Completed with SUCCESS")
     except:
@@ -102,7 +102,7 @@ def test_CheckLocalizationSetup(shared_page):
         print("Selected the 'yyyy-dd-mm' format - will click on the Save button")
         admin_page.click_admin_configuration_localization_save_button()
         print("Clicked on the Save button - will verify that the Localization header is displayed")
-        expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=20000)
+        expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
         print("Localization Setup Check Completed with SUCCESS")
 
     print("\nEnding test_CheckLocalizationSetup transaction")
@@ -126,7 +126,7 @@ def test_AdminSectionJobTitlesCleanup(shared_page):
     print("Will click on Job Titles submenu under Job submenu")
     admin_page.click_job_titles_submenu()
     print("Clicked on Job Titles submenu under Job submenu")
-    expect(shared_page.get_by_role("columnheader", name="Job Description")).to_be_visible(timeout=20000)
+    expect(admin_page.admin_job_titles_job_description_column_header).to_be_visible(timeout=20000)
     expect(admin_page.admin_job_titles_header).to_be_visible(timeout=20000)
     try:
         print("Verified that we're on the Job Titles page - will proceed with the test record deletion")
@@ -151,7 +151,7 @@ def test_AdminSectionJobEmploymentStatusCleanup(shared_page):
     print("Will click on Employment Status submenu under Job submenu")
     admin_page.click_employment_status_submenu()
     print("Clicked on Employment Status submenu- will verify that we're on the Employment Status page")
-    expect(shared_page.get_by_role("columnheader", name="Employment Status")).to_be_visible(timeout=20000)
+    expect(admin_page.admin_job_employment_status_column_header).to_be_visible(timeout=20000)
     try:
         print("Verified that we are on the Employment Status page - will click on the checkbox of the to be deleted item")
         admin_page.click_admin_job_employment_status_click_checkbox_by_status("Full-Time Contract-To-Hire")
@@ -199,7 +199,7 @@ def test_AdminSectionJobCategoriesCleanup(shared_page):
     print("Will click on Job Categories submenu under Job submenu")
     admin_page.click_job_categories_submenu()
     print("Clicked on Job Categories submenu under Job submenu")
-    expect(shared_page.get_by_role("columnheader", name="Job Category")).to_be_visible(timeout=20000)
+    expect(admin_page.admin_job_categories_job_category_column_header).to_be_visible(timeout=20000)
     try:
         print("Verified that we're on the Job Categories page - will click on the checkbox of the to be deleted item")
         admin_page.click_admin_job_categories_click_checkbox_by_category("Engineering")
@@ -223,7 +223,7 @@ def test_AdminSectionJobWorkShiftCleanup(shared_page):
     print("Will click on Work Shifts submenu under Job submenu")
     admin_page.click_work_shifts_submenu()
     print("Clicked on Work Shifts submenu under Job submenu")
-    expect(shared_page.get_by_role("columnheader", name="Hours Per Day")).to_be_visible(timeout=20000)
+    expect(admin_page.admin_job_work_shifts_hours_per_day_column_header).to_be_visible(timeout=20000)
     try:
         print("Verified that we're on the Work Shifts page - will click on the checkbox of the to be deleted item")
         admin_page.click_admin_job_work_shifts_click_checkbox_by_shift("Default Shift")
@@ -247,7 +247,7 @@ def test_AccessAdminSection(shared_page):
     print("Will click on admin option on the menu")
     admin_page.click_admin_menu()
     print("Clicked on admin option on the menu")
-    expect(shared_page.get_by_role("heading", name="System Users")).to_be_visible(timeout=20000)
+    expect(admin_page.admin_user_management_system_users_label).to_be_visible(timeout=20000)
     print("Verified System Users heading is visible on the admin page")
     print("Ended test_AccessAdminSection transaction")
 
@@ -260,13 +260,11 @@ def test_AdminSectionJobTitlesSubmenu(shared_page):
     print("Will click on Job Titles submenu under Job submenu")
     admin_page.click_job_titles_submenu()
     print("Clicked on Job Titles submenu under Job submenu")
-    expect(shared_page.get_by_role("columnheader", name="Job Description")).to_be_visible(timeout=20000)
+    expect(admin_page.admin_job_titles_job_description_column_header).to_be_visible(timeout=20000)
     print("Verified Job Description column header is visible on the Job Titles submenu page")
     if shared_page.get_by_text("Automaton Tester").count() > 0:
-        #expect(shared_page.get_by_text("Automaton Tester")).to_be_visible(timeout=20000)
         expect(shared_page.get_by_text("Automaton Tester", exact=True)).to_be_visible(timeout=20000)
     else:
-        #expect(shared_page.get_by_text("QA Engineer")).to_be_visible(timeout=20000)
         expect(shared_page.get_by_text("QA Engineer", exact=True)).to_be_visible(timeout=20000)
     print("Verified Automaton Tester job title is visible on the Job Titles submenu page")
     print("Ended test_AdminSectionJobTitlesSubmenu transaction")
@@ -280,7 +278,7 @@ def test_AdminSectionJobTitlesAddJobTitles(shared_page):
     print("Will click on Job Titles submenu under Job submenu")
     admin_page.click_job_titles_submenu()
     print("Clicked on Job Titles submenu under Job submenu")
-    expect(shared_page.get_by_role("columnheader", name="Job Description")).to_be_visible(timeout=20000)
+    expect(admin_page.admin_job_titles_job_description_column_header).to_be_visible(timeout=20000)
     expect(admin_page.admin_job_titles_header).to_be_visible(timeout=20000)
     print("Verified that we're on the Job Titles page - will click on the Add button")
     admin_page.click_admin_job_titles_add_button()
