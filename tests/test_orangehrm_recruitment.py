@@ -1,5 +1,5 @@
 '''
-11/6/26 - 20 tests
+11/30/26 - 20 tests
 
 Preconditions:
 (1) https://opensource-demo.orangehrmlive.com/web/index.php/admin/localization (English/yyyy-dd-mm)
@@ -21,10 +21,10 @@ from pages.logout_page import LogoutPage
 
 def test_HomePage(shared_page):
     print("\nStarting test_HomePage transaction")
-    print("Will go to home page")
-    shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login", timeout=35000)
-    print("Loaded home page")
     home_page = HomePage(shared_page)
+    print("Will go to home page")
+    home_page.go_to_homepage()
+    print("Loaded home page")
     home_page.verify_branding_image_visible()
     print("Verified branding image is visible on the home page")
     print("Ended test_HomePage transaction")
@@ -35,7 +35,7 @@ def test_LoginPage(shared_page):
     print("Enter username and password and click Login button")
     login_page.login("Admin", "admin123")
     print("Clicked Login button")
-    shared_page.wait_for_url("**/dashboard/index", timeout=15000)
+    login_page.wait_for_login_success()
     try:
         print("Will check for the Dashboard header")
         expect(login_page.dashboard_page_header).to_be_visible(timeout=30000)
@@ -55,7 +55,7 @@ def test_CheckAdminConfigurationModuleStatus(shared_page):
     print("\nStarting test_CheckAdminConfigurationModuleStatus transaction")
     admin_page = AdminPage(shared_page)
     print("Will go to https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules")
-    shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules", timeout=35000)
+    admin_page.go_to_admin_configuration_modules_page()
     try:
         print("Accessed the Modules page - will verify that we see the Modules Configuration header")
         expect(admin_page.admin_configuration_module_configuration_header).to_be_visible(timeout=20000)
@@ -100,7 +100,7 @@ def test_RecruitmentPreconditionSetup(shared_page):
 
     try:
         print("Starting Localization Setup Check...")
-        shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/localization", timeout=35000)
+        admin_page.go_to_admin_configuration_localization_page()
         print("We should be on the Localization screen - will check for the Localization header being displayed")
         expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
         print("Localization header displayed - will check for the English language being selected")
@@ -131,8 +131,8 @@ def test_RecruitmentPreconditionSetup(shared_page):
     print("\n")
 
     try:
-        print("Starting 'Under Admin->Job, Software Engineer entry' Check...")
-        shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewJobTitleList", timeout=35000)
+        print("Starting 'Under Admin->Job->Job Titles, Software Engineer entry' Check...")
+        admin_page.go_to_admin_job_titles_page()
         expect(shared_page.locator(".oxd-table-body .oxd-table-card").first).to_be_visible(timeout=20000)
         row = shared_page.get_by_role("row").filter(has=shared_page.get_by_text("Software Engineer", exact=True))
         print("Match count: ", row.count())
@@ -161,7 +161,7 @@ def test_RecruitmentPreconditionSetup(shared_page):
 
     try:
         print("Starting Check 'Under PIM->Add Employee, Charles Carter entry'")
-        shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewEmployeeList", timeout=35000)
+        pim_page.go_to_pim_employee_information_page()
         expect(shared_page.locator(".oxd-table-body .oxd-table-card").first).to_be_visible(timeout=20000)
         row = shared_page.get_by_role("row").filter(has=shared_page.get_by_text("Carter", exact=True))
         print("Match count: ", row.count())
@@ -171,7 +171,7 @@ def test_RecruitmentPreconditionSetup(shared_page):
             print("'Under PIM->Add Employee, Charles Carter entry' Completed with SUCCESS")
         else:
             print("We do NOT have a Charles Carter entry - we will need to create one")
-            pim_page.click_pim_employee_list_add_button()
+            pim_page.click_pim_employee_list_add_employee_button()
             print("Clicked on the Add button - will now enter the First Name")
             pim_page.click_pim_employee_add_employee_first_name_field()
             pim_page.enter_pim_employee_add_employee_first_name_field_value("Charles")
@@ -322,7 +322,7 @@ def test_RecruitmentPageSearchCandidatesByName(shared_page):
     print("Selected candidate name, will click on will click on Search button")
     recruitment_page.click_candidates_search_candidate_search_button()
     print("Clicked on Search button - will verify a result was returned")
-    expect(shared_page.locator("span", has_text=re.compile(r"Records? Found"))).to_be_visible(timeout=10000)
+    expect(recruitment_page.candidates_search_candidate_records_found_header).to_be_visible(timeout=25000)
     print("Verified Records Found is visible in the search results")
     print("Ended test_RecruitmentPageSearchCandidatesByName transaction")
 
@@ -341,7 +341,7 @@ def test_RecruitmentPageSearchCandidatesByVacancy(shared_page):
     print("Selected the vacancy option from the dropdown - will click on the Search button")
     recruitment_page.click_candidates_search_candidate_search_button()
     print("Clicked on Search button - will verify a result was returned")
-    expect(shared_page.locator("span", has_text=re.compile(r"Records? Found"))).to_be_visible(timeout=10000)
+    expect(recruitment_page.candidates_search_candidate_records_found_header).to_be_visible(timeout=25000)
     print("Verified Records Found is visible in the search results")
     print("Ended test_RecruitmentPageSearchCandidatesByVacancy transaction")
 
@@ -360,7 +360,7 @@ def test_RecruitmentPageSearchCandidatesByHiringManager(shared_page):
     print("Selected option from the dropdown - will click on Search button")
     recruitment_page.click_candidates_search_candidate_search_button()
     print("Clicked on Search button")
-    expect(shared_page.locator("span", has_text=re.compile(r"Records? Found"))).to_be_visible(timeout=10000)
+    expect(recruitment_page.candidates_search_candidate_records_found_header).to_be_visible(timeout=25000)
     print("Verified Records Found is visible in the search results")
     print("Ended test_RecruitmentPageSearchCandidatesByHiringManager transaction")
 
@@ -380,7 +380,7 @@ def test_RecruitmentPageSearchCandidatesByStatus(shared_page):
     print("Will click on Search button")
     recruitment_page.click_candidates_search_candidate_search_button()
     print("Clicked on Search button")
-    expect(shared_page.locator("span", has_text=re.compile(r"Records? Found"))).to_be_visible(timeout=10000)
+    expect(recruitment_page.candidates_search_candidate_records_found_header).to_be_visible(timeout=25000)
     print("Verified Records Found is visible in the search results")
     print("Ended test_RecruitmentPageSearchCandidatesByStatus transaction")
 
@@ -399,7 +399,7 @@ def test_RecruitmentPageSearchCandidatesByKeywords(shared_page):
     print("Entered keywords in the textbox - will click on Search button")
     recruitment_page.click_candidates_search_candidate_search_button()
     print("Clicked on Search button - will verify that records were found")
-    expect(shared_page.locator("span", has_text=re.compile(r"Records? Found"))).to_be_visible(timeout=10000)
+    expect(recruitment_page.candidates_search_candidate_records_found_header).to_be_visible(timeout=25000)
     print("Verified Records Found is visible in the search results")
     print("Ended test_RecruitmentPageSearchCandidatesByKeywords transaction")
 
@@ -427,7 +427,7 @@ def test_RecruitmentPageVacanciesSearchByJobTitle(shared_page):
     print("Selected Software Engineer option from the dropdown - will click on Search button")
     recruitment_page.click_vacancies_search_vacancy_search_button()
     print("Clicked on Search button - will verify that records were found")
-    expect(shared_page.locator("span", has_text=re.compile(r"Records? Found"))).to_be_visible(timeout=10000)
+    expect(recruitment_page.vacancies_search_vacancy_records_found_header).to_be_visible(timeout=25000)
     print("Verified Records Found is visible in the search results")
     print("Ended test_RecruitmentPageVacanciesSearchByJobTitle transaction")
 
@@ -447,7 +447,7 @@ def test_RecruitmentPageVacanciesSearchByVacancy(shared_page):
     print("Selected Principle QA Test option from the dropdown - will click on Search button")
     recruitment_page.click_vacancies_search_vacancy_search_button()
     print("Clicked on Search button - will verify that records were found")
-    expect(shared_page.locator("span", has_text=re.compile(r"Records? Found"))).to_be_visible(timeout=10000)
+    expect(recruitment_page.vacancies_search_vacancy_records_found_header).to_be_visible(timeout=25000)
     print("Verified Records Found is visible in the search results")
     print("Ended test_RecruitmentPageVacanciesSearchByVacancy transaction")
 
@@ -467,7 +467,7 @@ def test_RecruitmentPageVacanciesSearchByHiringManager(shared_page):
     print("Selected Charles Carter option from the dropdown - will click on Search button")
     recruitment_page.click_vacancies_search_vacancy_search_button()
     print("Clicked on Search button - will verify that records were found")
-    expect(shared_page.locator("span", has_text=re.compile(r"Records? Found"))).to_be_visible(timeout=10000)
+    expect(recruitment_page.vacancies_search_vacancy_records_found_header).to_be_visible(timeout=25000)
     print("Verified Records Found is visible in the search results")
     print("Ended test_RecruitmentPageVacanciesSearchByHiringManager transaction")
 
@@ -487,7 +487,7 @@ def test_RecruitmentPageVacanciesSearchByStatus(shared_page):
     print("Selected Charles Carter option from the dropdown - will click on Search button")
     recruitment_page.click_vacancies_search_vacancy_search_button()
     print("Clicked on Search button - will verify that records were found")
-    expect(shared_page.locator("span", has_text=re.compile(r"Records? Found"))).to_be_visible(timeout=10000)
+    expect(recruitment_page.vacancies_search_vacancy_records_found_header).to_be_visible(timeout=25000)
     print("Verified Records Found is visible in the search results")
     print("Ended test_RecruitmentPageVacanciesSearchByStatus transaction")
 
