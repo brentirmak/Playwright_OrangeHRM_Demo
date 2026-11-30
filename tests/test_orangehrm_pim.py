@@ -1,5 +1,5 @@
 '''
-11/18 - 15 Tests
+11/30 - 15 Tests
 '''
 from playwright.sync_api import Page, expect
 
@@ -14,10 +14,10 @@ import time
 
 def test_HomePage(shared_page):
     print("\nStarting test_HomePage transaction")
-    print("Will go to home page")
-    shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login", timeout=35000)
-    print("Loaded home page")
     home_page = HomePage(shared_page)
+    print("Will go to home page")
+    home_page.go_to_homepage()
+    print("Loaded home page")
     home_page.verify_branding_image_visible()
     print("Verified branding image is visible on the home page")
     print("Ended test_HomePage transaction")
@@ -28,7 +28,7 @@ def test_LoginPage(shared_page):
     print("Enter username and password and click Login button")
     login_page.login("Admin", "admin123")
     print("Clicked Login button")
-    shared_page.wait_for_url("**/dashboard/index", timeout=15000)
+    login_page.wait_for_login_success()
     try:
         print("Will check for the Dashboard header")
         expect(login_page.dashboard_page_header).to_be_visible(timeout=30000)
@@ -48,7 +48,7 @@ def test_CheckAdminConfigurationModuleStatus(shared_page):
     print("\nStarting test_CheckAdminConfigurationModuleStatus transaction")
     admin_page = AdminPage(shared_page)
     print("Will go to https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules")
-    shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules", timeout=35000)
+    admin_page.go_to_admin_configuration_modules_page()
     try:
         print("Accessed the Modules page - will verify that we see the Modules Configuration header")
         expect(admin_page.admin_configuration_module_configuration_header).to_be_visible(timeout=20000)
@@ -83,13 +83,13 @@ def test_CheckLocalizationSetup(shared_page):
     
     try:
         print("Starting Localization Setup Check...")
-        shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/localization", timeout=35000)
+        admin_page.go_to_admin_configuration_localization_page()
         print("We should be on the Localization screen - will check for the Localization header being displayed")
-        expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=20000)
+        expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
         print("Localization header displayed - will check for the English language being selected")
-        expect(admin_page.admin_configuration_localization_language_dropdown).to_be_visible(timeout=20000)
+        expect(admin_page.admin_configuration_localization_language_dropdown).to_be_visible(timeout=10000)
         print("The English language is selected, will check for the 'yyyy-dd-mm' format being used")
-        expect(admin_page.admin_configuration_localization_date_format_dropdown).to_be_visible(timeout=20000)
+        expect(admin_page.admin_configuration_localization_date_format_dropdown).to_be_visible(timeout=10000)
         print("The 'yyyy-dd-mm' format is being used")
         print("Localization Setup Check Completed with SUCCESS")
     except:
@@ -105,7 +105,7 @@ def test_CheckLocalizationSetup(shared_page):
         print("Selected the 'yyyy-dd-mm' format - will click on the Save button")
         admin_page.click_admin_configuration_localization_save_button()
         print("Clicked on the Save button - will verify that the Localization header is displayed")
-        expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=20000)
+        expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
         print("Localization Setup Check Completed with SUCCESS")
 
     print("\nEnding test_CheckLocalizationSetup transaction")
@@ -121,8 +121,8 @@ def test_EmploymentStatusFullTimePermanentExists(shared_page):
     print("\nStarting test_EmploymentStatusFullTimePermanentExists transaction")
     admin_page = AdminPage(shared_page)
     print("Go to https://opensource-demo.orangehrmlive.com/web/index.php/admin/employmentStatus")
-    shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/employmentStatus", timeout=35000)
-    expect(shared_page.get_by_role("columnheader", name="Employment Status")).to_be_visible(timeout=20000)
+    admin_page.go_to_admin_employment_status_page()
+    expect(admin_page.admin_job_employment_status_header).to_be_visible(timeout=25000)
     try:
         print("We are on the Employment Status page - will check to see if the Full-Time Permanent entry exists")
         expect(admin_page.admin_job_employment_status_full_time_permanent_record).to_be_visible(timeout=10000)
@@ -130,7 +130,7 @@ def test_EmploymentStatusFullTimePermanentExists(shared_page):
     except:
         print("We do not see the Full-Time Permanent entry - need to create it first before proceeding")
         print("Go to URL - will verify that we're on the Add Employment Status page")
-        shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveEmploymentStatus")
+        admin_page.go_to_admin_add_employment_status_page()
         expect(admin_page.admin_job_employment_status_add_employment_status_header).to_be_visible(timeout=20000)
         print("Verified that we're on the Add Employment Status page - will enter the Name")
         admin_page.click_admin_job_employment_status_add_employment_status_name_field()
@@ -156,17 +156,17 @@ def test_PIMPageReportsCleanup(shared_page):
     pim_page = PIMPage(shared_page)
     pim_page.click_pim_menu()
     print("Clicked PIM menu option - will verify that we're on the Employee Information page")
-    expect(shared_page.get_by_role("heading", name="Employee Information"))
+    expect(pim_page.pim_employee_information_header).to_be_visible(timeout=25000)
     print("Verified that we're on the Employee Information page - will now click on the Reports tab")
     pim_page.click_pim_reports_tab()
     print("Clicked on the Reports tab")
-    expect(shared_page.get_by_role("heading", name="Employee Reports")).to_be_visible(timeout=20000)
+    expect(pim_page.pim_reports_employee_reports_header).to_be_visible(timeout=25000)
     try:
         print("Verified Employee Reports header - will click on the trashbin associated with the report to delete")
         pim_page.click_pim_reports_trashbin_of_tobedeleted_item("Temporary Test Report")
         print("Clicked on the trashbin associated with the report - will click on the confirm delete button")
         pim_page.click_pim_reports_delete_report_confirm_button()
-        expect(shared_page.get_by_text("Successfully deleted")).to_be_visible(timeout=20000)
+        expect(pim_page.pim_report_successfully_deleted_message).to_be_visible(timeout=25000)
         print("Clicked on the confirm delete button - Verified that Successfully Deleted toast message was displayed")
     except:
         print("There was no test report to cleanup - proceeding with the tests")
@@ -177,7 +177,7 @@ def test_PIMPageEmployeeListEmployeeCleanup(shared_page):
     pim_page = PIMPage(shared_page)
     pim_page.click_pim_menu()
     print("Clicked PIM menu option")
-    expect(shared_page.get_by_role("heading", name="Employee Information"))
+    expect(pim_page.pim_employee_information_header).to_be_visible(timeout=25000)
     print("Verified Employee Information header")
     try:
         pim_page.click_pim_employee_list_employee_name_field()
@@ -210,11 +210,11 @@ def test_PIMPageEmployeeListCreateEmployee(shared_page):
     pim_page = PIMPage(shared_page)
     pim_page.click_pim_menu()
     print("Clicked PIM menu option")
-    expect(shared_page.get_by_role("heading", name="Employee Information"))
+    expect(pim_page.pim_employee_information_header).to_be_visible(timeout=25000)
     print("Verified Employee Information header - will now click on the Add button")
     pim_page.click_pim_employee_list_add_employee_button()
     print("Clicked on Add button - will verify the Add Employee header")
-    expect(shared_page.get_by_role("heading", name="Add Employee")).to_be_visible(timeout=20000)
+    expect(pim_page.pim_add_employee_header).to_be_visible(timeout=25000)
     try:
         print("1st try - Verified Add Employee header - will enter the First Name")
         pim_page.click_pim_employee_add_employee_first_name_field()
@@ -232,7 +232,7 @@ def test_PIMPageEmployeeListCreateEmployee(shared_page):
     pim_page.enter_pim_employee_add_employee_id_field_value("2000")
     print("Entered the employee id, will click on the Save button")
     pim_page.click_pim_employee_add_employee_save_button()
-    expect(shared_page.get_by_text("Successfully Saved")).to_be_visible(timeout=20000)
+    expect(pim_page.pim_employee_add_employee_successfully_saved_message).to_be_visible(timeout=25000)
     print("\nEnded test_PIMPageEmployeeListCreateEmployee transaction")
 
 def test_PIMPageEmployeeListSearchByEmployeeName(shared_page):
@@ -240,7 +240,7 @@ def test_PIMPageEmployeeListSearchByEmployeeName(shared_page):
     pim_page = PIMPage(shared_page)
     pim_page.click_pim_menu()
     print("Clicked PIM menu option - will verify the Employee Information header")
-    expect(shared_page.get_by_role("heading", name="Employee Information"))
+    expect(pim_page.pim_employee_information_header).to_be_visible(timeout=30000)
     print("Verified Employee Information header - will enter the Employee Name")
     try:
         print("1st attempt")
@@ -251,7 +251,7 @@ def test_PIMPageEmployeeListSearchByEmployeeName(shared_page):
         employee_locator.click()
     except:
         print("2nd Attempt - Navigating directly to the URL")
-        shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewEmployeeList", timeout=35000)
+        pim_page.go_to_pim_employee_information_page()
         pim_page.click_pim_employee_list_employee_name_field()
         pim_page.enter_pim_employee_list_employee_name_field_value("Temporary User")
         print("2nd attempt - Entered the Employee Name - will click on it now")
@@ -305,11 +305,11 @@ def test_PIMPageReportsAddReport(shared_page):
     pim_page = PIMPage(shared_page)
     pim_page.click_pim_menu()
     print("Clicked PIM menu option - will verify that we're on the Employee Information page")
-    expect(shared_page.get_by_role("heading", name="Employee Information"))
+    expect(pim_page.pim_employee_information_header).to_be_visible(timeout=30000)
     print("Verified that we're on the Employee Information page - will now click on the Reports tab")
     pim_page.click_pim_reports_tab()
     print("Clicked on the Reports tab - will verify that we're on the Employee Reports page")
-    expect(shared_page.get_by_role("heading", name="Employee Reports")).to_be_visible(timeout=20000)
+    expect(pim_page.pim_reports_employee_reports_header).to_be_visible(timeout=30000)
     print("Verified Employee Reports header - will click on Add button")
     pim_page.click_pim_reports_employee_reports_add_button()
     print("Clicked on Add button - will verify that we're on the Employee Reports page")
@@ -337,7 +337,7 @@ def test_PIMPageReportsAddReport(shared_page):
     pim_page.click_pim_reports_add_report_add_display_fields_button()
     print("Clicked on Add Display Fields button - will click on Save button")
     pim_page.click_pim_reports_add_report_save_button()
-    expect(shared_page.get_by_text("Successfully Saved")).to_be_visible(timeout=20000)
+    expect(pim_page.pim_reprots_add_report_successfully_saved_message).to_be_visible(timeout=25000)
     print("Clicked on the Save button - Verified that Successfully Saved toast message was displayed")
     print("\nEnded test_PIMPageReportsAddReport transaction")
 
@@ -350,7 +350,7 @@ def test_PIMPageReportsLoadPIMSampleReport(shared_page):
     print("Verified that we're on the Employee Information page - will now click on the Reports tab")
     pim_page.click_pim_reports_tab()
     print("Clicked on the Reports tab - will verify that we're on the Employee Reports page")
-    expect(shared_page.get_by_role("heading", name="Employee Reports")).to_be_visible(timeout=20000)
+    expect(pim_page.pim_reports_employee_reports_header).to_be_visible(timeout=25000)
     print("Verified Employee Reports header - will click on Report Name field")
     pim_page.click_pim_reports_search_report_report_name_field()
     print("Clicked on Report Name field - will enter Temporary Test Report into it")
@@ -364,9 +364,9 @@ def test_PIMPageReportsLoadPIMSampleReport(shared_page):
     print("Will click on the report icon associated with the record")
     pim_page.click_pim_reports_search_report_test_report_icon()
     print("Clicked on the icon associated with the Temporary Test Report")
-    expect(shared_page.get_by_role("heading", name="Temporary Test Report")).to_be_visible(timeout=20000)
+    expect(pim_page.pim_reports_search_report_temporary_test_report_header).to_be_visible(timeout=30000)
     print("Verified that the Temporary Test Report header is visible")
-    expect(shared_page.get_by_text("Employee Id")).to_be_visible(timeout=20000)
+    expect(pim_page.pim_reports_search_report_employee_id_column_header).to_be_visible(timeout=30000)
     print("Verified that the Employee Id column is visible")
     print("\nEnded test_PIMPageReportsLoadPIMSampleReport transaction")
 
@@ -393,7 +393,7 @@ def test_PIMPageEmployeeListDeleteEmployee(shared_page):
     pim_page = PIMPage(shared_page)
     pim_page.click_pim_menu()
     print("Clicked PIM menu option")
-    expect(shared_page.get_by_role("heading", name="Employee Information"))
+    expect(pim_page.pim_employee_information_header).to_be_visible(timeout=30000)
     print("Verified Employee Information header")
     pim_page.click_pim_employee_list_employee_name_field()
     pim_page.enter_pim_employee_list_employee_name_field_value("Temporary User")
@@ -407,10 +407,10 @@ def test_PIMPageEmployeeListDeleteEmployee(shared_page):
     print("Clicked on the checkbox associated with the record to delete")
     pim_page.click_pim_employee_list_delete_employee_delete_selected_button()
     print("Clicked on the delete button")
-    expect(shared_page.get_by_text("Are you Sure?")).to_be_visible(timeout=20000)
+    expect(pim_page.delete_report_confirmation_prompt).to_be_visible(timeout=25000)
     pim_page.click_pim_reports_delete_report_confirm_button()
     print("Clicked on the confirm delete button")
-    expect(shared_page.get_by_text("Successfully deleted")).to_be_visible(timeout=20000)
+    expect(pim_page.pim_report_successfully_deleted_message).to_be_visible(timeout=25000)
     print("Verified that the Successfully Deleted toast message was displayed")
     print("\nEnded test_PIMPageEmployeeListDeleteEmployee transaction")
 
