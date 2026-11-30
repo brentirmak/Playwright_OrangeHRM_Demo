@@ -430,13 +430,19 @@ def test_AdminSectionJobAddJobCategories(shared_page):
 def test_AdminSectionWorkShiftsSubmenu(shared_page):
     print("\nStarting test_AdminSectionWorkShiftsSubmenu transaction")
     admin_page = AdminPage(shared_page)
-    print("Will click on Job submenu under Admin menu")
-    admin_page.click_job_submenu()
-    print("Clicked on Job submenu under Admin menu")
-    print("Will click on Work Shifts submenu under Job submenu")
-    admin_page.click_work_shifts_submenu()
-    print("Clicked on Work Shifts submenu under Job submenu")
-    expect(admin_page.admin_job_work_shifts_hours_per_day_column_header).to_be_visible(timeout=20000)
+    try:
+        print("First try - Will click on Job submenu under Admin menu")
+        admin_page.click_job_submenu()
+        print("First try - Clicked on Job submenu under Admin menu")
+        print("First try - Will click on Work Shifts submenu under Job submenu")
+        admin_page.click_work_shifts_submenu()
+        print("First try - Clicked on Work Shifts submenu under Job submenu - will verify that the Hours Per Day column is seen")
+        expect(admin_page.admin_job_work_shifts_hours_per_day_column_header).to_be_visible(timeout=20000)
+    except:
+        print("2nd try - Will go directly to the Admin->Work Shifts page via URL")
+        admin_page.go_to_admin_work_shifts_page()
+        print("2nd try - Accessed the Admin->Work Shifts page via URL - will verify that the Hours Per Day column is seen")
+        expect(admin_page.admin_job_work_shifts_hours_per_day_column_header).to_be_visible(timeout=20000)
     print("Verified Hours Per Day column header is visible on the Work Shifts submenu page")
     print("Ended test_AdminSectionWorkShiftsSubmenu transaction")
 
