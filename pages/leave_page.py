@@ -5,6 +5,7 @@ class LeavePage:
         self.leave_menu = page.get_by_role("link", name="Leave")
         self.leave_leave_list_header = page.locator("xpath=//h5[contains(.,'Leave List')]")
         self.leave_my_leave_list_header = page.locator("xpath=//h5[contains(.,'My Leave List')]")
+        self.leave_leave_list_search_button = page.locator("xpath=//button[contains(.,'Search')]")
         self.leave_apply_leave_header = page.locator("xpath=//h6[contains(.,'Apply Leave')]")
         self.leave_add_leave_entitlement_header = page.locator("xpath=//p[contains(.,'Add Leave Entitlement')]")
         self.leave_leave_entitlements_header = page.locator("xpath=//h5[contains(.,'Leave Entitlements')]")

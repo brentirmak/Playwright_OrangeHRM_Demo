@@ -6,7 +6,8 @@ class PIMPage:
         self.page = page
         #self.pim_menu = page.get_by_role("link", name="PIM")
         self.pim_menu = page.locator("xpath=//span[@class='oxd-text oxd-text--span oxd-main-menu-item--name'][contains(.,'PIM')]")
-
+        self.pim_page_header = page.locator("xpath=//h6[contains(.,'PIM')]")
+        
         # Employee List / Add Employee
         self.pim_add_employee_header = page.locator("xpath=//h6[contains(.,'Add Employee')]")
         self.pim_employee_list_add_button = page.locator("xpath=//button[@type='button'][contains(.,'Add')]")
