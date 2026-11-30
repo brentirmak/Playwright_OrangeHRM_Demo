@@ -1,5 +1,5 @@
 '''
-(11/13) - 18 Tests
+(11/30) - 18 Tests
 '''
 from datetime import datetime, timedelta
 
@@ -15,10 +15,10 @@ import time
 
 def test_HomePage(shared_page):
     print("\nStarting test_HomePage transaction")
-    print("Will go to home page")
-    shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login", timeout=35000)
-    print("Loaded home page")
     home_page = HomePage(shared_page)
+    print("Will go to home page")
+    home_page.go_to_homepage()
+    print("Loaded home page")
     home_page.verify_branding_image_visible()
     print("Verified branding image is visible on the home page")
     print("Ended test_HomePage transaction")
@@ -29,7 +29,7 @@ def test_LoginPage(shared_page):
     print("Enter username and password and click Login button")
     login_page.login("Admin", "admin123")
     print("Clicked Login button")
-    shared_page.wait_for_url("**/dashboard/index", timeout=15000)
+    login_page.wait_for_login_success()
     try:
         print("Will check for the Dashboard header")
         expect(login_page.dashboard_page_header).to_be_visible(timeout=30000)
@@ -49,7 +49,7 @@ def test_CheckAdminConfigurationModuleStatus(shared_page):
     print("\nStarting test_CheckAdminConfigurationModuleStatus transaction")
     admin_page = AdminPage(shared_page)
     print("Will go to https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules")
-    shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules", timeout=35000)
+    admin_page.go_to_admin_configuration_modules_page()
     try:
         print("Accessed the Modules page - will verify that we see the Modules Configuration header")
         expect(admin_page.admin_configuration_module_configuration_header).to_be_visible(timeout=20000)
@@ -84,13 +84,13 @@ def test_CheckLocalizationSetup(shared_page):
     
     try:
         print("Starting Localization Setup Check...")
-        shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/localization", timeout=35000)
+        admin_page.go_to_admin_configuration_localization_page()
         print("We should be on the Localization screen - will check for the Localization header being displayed")
-        expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=20000)
+        expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
         print("Localization header displayed - will check for the English language being selected")
-        expect(admin_page.admin_configuration_localization_language_dropdown).to_be_visible(timeout=20000)
+        expect(admin_page.admin_configuration_localization_language_dropdown).to_be_visible(timeout=10000)
         print("The English language is selected, will check for the 'yyyy-dd-mm' format being used")
-        expect(admin_page.admin_configuration_localization_date_format_dropdown).to_be_visible(timeout=20000)
+        expect(admin_page.admin_configuration_localization_date_format_dropdown).to_be_visible(timeout=10000)
         print("The 'yyyy-dd-mm' format is being used")
         print("Localization Setup Check Completed with SUCCESS")
     except:
@@ -106,7 +106,7 @@ def test_CheckLocalizationSetup(shared_page):
         print("Selected the 'yyyy-dd-mm' format - will click on the Save button")
         admin_page.click_admin_configuration_localization_save_button()
         print("Clicked on the Save button - will verify that the Localization header is displayed")
-        expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=20000)
+        expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
         print("Localization Setup Check Completed with SUCCESS")
 
     print("\nEnding test_CheckLocalizationSetup transaction")
@@ -125,7 +125,7 @@ def test_AccessTimeSection(shared_page):
     print("Clicked on the timesheets submenu")
     time_page.click_my_timesheets_submenu()
     print("Clicked on the My Timesheets submenu")
-    expect(shared_page.get_by_role("heading", name="My Timesheet")).to_be_visible(timeout=20000)
+    expect(time_page.timesheets_my_timesheet_header).to_be_visible(timeout=25000)
     print("Verified that the My Timesheet header was displayed")
     print("\nEnded test_AccessTimeSection transaction")
 
@@ -141,7 +141,7 @@ def test_AccessAttendanceMyRecordsPage(shared_page):
     print("Clicked on the Attendance submenu")
     time_page.click_my_records_submenu()
     print("Clicked on the My Records submenu")
-    expect(shared_page.get_by_role("heading", name="My Attendance Records")).to_be_visible(timeout=20000)
+    expect(time_page.time_attendance_my_records_my_attendance_records_header).to_be_visible(timeout=25000)
     print("Verified that the My Attendance Records header was displayed")
     print("\nEnded test_AccessAttendanceMyRecordsPage transaction")
 
@@ -157,7 +157,7 @@ def test_AttendanceMyRecordsCleanup(shared_page):
     print("Clicked on the Attendance submenu")
     time_page.click_my_records_submenu()
     print("Clicked on the My Records submenu")
-    expect(shared_page.get_by_role("heading", name="My Attendance Records")).to_be_visible(timeout=20000)
+    expect(time_page.time_attendance_my_records_my_attendance_records_header).to_be_visible(timeout=25000)
     print("Verified that we're on the My Attendance Records page - will now perform the cleanup")
 
     try:
@@ -193,10 +193,10 @@ def test_AccessAttendancePunchInOutPage(shared_page):
     print("Clicked on PunchIn/Punchout submenu")
 
     try:
-        expect(shared_page.get_by_role("heading", name="Punch In")).to_be_visible(timeout=20000)
+        expect(time_page.time_attendance_punchinpunchout_punchin_label).to_be_visible(timeout=25000)
         print("Verified that the Punch In header was displayed")
     except:
-        expect(shared_page.get_by_role("heading", name="Punch Out")).to_be_visible(timeout=20000)
+        expect(time_page.time_attendance_punchinpunchout_punchout_label).to_be_visible(timeout=25000)
         print("Verified that the Punch Out header was displayed --- need to click out to Punch Out/reset")
         expect(time_page.time_attendance_punchinpunchedout_punched_in_time_label).to_be_visible(timeout=20000)
         print("Verified that the Punched in time label is displayed - will click on punch out")
@@ -218,7 +218,7 @@ def test_AttendancePunchIn(shared_page):
     print("Clicked on the Attendance submenu")
     time_page.click_punchin_punchout_submenu()
     print("Clicked on PunchIn/Punchout submenu")
-    expect(shared_page.get_by_role("heading", name="Punch In")).to_be_visible(timeout=20000)
+    expect(time_page.time_attendance_punchinpunchout_punchin_label).to_be_visible(timeout=25000)
     #print("Verified that the Punch In header was displayed - will enter Date")
     #punch_in_date = datetime.now().strftime("%Y-%d-%m")
     #print("Current punch in date: ", punch_in_date)
@@ -245,7 +245,7 @@ def test_AttendancePunchOut(shared_page):
         expect(time_page.employee_timesheets_header).to_be_visible(timeout=20000)
     except:
         print("2nd try - Will access the Time section/page via URL")
-        shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/time/viewEmployeeTimesheet", timeout=35000)
+        time_page.go_to_time_employee_timesheet_page()
         print("2nd try - Acessed the Time section/page via URL - will verify that we're on the Select Employee page")
         expect(time_page.employee_timesheets_header).to_be_visible(timeout=20000)
         
@@ -254,7 +254,7 @@ def test_AttendancePunchOut(shared_page):
     print("Clicked on the Attendance submenu")
     time_page.click_punchin_punchout_submenu()
     print("Clicked on PunchIn/Punchout submenu")
-    expect(shared_page.get_by_role("heading", name="Punch Out")).to_be_visible(timeout=20000)
+    expect(time_page.time_attendance_punchinpunchout_punchout_label).to_be_visible(timeout=25000)
     #print("Verified that the Punch Out header was displayed - will enter Date")
     #punch_out_date = datetime.now().strftime("%Y-%d-%m")
     #print("Current punch out date: ", punch_out_date)
@@ -281,13 +281,13 @@ def test_AccessAttendanceEmployeeRecordsPage(shared_page):
         expect(time_page.employee_timesheets_header).to_be_visible(timeout=20000)
     except:
         print("2nd try - Will access the Time section/page via URL")
-        shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/time/viewEmployeeTimesheet", timeout=35000)
+        time_page.go_to_time_employee_timesheet_page()
     print("Verified that we're on the Select Employee page - Will click on the Attendance submenu")
     time_page.click_attendance_submenu()
     print("Clicked on the Attendance submenu")
     time_page.click_employee_records_submenu()
     print("Clicked on the Employee Records submenu")
-    expect(shared_page.get_by_role("heading", name="Employee Attendance Records")).to_be_visible(timeout=20000)
+    expect(time_page.time_attendance_employee_attendance_records).to_be_visible(timeout=25000)
     print("Verified that the Employee Attendance Reocrds header was displayed")
     print("\nEnded test_AccessAttendanceEmployeeRecordsPage transaction")
 
@@ -301,7 +301,7 @@ def test_AccessAttendanceConfigurationPage(shared_page):
         expect(time_page.employee_timesheets_header).to_be_visible(timeout=20000)
     except:
         print("2nd try - Will access the Time landing page via URL")
-        shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/time/viewEmployeeTimesheet", timeout=35000)
+        time_page.go_to_time_employee_timesheet_page()
         print("2nd try - Access the Time landing page via URL - will verify that we're on the Select Employee page")
         expect(time_page.employee_timesheets_header).to_be_visible(timeout=20000)
     print("Will click on the Attendance submenu")
@@ -309,7 +309,7 @@ def test_AccessAttendanceConfigurationPage(shared_page):
     print("Clicked on the Attendance submenu")
     time_page.click_configuration_submenu()
     print("Clicked on the Configuration submenu")
-    expect(shared_page.get_by_role("heading", name="Attendance Configuration")).to_be_visible(timeout=20000)
+    expect(time_page.time_attendance_configuration_header).to_be_visible(timeout=25000)
     print("Verified that the Attendance Configuration header was displayed")
     print("\nEnded test_AccessAttendanceConfigurationPage transaction")
 
@@ -325,7 +325,7 @@ def test_AccessReportsProjectReportsPage(shared_page):
     print("Clicked on the Reports submenu")
     time_page.click_project_reports_submenu()
     print("Clicked on the Project Reports submenu")
-    expect(shared_page.get_by_role("heading", name="Project Report")).to_be_visible(timeout=20000)
+    expect(time_page.time_reports_project_reports_header).to_be_visible(timeout=25000)
     print("Verified that the Project Report header was displayed")
     print("\nEnded test_AccessReportsProjectReportsPage transaction")
 
@@ -341,7 +341,7 @@ def test_AccessReportsEmployeeReportsPage(shared_page):
     print("Clicked on the Reports submenu")
     time_page.click_employee_reports_submenu()
     print("Clicked on the Employee Reports submenu")
-    expect(shared_page.get_by_role("heading", name="Employee Report")).to_be_visible(timeout=20000)
+    expect(time_page.time_reports_employee_report_header).to_be_visible(timeout=25000)
     print("Verified that the Employee Report header was displayed")
     print("\nEnded test_AccessReportsEmployeeReportsPage transaction")
 
@@ -357,7 +357,7 @@ def test_AccessReportsAtendanceSummaryPage(shared_page):
     print("Clicked on the Reports submenu")
     time_page.click_attendance_summary_submenu()
     print("Clicked on the Attendance Summary submenu")
-    expect(shared_page.get_by_role("heading", name="Attendance Total Summary")).to_be_visible(timeout=20000)
+    expect(time_page.time_reports_attendance_total_summary_report_header).to_be_visible(timeout=25000)
     print("Verified that the Attendance Total Summary header was displayed")
     print("\nEnded test_AccessReportsAtendanceSummaryPage transaction")
 
@@ -373,7 +373,7 @@ def test_AccessProjectInfoCustomersPage(shared_page):
     print("Will click on the Customers submenu")
     time_page.click_customers_submenu()
     print("Clicked on the Customers submenu")
-    expect(shared_page.get_by_role("heading", name="Customers")).to_be_visible(timeout=20000)
+    expect(time_page.time_project_info_customers_header).to_be_visible(timeout=25000)
     print("Verified that the Customers heading was displayed")
     expect(shared_page.get_by_text("Records Found")).to_be_visible(timeout=20000)
     print("Verified that the Records Found text was displayed")
@@ -391,7 +391,7 @@ def test_AccessProjectInfoProjectsPage(shared_page):
     print("Will click on the Projects submenu")
     time_page.click_projects_submenu()
     print("Clicked on the Projects submenu")
-    expect(shared_page.get_by_role("heading", name="Projects")).to_be_visible(timeout=20000)
+    expect(time_page.time_project_info_projects_header).to_be_visible(timeout=25000)
     print("Verified that the Projects heading was displayed")
     print("\nEnded test_AccessProjectInfoProjectsPage transaction")
 

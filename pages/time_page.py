@@ -21,8 +21,33 @@ class TimePage:
         self.employee_timesheets_header = page.locator("xpath=//h6[contains(.,'Select Employee')]")
 
         #####################################################################################################################
+        # Timesheets - My Timesheet
+        self.timesheets_my_timesheet_header = page.locator("xpath=//h6[contains(.,'My Timesheet')]")
+
+        # Attendance - Employee Records
+        self.time_attendance_employee_attendance_records = page.locator("xpath=//h5[contains(.,'Employee Attendance Records')]")
+
+        # Attendance - Configuration
+        self.time_attendance_configuration_header = page.locator("xpath=//h6[contains(.,'Attendance Configuration')]")
+
+        # Project Report
+        self.time_reports_project_reports_header = page.locator("xpath=//h5[contains(.,'Project Report')]")
+
+        # Employee Report
+        self.time_reports_employee_report_header = page.locator("xpath=//h5[contains(.,'Employee Report')]")
+
+        # Attendance Total Summary Report
+        self.time_reports_attendance_total_summary_report_header = page.locator("xpath=//h5[contains(.,'Attendance Total Summary Report')]")
+
+        # Project Info - Customers
+        self.time_project_info_customers_header = page.locator("xpath=//h6[contains(.,'Customers')]")
+
+        # Project Info - Projects
+        self.time_project_info_projects_header = page.locator("xpath=//h5[contains(.,'Projects')]")
+        #####################################################################################################################
         #
         # Attendance My Records page
+        self.time_attendance_my_records_my_attendance_records_header = page.locator("xpath=//h5[contains(.,'My Attendance Records')]")
         self.time_attendance_my_records_delete_all_checkbox = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div[2]/div[3]/div/div[1]/div/div[1]/div/label/span/i")
         self.time_attendance_my_records_trash_icons = page.locator("//div[contains(@class, 'orangehrm-container')]//i[contains(@class,'oxd-icon bi-trash')]")
         self.time_attendance_my_records_delete_selected_button = page.locator("xpath=//button[@type='button'][contains(.,'Delete Selected')]")
@@ -45,6 +70,9 @@ class TimePage:
         self.time_attendance_punchinpunchedout_punched_in_time_label = page.locator("xpath=//label[contains(.,'Punched in time')]")
         self.time_attendance_punchout_successfully_saved_message = page.locator("xpath=//p[contains(.,'Successfully Saved')]")
         self.time_attendance_punchin_successfully_saved_message = page.locator("xpath=//p[contains(.,'Successfully Saved')]")
+
+    def go_to_time_employee_timesheet_page(self):
+        self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/time/viewEmployeeTimesheet", timeout=35000)
 
     def click_time_menu(self):
         self.time_menu.click()
