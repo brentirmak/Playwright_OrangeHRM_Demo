@@ -459,6 +459,9 @@ class AdminPage:
     def go_to_admin_work_shifts_page(self):
         self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/workShift", timeout=35000)
 
+    def go_to_admin_job_titles_page(self):
+        self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewJobTitleList", timeout=35000)
+
     def click_job_submenu(self):
         self.job_submenu.click()
         self.page.wait_for_load_state("networkidle")

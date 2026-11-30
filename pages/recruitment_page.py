@@ -48,6 +48,8 @@ class RecruitmentPage:
 
         self.candidates_search_candidate_search_button = page.locator("xpath=//button[contains(.,'Search')]")
         self.candidates_search_candidate_record_found_header = page.locator("xpath=//span[contains(.,'(1) Record Found')]")
+        self.candidates_search_candidate_records_found_header = page.locator("span", has_text=re.compile(r"Records? Found"))
+
         self.candidates_search_candidate_no_record_found_header = page.locator("xpath=//span[@class='oxd-text oxd-text--span'][contains(.,'No Records Found')]")
 
         ########################################################################################################################################
@@ -89,6 +91,7 @@ class RecruitmentPage:
 
         self.vacancies_search_vacancy_search_button = page.locator("xpath=//button[contains(.,'Search')]")
         self.vacancies_search_vacancy_record_found_header = page.locator("xpath=//span[contains(.,'(1) Record Found')]")
+        self.vacancies_search_vacancy_records_found_header = page.locator("span", has_text=re.compile(r"Records? Found"))
     ########################################################################################################################################
     # Recruitment section/page methods
     #
