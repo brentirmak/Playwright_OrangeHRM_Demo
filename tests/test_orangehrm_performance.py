@@ -1,5 +1,5 @@
 '''
-11/11/26 - 23 tests
+11/30/26 - 23 tests
 Preconditions: 
 Charles Carter - EmployeeId: 3200
 Peter Mac Anderson - EmployeeId: 0007, Job Title: Chief Financial Officer, Job Category: Officials and Managers, Sub Unit: Administration, Location: New York Sales Office
@@ -21,10 +21,10 @@ from pages.logout_page import LogoutPage
 
 def test_HomePage(shared_page):
     print("\nStarting test_HomePage transaction")
-    print("Will go to home page")
-    shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login", timeout=35000)
-    print("Loaded home page")
     home_page = HomePage(shared_page)
+    print("Will go to home page")
+    home_page.go_to_homepage()
+    print("Loaded home page")
     home_page.verify_branding_image_visible()
     print("Verified branding image is visible on the home page")
     print("Ended test_HomePage transaction")
@@ -35,7 +35,7 @@ def test_LoginPage(shared_page):
     print("Enter username and password and click Login button")
     login_page.login("Admin", "admin123")
     print("Clicked Login button")
-    shared_page.wait_for_url("**/dashboard/index", timeout=15000)
+    login_page.wait_for_login_success()
     try:
         print("Will check for the Dashboard header")
         expect(login_page.dashboard_page_header).to_be_visible(timeout=30000)
@@ -55,7 +55,7 @@ def test_CheckAdminConfigurationModuleStatus(shared_page):
     print("\nStarting test_CheckAdminConfigurationModuleStatus transaction")
     admin_page = AdminPage(shared_page)
     print("Will go to https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules")
-    shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules", timeout=35000)
+    admin_page.go_to_admin_configuration_modules_page()
     try:
         print("Accessed the Modules page - will verify that we see the Modules Configuration header")
         expect(admin_page.admin_configuration_module_configuration_header).to_be_visible(timeout=20000)
@@ -90,13 +90,13 @@ def test_CheckLocalizationSetup(shared_page):
     
     try:
         print("Starting Localization Setup Check...")
-        shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/localization", timeout=35000)
+        admin_page.go_to_admin_configuration_localization_page()
         print("We should be on the Localization screen - will check for the Localization header being displayed")
-        expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=30000)
+        expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
         print("Localization header displayed - will check for the English language being selected")
-        expect(admin_page.admin_configuration_localization_language_dropdown).to_be_visible(timeout=30000)
+        expect(admin_page.admin_configuration_localization_language_dropdown).to_be_visible(timeout=10000)
         print("The English language is selected, will check for the 'yyyy-dd-mm' format being used")
-        expect(admin_page.admin_configuration_localization_date_format_dropdown).to_be_visible(timeout=30000)
+        expect(admin_page.admin_configuration_localization_date_format_dropdown).to_be_visible(timeout=10000)
         print("The 'yyyy-dd-mm' format is being used")
         print("Localization Setup Check Completed with SUCCESS")
     except:
@@ -112,7 +112,7 @@ def test_CheckLocalizationSetup(shared_page):
         print("Selected the 'yyyy-dd-mm' format - will click on the Save button")
         admin_page.click_admin_configuration_localization_save_button()
         print("Clicked on the Save button - will verify that the Localization header is displayed")
-        expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=30000)
+        expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
         print("Localization Setup Check Completed with SUCCESS")
 
     print("\nEnding test_CheckLocalizationSetup transaction")
@@ -128,7 +128,7 @@ def test_AccessPerformanceSection(shared_page):
     performance_page.click_performance_menu()
     print("Clicked on the Performance menu item")
     expect(shared_page.locator("div").filter(has_text=re.compile(r"^PerformanceManage Reviews$"))).to_be_visible(timeout=30000)
-    expect(shared_page.get_by_role("heading", name="Employee Reviews")).to_be_visible(timeout=30000)
+    expect(performance_page.performance_manage_reviews_employee_reviews_header).to_be_visible(timeout=25000)
     print("Verified that the Employee Reviews header was displayed")
     print("\nEnded test_AccessPerformanceSection transaction")
 
@@ -140,11 +140,11 @@ def test_PIMPagePreReqCreateCharlesCarterEmployee(shared_page):
     pim_page = PIMPage(shared_page)
     pim_page.click_pim_menu()
     print("Clicked PIM menu option")
-    expect(shared_page.get_by_role("heading", name="Employee Information"))
+    expect(pim_page.pim_employee_information_header).to_be_visible(timeout=25000)
     print("Verified Employee Information header - will now click on the Add button")
     pim_page.click_pim_employee_list_add_employee_button()
     print("Clicked on Add button - will verify the Add Employee header")
-    expect(shared_page.get_by_role("heading", name="Add Employee")).to_be_visible(timeout=30000)
+    expect(pim_page.pim_add_employee_header).to_be_visible(timeout=25000)
     print("Verified Add Employee header - will enter the First Name")
     pim_page.click_pim_employee_add_employee_first_name_field()
     pim_page.enter_pim_employee_add_employee_first_name_field_value("Charles")
@@ -157,7 +157,7 @@ def test_PIMPagePreReqCreateCharlesCarterEmployee(shared_page):
     try:
         print("Entered the employee id, will click on the Save button")
         pim_page.click_pim_employee_add_employee_save_button()
-        expect(shared_page.get_by_text("Successfully Saved")).to_be_visible(timeout=30000)
+        expect(pim_page.pim_employee_add_employee_successfully_saved_message).to_be_visible(timeout=25000)
         print("Successfully created the Charles Carter employee")
     except:
         print("Was not able to create the Charles Carter employee - most likely it already exists")
@@ -168,11 +168,11 @@ def test_PIMPagePreReqCreatePeterMacAndersonEmployee(shared_page):
     pim_page = PIMPage(shared_page)
     pim_page.click_pim_menu()
     print("Clicked PIM menu option")
-    expect(shared_page.get_by_role("heading", name="Employee Information"))
+    expect(pim_page.pim_employee_information_header).to_be_visible(timeout=25000)
     print("Verified Employee Information header - will now click on the Add button")
     pim_page.click_pim_employee_list_add_employee_button()
     print("Clicked on Add button - will verify the Add Employee header")
-    expect(shared_page.get_by_role("heading", name="Add Employee")).to_be_visible(timeout=30000)
+    expect(pim_page.pim_add_employee_header).to_be_visible(timeout=25000)
     print("Verified Add Employee header - will enter the First Name")
     pim_page.click_pim_employee_add_employee_first_name_field()
     pim_page.enter_pim_employee_add_employee_first_name_field_value("Peter")
@@ -189,7 +189,7 @@ def test_PIMPagePreReqCreatePeterMacAndersonEmployee(shared_page):
     try:
         print("Entered the employee id, will click on the Save button")
         pim_page.click_pim_employee_add_employee_save_button()
-        expect(shared_page.get_by_text("Successfully Saved")).to_be_visible(timeout=30000)
+        expect(pim_page.pim_employee_add_employee_successfully_saved_message).to_be_visible(timeout=25000)
         print("Successfully created the Peter Mac Anderson employee")
     except:
         print("Was not able to create the Charles Carter employee - most likely it already exists")
@@ -200,7 +200,7 @@ def test_PIMPagePreReqCreateSoftwareEngineer(shared_page):
     admin_page = AdminPage(shared_page)
     try:
         print("Will go to https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveJobTitle")
-        shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveJobTitle", timeout=35000)
+        admin_page.go_to_admin_add_job_title_page()
         expect(admin_page.admin_job_titles_add_job_title_header).to_be_visible(timeout=20000)
         print("We are on the Add Job Title page - will now enter the job Title")
         admin_page.click_admin_job_titles_add_job_title_field()
@@ -235,7 +235,7 @@ def test_PerformanceConfigureKPIsCleanupKPI(shared_page):
     print("Will click on the KPIs submenu under Configure submenu")
     performance_page.click_performance_configure_kpis_submenu()
     print("Clicked on the KPIs submenu item")
-    expect(shared_page.get_by_role("heading", name="Key Performance Indicators")).to_be_visible(timeout=30000)
+    expect(performance_page.performance_configure_kpis_key_performance_indicators_for_job_title_header).to_be_visible(timeout=25000)
     print("Verified that we're on the KPI page - will select the Job Title to be searched")
     performance_page.click_performance_configure_kpis_job_title_dropdown()
     performance_page.click_performance_configure_kpis_job_title_software_engineer_option()
@@ -268,7 +268,7 @@ def test_PerformanceTrackersPerformanceTrackerCleanup(shared_page):
     print("Will click on the Trackers submenu under Configure submenu")
     performance_page.click_performance_configure_trackers_submenu()
     print("Clicked on the Trackers submenu item")
-    expect(shared_page.get_by_role("heading", name="Performance Trackers")).to_be_visible(timeout=30000)
+    expect(performance_page.performance_configure_trackers_performance_header).to_be_visible(timeout=25000)
     print("Verified that the Performance Trackers header was displayed - will search for the record to be deleted")
     performance_page.click_performance_configure_trackers_performance_tracker_employee_name_field()
     performance_page.enter_performance_configure_trackers_performance_tracker_employee_name_field_value("Charles Carter")
@@ -322,7 +322,7 @@ def test_PerformanceConfigureKPIsCreateKPI(shared_page):
     print("Will click on the KPIs submenu under Configure submenu")
     performance_page.click_performance_configure_kpis_submenu()
     print("Clicked on the KPIs submenu item")
-    expect(shared_page.get_by_role("heading", name="Key Performance Indicators")).to_be_visible(timeout=30000)
+    expect(performance_page.performance_configure_kpis_key_performance_indicators_for_job_title_header).to_be_visible(timeout=25000)
     print("Verified that we're on the KPI page - will click on the Add button")
     performance_page.click_performance_configure_kpis_add_button()
     print("Clicked on the Add button - will verify that we're on the Add Key Performance Indicator page")
@@ -350,7 +350,7 @@ def test_KPISearchByJobTitle(shared_page):
         expect(performance_page.performance_manage_reviews_employee_reviews_header).to_be_visible(timeout=30000)
     except:
         print("2nd try - Will access the Performance section/page via URL")
-        shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/performance/searchEvaluatePerformanceReview", timeout=35000)
+        performance_page.go_to_performance_page()
         print("2nd try - Accessed Performance section/page via URL - will verify that we're on the Employee Reviews (default) page")
         expect(performance_page.performance_manage_reviews_employee_reviews_header).to_be_visible(timeout=30000)
         
@@ -388,7 +388,7 @@ def test_AccessPerformanceTrackersSubmenu(shared_page):
     print("Will click on the Trackers submenu under Configure submenu")
     performance_page.click_performance_configure_trackers_submenu()
     print("Clicked on the Trackers submenu item")
-    expect(shared_page.get_by_role("heading", name="Performance Trackers")).to_be_visible(timeout=30000)
+    expect(performance_page.performance_configure_trackers_performance_header).to_be_visible(timeout=30000)
     print("Verified that the Performance Trackers header was displayed")
     print("\nEnded test_AccessPerformanceTrackersSubmenu transaction")
 
@@ -405,7 +405,7 @@ def test_PerformanceTrackersAddPerformanceTracker(shared_page):
     print("Will click on the Trackers submenu under Configure submenu")
     performance_page.click_performance_configure_trackers_submenu()
     print("Clicked on the Trackers submenu item")
-    expect(shared_page.get_by_role("heading", name="Performance Trackers")).to_be_visible(timeout=30000)
+    expect(performance_page.performance_configure_trackers_performance_header).to_be_visible(timeout=30000)
     print("Verified that the Performance Trackers header was displayed - will click on the Add button")
     performance_page.click_performance_configure_trackers_performance_tracker_add_button()
     print("Clicked on the Add button - will verify that we're on the Add Performance Tracker page")
@@ -435,7 +435,7 @@ def test_AccessPerformanceManageReviewsSubmenu(shared_page):
         expect(performance_page.performance_manage_reviews_employee_reviews_header).to_be_visible(timeout=30000)
     except:
         print("2nd try - Will access the Performance section/page via URL")
-        shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/performance/searchEvaluatePerformanceReview", timeout=35000)
+        performance_page.go_to_performance_page()
         print("2nd try - Accessed the Performance section/page via URL - will verify that we're on the Employee Reviews (default) page")
         expect(performance_page.performance_manage_reviews_employee_reviews_header).to_be_visible(timeout=30000)
     print("Verified that we're on the Employee Reviews page - will click on the Manage Reviews submenu under Performance section/page")
@@ -443,7 +443,7 @@ def test_AccessPerformanceManageReviewsSubmenu(shared_page):
     print("Clicked on the Manage Reviews submenu item")
     performance_page.click_performance_manage_reviews_manage_reviews_submenu()
     print("Clicked on the Manage Reviews submenu item under Manage Reviews")
-    expect(shared_page.get_by_role("heading", name="Manage Performance Reviews")).to_be_visible(timeout=30000)
+    expect(performance_page.performance_manage_reviews_manage_reviews_header).to_be_visible(timeout=25000)
     print("Verified that the Manage Performance Reviews header was displayed")
     print("\nEnded test_AccessPerformanceManageReviewsSubmenu transaction")
 
@@ -460,7 +460,7 @@ def test_AccessPerformanceMyReviewsSubmenu(shared_page):
     print("Will click on the My Reviews submenu under Performance section/page")
     performance_page.click_performance_manage_reviews_myreviews_submenu()
     print("Clicked on the My Reviews submenu item")
-    expect(shared_page.get_by_role("heading", name="My Reviews")).to_be_visible(timeout=30000)
+    expect(performance_page.performance_manage_reviews_my_reviews_header).to_be_visible(timeout=25000)
     print("Verified that the My Reviews header was displayed")
     print("\nEnded test_AccessPerformanceMyReviewsSubmenu transaction")
 
@@ -476,7 +476,7 @@ def test_AccessPerformanceEmployeeReviewsSubmenu(shared_page):
     print("Will click on the Employee Reviews submenu under Performance section/page")
     performance_page.click_performance_manage_reviews_employee_reviews_submenu()
     print("Clicked on the Employee Reviews submenu item")
-    expect(shared_page.get_by_role("heading", name="Employee Reviews")).to_be_visible(timeout=30000)
+    expect(performance_page.performance_manage_reviews_employee_reviews_header).to_be_visible(timeout=25000)
     print("Verified that the Employee Performance Reviews header was displayed")
     print("\nEnded test_AccessPerformanceEmployeeReviewsSubmenu transaction")
 
@@ -490,7 +490,7 @@ def test_AccessPerformanceMyTrackersSubmenu(shared_page):
     print("Verified that we're on the Employee Reviews page - will click on the My Trackers submenu under Performance section/page")
     performance_page.click_performance_my_trackers_submenu()
     print("Clicked on the My Trackers submenu item")
-    expect(shared_page.get_by_role("heading", name="My Performance Trackers")).to_be_visible(timeout=30000)
+    expect(performance_page.performance_my_trackers_my_performance_trackers_header).to_be_visible(timeout=30000)
     print("Verified that the My Trackers header was displayed")
     print("\nEnded test_AccessPerformanceMyTrackersSubmenu transaction")
 
@@ -524,7 +524,7 @@ def test_PerformanceTrackersDeletePerformanceTracker(shared_page):
     print("Will click on the Trackers submenu under Configure submenu")
     performance_page.click_performance_configure_trackers_submenu()
     print("Clicked on the Trackers submenu item")
-    expect(shared_page.get_by_role("heading", name="Performance Trackers")).to_be_visible(timeout=30000)
+    expect(performance_page.performance_configure_trackers_performance_header).to_be_visible(timeout=30000)
     print("Verified that the Performance Trackers header was displayed - will search for the record to be deleted")
     performance_page.click_performance_configure_trackers_performance_tracker_employee_name_field()
     performance_page.enter_performance_configure_trackers_performance_tracker_employee_name_field_value("Charles Carter")
@@ -554,7 +554,7 @@ def test_PerformanceConfigureKPIsDeleteKPI(shared_page):
     print("Will click on the KPIs submenu under Configure submenu")
     performance_page.click_performance_configure_kpis_submenu()
     print("Clicked on the KPIs submenu item")
-    expect(shared_page.get_by_role("heading", name="Key Performance Indicators")).to_be_visible(timeout=30000)
+    expect(performance_page.performance_configure_kpis_key_performance_indicators_for_job_title_header).to_be_visible(timeout=25000)
     print("Verified that we're on the KPI page - will select the Job Title to be searched")
     performance_page.click_performance_configure_kpis_job_title_dropdown()
     performance_page.click_performance_configure_kpis_job_title_software_engineer_option()
