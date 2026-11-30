@@ -25,6 +25,7 @@ class PerformancePage:
         # Performance - Configure KPI section/page
         ########################################################################################################################################
         # Search identifiers
+        self.performance_configure_kpis_key_performance_indicators_for_job_title_header = page.locator("xpath=//h5[contains(.,'Key Performance Indicators for Job Title')]")
         self.performance_configure_kpis_job_title_dropdown = page.get_by_text("-- Select --")
         self.performance_configure_kpis_job_title_software_engineer_option = page.get_by_role("listbox").get_by_text("Software Engineer")
         self.performance_configure_kpis_job_title_search_button = page.get_by_role("button", name="Search")
@@ -69,9 +70,14 @@ class PerformancePage:
         # Performance - Manage Reviews section/page (WORK IN PROGRESS)
         ########################################################################################################################################
         # Search Reviews identifiers
+        self.performance_manage_reviews_employee_reviews_header = page.locator("xpath=//h5[contains(.,'Employee Reviews')]")
         self.performance_manage_reviews_manage_reviews_header = page.locator("xpath=//h5[contains(.,'Manage Performance Reviews')]")
+        self.performance_manage_reviews_my_reviews_header = page.locator("xpath=//h6[contains(.,'My Reviews')]")
         self.performance_manage_reviews_manage_reviews_employee_name_field = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div[1]/div[2]/form/div[1]/div[1]/div/div[2]/div/div/input")
         self.performance_manage_reviews_manage_reviews_search_button = page.locator("xpath=//button[contains(.,'Search')]")
+
+        # My Performance Trackers
+        self.performance_my_trackers_my_performance_trackers_header = page.locator("xpath=//h6[contains(.,'My Performance Trackers')]")
         
         # Add Reviews identifiers
         self.performance_manage_reviews_manage_reviews_add_button = page.locator("xpath=//button[contains(.,'Add')]")
@@ -92,6 +98,9 @@ class PerformancePage:
     ########################################################################################################################################
     def click_performance_menu(self):
         self.performance_menu.click()
+
+    def go_to_performance_page(self):
+        self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/performance/searchEvaluatePerformanceReview", timeout=35000)
 
     def click_performance_configure_submenu(self):
         self.performance_configure_submenu.click()
