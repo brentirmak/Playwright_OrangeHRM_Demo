@@ -1,5 +1,5 @@
 '''
-(11/6) - 15 Tests
+(11/30) - 16 Tests
 '''
 import time
 
@@ -22,10 +22,10 @@ from pages.logout_page import LogoutPage
 
 def test_HomePage(shared_page):
     print("\nStarting test_HomePage transaction")
-    print("Will go to home page")
-    shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login", timeout=35000)
-    print("Loaded home page")
     home_page = HomePage(shared_page)
+    print("Will go to home page")
+    home_page.go_to_homepage()
+    print("Loaded home page")
     home_page.verify_branding_image_visible()
     print("Verified branding image is visible on the home page")
     print("Ended test_HomePage transaction")
@@ -36,14 +36,14 @@ def test_LoginPage(shared_page):
     print("Enter username and password and click Login button")
     login_page.login("Admin", "admin123")
     print("Clicked Login button")
-    shared_page.wait_for_url("**/dashboard/index", timeout=25000)
+    login_page.wait_for_login_success()
     try:
         print("Will check for the Dashboard header")
         expect(login_page.dashboard_page_header).to_be_visible(timeout=30000)
         print("Verified Dashboard heading is visible on the dashboard page")
     except AssertionError:
         print("Will check for My Actions header")
-        expect(login_page.my_actions_header).to_be_visible(timeout=25000)
+        expect(login_page.my_actions_header).to_be_visible(timeout=15000)
         print("Verified My Actions heading is visible on the dashboard page")
 
     print("Ended test_LoginPage transaction")
@@ -56,7 +56,7 @@ def test_CheckAdminConfigurationModuleStatus(shared_page):
     print("\nStarting test_CheckAdminConfigurationModuleStatus transaction")
     admin_page = AdminPage(shared_page)
     print("Will go to https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules")
-    shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules", timeout=35000)
+    admin_page.go_to_admin_configuration_modules_page()
     try:
         print("Accessed the Modules page - will verify that we see the Modules Configuration header")
         expect(admin_page.admin_configuration_module_configuration_header).to_be_visible(timeout=20000)
@@ -91,13 +91,13 @@ def test_CheckLocalizationSetup(shared_page):
     
     try:
         print("Starting Localization Setup Check...")
-        shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/localization", timeout=35000)
+        admin_page.go_to_admin_configuration_localization_page()
         print("We should be on the Localization screen - will check for the Localization header being displayed")
-        expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=25000)
+        expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
         print("Localization header displayed - will check for the English language being selected")
-        expect(admin_page.admin_configuration_localization_language_dropdown).to_be_visible(timeout=25000)
+        expect(admin_page.admin_configuration_localization_language_dropdown).to_be_visible(timeout=10000)
         print("The English language is selected, will check for the 'yyyy-dd-mm' format being used")
-        expect(admin_page.admin_configuration_localization_date_format_dropdown).to_be_visible(timeout=25000)
+        expect(admin_page.admin_configuration_localization_date_format_dropdown).to_be_visible(timeout=10000)
         print("The 'yyyy-dd-mm' format is being used")
         print("Localization Setup Check Completed with SUCCESS")
     except:
@@ -113,10 +113,11 @@ def test_CheckLocalizationSetup(shared_page):
         print("Selected the 'yyyy-dd-mm' format - will click on the Save button")
         admin_page.click_admin_configuration_localization_save_button()
         print("Clicked on the Save button - will verify that the Localization header is displayed")
-        expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=25000)
+        expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
         print("Localization Setup Check Completed with SUCCESS")
 
     print("\nEnding test_CheckLocalizationSetup transaction")
+
 
 ##################################################################################################################
 # END PRECONDITION SETUP - No Input Data Required
@@ -128,7 +129,7 @@ def test_AdminPage(shared_page):
     print("Will click on admin option on the menu")
     admin_page.click_admin_menu()
     print("Clicked on admin option on the menu")
-    expect(shared_page.get_by_role("heading", name="System Users")).to_be_visible(timeout=25000)
+    expect(admin_page.admin_user_management_system_users_label).to_be_visible(timeout=25000)
     print("Verified System Users heading is visible on the admin page")
     print("Ended test_AdminPage transaction")
 
@@ -138,7 +139,7 @@ def test_PIMPage(shared_page):
     print("Will click on PIM option on the menu")
     pim_page.click_pim_menu()
     print("Clicked on PIM option on the menu")
-    shared_page.wait_for_selector("//h6[contains(.,'PIM')]")
+    expect(pim_page.pim_page_header).to_be_visible(timeout=25000)
     print("Verified PIM heading is visible on the PIM page")
     print("Ended test_PIMPage transaction")
 
@@ -148,9 +149,9 @@ def test_LeavePage(shared_page):
     print("Will click on leave option on the menu")
     leave_page.click_leave_menu()
     print("Clicked on leave option on the menu")
-    expect(shared_page.get_by_role("heading", name="Leave List")).to_be_visible(timeout=25000)
+    expect(leave_page.leave_leave_list_header).to_be_visible(timeout=25000)
     print("Verified Leave List heading is visible on the leave page")
-    expect(shared_page.get_by_role("button", name="Search")).to_be_visible(timeout=25000)
+    expect(leave_page.leave_leave_list_search_button).to_be_visible(timeout=25000)
     print("Verified Search button is visible on the leave page")
     print("Ended test_LeavePage transaction")
 
@@ -160,7 +161,7 @@ def test_TimePage(shared_page):
     print("Will click on time option on the menu")
     time_page.click_time_menu()
     print("Clicked on time option on the menu")
-    expect(shared_page.get_by_role("heading", name="Select Employee")).to_be_visible(timeout=25000)
+    expect(time_page.employee_timesheets_header).to_be_visible(timeout=25000)
     print("Verified Select Employee heading is visible on the time page")
     expect(shared_page.locator("form.oxd-form").get_by_role("button", name="View")).to_be_visible(timeout=25000)
     print("Verified View button is visible on the time page")
@@ -172,9 +173,9 @@ def test_RecruitmentPage(shared_page):
     print("Will click on recruitment option on the menu")
     recruitment_page.click_recruitment_menu()
     print("Clicked on recruitment option on the menu")
-    expect(shared_page.get_by_role("heading", name="Candidates")).to_be_visible(timeout=25000)
+    expect(recruitment_page.candidates_candidates_header).to_be_visible(timeout=25000)
     print("Verified Candidates heading is visible on the recruitment page")
-    expect(shared_page.get_by_role("button", name="Search")).to_be_visible(timeout=25000)
+    expect(recruitment_page.candidates_search_candidate_search_button).to_be_visible(timeout=25000)
     print("Verified Search button is visible on the recruitment page")
     print("Ended test_RecruitmentPage transaction")
 
@@ -184,9 +185,9 @@ def test_MyInfoPage(shared_page):
     print("Will click on my info option on the menu")
     myinfo_page.click_myinfo_menu()
     print("Clicked on my info option on the menu")
-    expect(shared_page.get_by_role("heading", name="Personal Details")).to_be_visible(timeout=25000)
+    expect(myinfo_page.personal_details_personal_details_header).to_be_visible(timeout=25000)
     print("Verified Personal Details heading is visible on the my info page")
-    expect(shared_page.locator("form.oxd-form").get_by_role("button", name="Save")).to_be_visible(timeout=25000)
+    expect(myinfo_page.personal_details_save_button).to_be_visible(timeout=25000)
     print("Verified Save button is visible on the my info page")
     print("Ended test_MyInfoPage transaction")
 
@@ -196,7 +197,7 @@ def test_PerformancePage(shared_page):
     print("Will click on performance option on the menu")
     performance_page.click_performance_menu()
     print("Clicked on performance option on the menu")
-    expect(shared_page.get_by_role("heading", name="Employee Reviews")).to_be_visible(timeout=25000)
+    expect(performance_page.performance_manage_reviews_employee_reviews_header).to_be_visible(timeout=25000)
     print("Verified Employee Reviews heading is visible on the performance page")
     print("Ended test_PerformancePage transaction")
 
@@ -206,9 +207,9 @@ def test_DirectoryPage(shared_page):
     print("Will click on directory option on the menu")
     directory_page.click_directory_menu()
     print("Clicked on directory option on the menu")
-    shared_page.wait_for_selector("//h5[contains(.,'Directory')]")
+    expect(directory_page.directory_directory_header).to_be_visible(timeout=25000)
     print("Verified Search Directory heading is visible on the directory page")
-    expect(shared_page.get_by_role("button", name="Search")).to_be_visible(timeout=25000)
+    expect(directory_page.directory_search_button).to_be_visible(timeout=25000)
     print("Verified Search button is visible on the directory page")
     print("Ended test_DirectoryPage transaction")
 
@@ -218,7 +219,7 @@ def test_MaintenancePage(shared_page):
     print("Will click on maintenance option on the menu")
     maintenance_page.click_maintenance_menu()
     print("Clicked on maintenance option on the menu")
-    expect(shared_page.get_by_role("heading", name="Administrator Access")).to_be_visible(timeout=25000)
+    expect(maintenance_page.maintenance_administrator_access_header).to_be_visible(timeout=25000)
     print("Verified Administrator Access heading is visible on the maintenance page")
     maintenance_page.click_cancel_button()
     print("Clicked on cancel button on the maintenance page")
@@ -230,7 +231,7 @@ def test_ClaimPage(shared_page):
     print("Will click on claim option on the menu")
     claim_page.click_claim_menu()
     print("Clicked on claim option on the menu")
-    expect(shared_page.get_by_role("heading", name="Employee Claims")).to_be_visible(timeout=25000)
+    expect(claim_page.claim_employee_claims_header).to_be_visible(timeout=25000)
     print("Verified Employee Claims heading is visible on the Claim page")
     print("Ended test_ClaimPage transaction")
 
@@ -240,7 +241,7 @@ def test_BuzzPage(shared_page):
     print("Will click on buzz option on the menu")
     buzz_page.click_buzz_menu()
     print("Clicked on buzz option on the menu")
-    shared_page.wait_for_selector("//p[contains(.,'Buzz Newsfeed')]")
+    expect(buzz_page.buzz_header).to_be_visible(timeout=25000)
     print("Verified Buzz heading is visible on the Buzz page")
     print("Ended test_BuzzPage transaction")
 
