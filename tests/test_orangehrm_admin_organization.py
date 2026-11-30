@@ -9,6 +9,7 @@ from pages.home_page import HomePage
 from pages.login_page import LoginPage
 from pages.admin_page import AdminPage
 from pages.logout_page import LogoutPage
+import time
 
 def test_HomePage(shared_page):
     print("\nStarting test_HomePage transaction")
@@ -245,10 +246,16 @@ def test_OrganizationSearchLocations(shared_page):
     admin_page.click_locations_submenu()
     print("Clicked on Locations submenu")
     expect(admin_page.admin_organizations_locations_header).to_be_visible(timeout=20000)
-    print("Verified Locations heading is visible on the Locations page")
-    shared_page.get_by_text("-- Select --").click()
-    shared_page.get_by_role("listbox").get_by_text("United States", exact=True).click()
-    shared_page.get_by_role("button", name="Search").click()
+    print("Verified Locations heading is visible on the Locations page - will click on the Country dropdown")
+    admin_page.click_admin_organization_locations_country_dropdown()
+    print("Clicked on the Country dropdown - will select the United States option")
+    admin_page.select_admin_organization_locations_united_states_option()
+    print("Clicked on the United States option - will click on the Search button")
+    admin_page.click_admin_organization_locations_search_button()
+    print("Clicked on the Search button - will verify that a Record was returned")
+    #shared_page.get_by_text("-- Select --").click()
+    #shared_page.get_by_role("listbox").get_by_text("United States", exact=True).click()
+    #shared_page.get_by_role("button", name="Search").click()
     shared_page.wait_for_selector("//span[contains(.,'Record Found')] | //span[contains(.,'Records Found')]")
     print("Verified Records Found text is visible after searching for locations in United States")
     print("Ended test_OrganizationSearchLocations transaction")
@@ -298,10 +305,17 @@ def test_OrganizationLocationsAddLocation(shared_page):
 def test_OrganizationLocationsModifyLocation(shared_page):
     print("\nStarting test_OrganizationLocationsModifyLocation transaction")
     admin_page = AdminPage(shared_page)
-    print("Will click on Admin menu")
-    admin_page.click_admin_menu()
-    print("Clicked on Admin menu - will verify that the System Users label is seen")
-    expect(admin_page.admin_user_management_system_users_label).to_be_visible(timeout=30000)
+    try:
+        print("First try - Will click on Admin menu")
+        admin_page.click_admin_menu()
+        print("First try - Clicked on Admin menu - will verify that the System Users label is seen")
+        expect(admin_page.admin_user_management_system_users_label).to_be_visible(timeout=30000)
+    except:
+        time.sleep(5)
+        print("2nd try - Will click on Admin menu")
+        admin_page.go_to_admin_user_management_page()
+        print("2nd try - Clicked on Admin menu - will verify that the System Users label is seen")
+        expect(admin_page.admin_user_management_system_users_label).to_be_visible(timeout=30000)
     print("System Users label is seen - Will click on Organization submenu")
     admin_page.click_organization_submenu()
     print("Clicked on Organization submenu")
