@@ -151,6 +151,11 @@ class AdminPage:
         # Location identifiers
         self.admin_organizations_locations_header = page.locator("xpath=//h5[contains(.,'Locations')]")
 
+        # Search Location identifiers
+        self.admin_organization_locations_country_dropdown = page.locator("xpath=//i[@class='oxd-icon bi-caret-down-fill oxd-select-text--arrow']")
+        self.admin_organization_locations_united_states_option = page.get_by_role("listbox").get_by_text("United States", exact=True)
+        self.admin_organization_locations_search_button = page.locator("xpath=//button[contains(.,'Search')]")
+
         # Add Location identifiers
         self.admin_organizations_locations_add_button = page.locator("xpath=//button[contains(.,'Add')]")
         self.admin_organizations_locations_add_location_header = page.locator("xpath=//h6[contains(.,'Add Location')]")
@@ -447,7 +452,13 @@ class AdminPage:
     #####################################################################################################################
     def go_to_admin_job_categories_page(self):
         self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/jobCategory", timeout=35000)
-    
+
+    def go_to_admin_add_job_title_page(self):
+        self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveJobTitle", timeout=35000)
+
+    def go_to_admin_work_shifts_page(self):
+        self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/workShift", timeout=35000)
+
     def click_job_submenu(self):
         self.job_submenu.click()
         self.page.wait_for_load_state("networkidle")
@@ -614,6 +625,15 @@ class AdminPage:
     def click_structure_submenu(self):
         self.structure_submenu.click()
         self.page.wait_for_load_state("networkidle")
+
+    def click_admin_organization_locations_country_dropdown(self):
+        self.admin_organization_locations_country_dropdown.click()
+
+    def select_admin_organization_locations_united_states_option(self):
+        self.admin_organization_locations_united_states_option.click()
+
+    def click_admin_organization_locations_search_button(self):
+        self.admin_organization_locations_search_button.click()
 
     #####################################################################################################################
     # General Information methods
