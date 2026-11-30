@@ -535,6 +535,12 @@ class AdminPage:
         self.admin_job_pay_grades_delete_pay_grade_delete_confirmation_button.click()
 
     # Add Employment Status methods
+    def go_to_admin_employment_status_page(self):
+        self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/employmentStatus", timeout=35000)
+
+    def go_to_admin_add_employment_status_page(self):
+        self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveEmploymentStatus", timeout=35000)
+
     def click_admin_job_employment_status_add_button(self):
         self.admin_job_employment_status_add_button.click()
 

@@ -77,6 +77,7 @@ class PIMPage:
         self.pim_reports_add_report_select_display_field_dropdown_employee_id_option = page.get_by_text("Employee Id")
         self.pim_reports_add_report_add_display_fields_button = page.get_by_role("button").nth(4)
         self.pim_reports_add_report_save_button = page.locator("xpath=//button[contains(.,'Save')]")
+        self.pim_reprots_add_report_successfully_saved_message = page.locator("xpath=//p[contains(.,'Successfully Saved')]")
 
         # Reports / Search Reports
         self.pim_reports_employee_reports_header = page.locator("xpath=//h5[contains(.,'Employee Reports')]")
@@ -84,11 +85,14 @@ class PIMPage:
         self.pim_reports_search_report_report_name_field_option = page.get_by_role("option").get_by_text("Temporary Test Report")
         self.pim_reports_search_report_search_button = page.locator("xpath=//button[contains(.,'Search')]")
         self.pim_reports_search_report_test_report_icon = page.get_by_role("button").filter(has_text=re.compile(r"^$")).nth(5)
+        self.pim_reports_search_report_temporary_test_report_header = page.get_by_role("heading", name="Temporary Test Report")
+        self.pim_reports_search_report_employee_id_column_header = page.get_by_text("Employee Id")
 
         # Reports / Delete Reports
         self.delete_report_confirmation_prompt = page.get_by_text("Are you Sure?")
         self.delete_button = page.get_by_role("button", name=" Delete Selected")
         self.pim_delete_report_confirm_button = page.get_by_role("button", name=" Yes, Delete")
+        self.pim_report_successfully_deleted_message = page.locator("xpath=//p[contains(.,'Successfully Deleted')]")
 
     def click_pim_menu(self):
         self.pim_menu.click()
@@ -99,6 +103,9 @@ class PIMPage:
     #################################################################################################################
     # PIM - Add Employee methods
     #################################################################################################################
+
+    def go_to_pim_employee_information_page(self):
+        self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewEmployeeList", timeout=35000)
 
     def click_pim_employee_list_add_employee_button(self):
         self.pim_employee_list_add_button.click()
