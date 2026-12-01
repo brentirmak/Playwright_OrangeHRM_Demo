@@ -166,9 +166,17 @@ def test_PIMPagePreReqCreateCharlesCarterEmployee(shared_page):
 def test_PIMPagePreReqCreatePeterMacAndersonEmployee(shared_page):
     print("\nStarting test_PIMPagePreReqCreatePeterMacAndersonEmployee transaction")
     pim_page = PIMPage(shared_page)
-    pim_page.click_pim_menu()
-    print("Clicked PIM menu option")
-    expect(pim_page.pim_employee_information_header).to_be_visible(timeout=25000)
+    try:
+        print("1st attempt - will click on PIM menu")
+        pim_page.click_pim_menu()
+        print("1st attempt - Clicked PIM menu option - will verify Employee information header")
+        expect(pim_page.pim_employee_information_header).to_be_visible(timeout=25000)
+    except Exception as e:
+        print(f"First attempt failed: {e!r}")
+        print("2nd attempt - will go directly to PIM landing page via URL")
+        pim_page.go_to_pim_employee_information_page()
+        print("2nd attempt - Accessed PIM landing page - will verify Employee information header")
+        expect(pim_page.pim_employee_information_header).to_be_visible(timeout=25000)
     print("Verified Employee Information header - will now click on the Add button")
     pim_page.click_pim_employee_list_add_employee_button()
     print("Clicked on Add button - will verify the Add Employee header")
