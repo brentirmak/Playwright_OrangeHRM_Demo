@@ -159,6 +159,7 @@ class MyInfoPage:
         self.qualifications_add_licenses_header = page.locator("xpath=//h6[@class='oxd-text oxd-text--h6 orangehrm-main-title'][contains(.,'Add License')]")
         self.qualifications_add_license_type_dropdown = page.get_by_text("-- Select --").first
         self.qualifications_add_license_type_ms_certified_engr = page.locator("xpath=//span[contains(.,'Microsoft Certified Systems Engineer (MCSE)')]")
+        self.qualifications_add_license_type_ccna = page.locator("xpath=//span[contains(.,'Cisco Certified Network Associate (CCNA)')]")
         self.qualifications_add_license_license_number_field = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div/div/div[2]/div[6]/div[1]/form/div[1]/div/div[2]/div/div[2]/input")
         self.qualifications_add_license_issued_date_field = page.get_by_role("textbox", name="yyyy-dd-mm").first
         self.qualifications_add_license_expiry_date_field = page.get_by_role("textbox", name="yyyy-dd-mm").nth(1)
@@ -701,9 +702,12 @@ class MyInfoPage:
     def click_qualifications_add_license_type_dropdown(self):
         self.qualifications_add_license_type_dropdown.click()
 
-    def select_qualifications_add_license_type_ms_certified_engr(self):
-        self.qualifications_add_license_type_ms_certified_engr.click()
-
+    def select_qualifications_add_license_type(self, license_type):
+        if license_type == "MCSE":
+            self.qualifications_add_license_type_ms_certified_engr.click()
+        else:
+            self.qualifications_add_license_type_ccna.click()
+    
     def click_qualifications_add_license_license_number_field(self):
         self.qualifications_add_license_license_number_field.click()
 

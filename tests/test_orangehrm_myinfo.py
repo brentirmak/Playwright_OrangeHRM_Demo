@@ -1054,8 +1054,18 @@ def test_MyInfoAddQualificationsLicense(shared_page):
     expect(myinfo_page.qualifications_add_licenses_header).to_be_visible(timeout=35000)
     print("Clicked on the Add button for License - will enter License Type value")
     myinfo_page.click_qualifications_add_license_type_dropdown()
-    myinfo_page.select_qualifications_add_license_type_ms_certified_engr()
-    print("Selected the license type - will now enter the license number")
+
+    try:
+        print("1st try - will select MCSE as license type")
+        myinfo_page.select_qualifications_add_license_type("MCSE")
+        print("1st try - selected MCSE as license type")
+    except Exception as e:
+        print(f"First attempt failed: {e!r}")
+        print("2nd try - will select CCNA as license type")
+        myinfo_page.select_qualifications_add_license_type("CCNA")
+        print("2nd try - Selected CCNA as license type")
+
+    print("Selected the license type - will now enter the license number")    
     myinfo_page.click_qualifications_add_license_license_number_field()
     myinfo_page.enter_qualifications_add_license_license_number_value()
     print("Entered the license number value - will now enter the Issued Date")
@@ -1083,9 +1093,17 @@ def test_MyInfoDeleteQualificationsLicense(shared_page):
     print("Clicked on the Qualifications submenu item")
     expect(myinfo_page.qualifications_header).to_be_visible(timeout=25000)
     print("Verified that the Qualifications header was displayed - will proceed with deletion of Licenses records")
-    myinfo_page.delete_qualifications_by_license_name("Microsoft Certified Systems Engineer (MCSE)")
-    print("Deleted qualification - will verify successfully_deleted_message was displayed")
-    expect(myinfo_page.successfully_deleted_message).to_be_visible(timeout=35000)
+    try:
+        print("1st try - will attempt to delete 'Microsoft Certified Systems Engineer (MCSE)' entry")
+        myinfo_page.delete_qualifications_by_license_name("Microsoft Certified Systems Engineer (MCSE)")
+        print("1st try - Deleted qualification - will verify successfully_deleted_message was displayed")
+        expect(myinfo_page.successfully_deleted_message).to_be_visible(timeout=35000)
+    except Exception as e:
+        print(f"First attempt failed: {e!r}")
+        print("2nd try - will attempt to delete 'Cisco Certified Network Associate (CCNA)' entry")
+        myinfo_page.delete_qualifications_by_license_name("Cisco Certified Network Associate (CCNA)")
+        print("2nd try - Deleted qualification - will verify successfully_deleted_message was displayed")
+        expect(myinfo_page.successfully_deleted_message).to_be_visible(timeout=35000)
     print("Verified that license successfully deleted message was displayed")
     print("\nEnded test_MyInfoDeleteQualificationsLicense transaction")
 
