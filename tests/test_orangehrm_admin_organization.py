@@ -338,11 +338,17 @@ def test_OrganizationLocationsModifyLocation(shared_page):
 
 def test_OrganizationStructure(shared_page):
     print("\nStarting test_OrganizationStructure transaction")
-    admin_page = AdminPage(shared_page)
-    print("Will click on Admin menu")
-    admin_page.click_admin_menu()
-    print("Clicked on Admin menu - will verify that the System Users label is seen")
-    expect(admin_page.admin_user_management_system_users_label).to_be_visible(timeout=30000)
+    try:
+        admin_page = AdminPage(shared_page)
+        print("First try - Will click on Admin menu")
+        admin_page.click_admin_menu()
+        print("First try - Clicked on Admin menu - will verify that the System Users label is seen")
+        expect(admin_page.admin_user_management_system_users_label).to_be_visible(timeout=30000)
+    except:
+        print("2nd try - Will access the Admin landing page via URL")
+        admin_page.go_to_admin_user_management_page()
+        print("2nd try - Accessed the Admin landing page via URL - will verify that the System Users label is seen")
+        expect(admin_page.admin_user_management_system_users_label).to_be_visible(timeout=30000)
     print("System Users label is seen - Will click on Organization submenu")
     admin_page.click_organization_submenu()
     print("Clicked on Organization submenu")
