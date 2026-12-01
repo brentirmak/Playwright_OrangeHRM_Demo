@@ -16,6 +16,7 @@ class DirectoryPage:
         self.directory_employee_name_field = page.locator("xpath=//input[@placeholder='Type for hints...']")
         self.directory_employee_name_chris_collins_value = page.locator("xpath=//div[@role='option'][contains(.,'Chris  Collins')]").first
         self.directory_records_chris_collins_found = page.locator("xpath=//p[contains(.,'Chris  Collins')]").first
+        self.directory_records_peter_mac_anderson_found = page.locator("xpath=//p[contains(.,'Peter Mac Anderson')]").first
 
         # Search by Job Title
         self.directory_job_title_dropdown = page.locator("xpath=(//div[@class='oxd-select-text-input'][contains(.,'-- Select --')])[1]")
@@ -25,6 +26,7 @@ class DirectoryPage:
         # Search by Location
         self.directory_location_dropdown = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div[1]/div[2]/form/div[1]/div/div[3]/div/div[2]/div/div[1]/div[2]/i")
         self.directory_location_hq_ca_option = page.locator("xpath=//span[contains(.,'HQ - CA, USA')]")
+        self.directory_location_ny_sales_office_option = page.locator("xpath=//span[contains(.,'New York Sales Office')]")
 
         self.directory_search_button = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div[1]/div[2]/form/div[2]/button[2]")
         self.directory_reset_button = page.locator("xpath=//button[contains(.,'Reset')]")
@@ -59,8 +61,11 @@ class DirectoryPage:
     def click_directory_location_dropdown(self):
         self.directory_location_dropdown.click()
 
-    def click_directory_location_selection(self):
-        self.directory_location_hq_ca_option.click()
+    def click_directory_location_selection(self, location):
+        if location == "HQ":
+            self.directory_location_hq_ca_option.click()
+        else:
+            self.directory_location_ny_sales_office_option.click()
 
     def click_directory_search_button(self):
         self.directory_search_button.click()
