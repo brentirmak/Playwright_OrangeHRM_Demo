@@ -209,11 +209,18 @@ def test_AccessAttendancePunchInOutPage(shared_page):
 def test_AttendancePunchIn(shared_page):
     print("\nStarting test_AttendancePunchIn transaction")
     time_page = TimePage(shared_page)
-    print("Will access the Time section/page")
-    time_page.click_time_menu()
-    print("Clicked on the time menu - will verify that we're on the Select Employee page")
-    expect(time_page.employee_timesheets_header).to_be_visible(timeout=20000)
-    print("Will click on the Attendance submenu")
+    try:
+        print("1st try - Will access the Time section/page")
+        time_page.click_time_menu()
+        print("1st try - Clicked on the time menu - will verify that we're on the Select Employee page")
+        expect(time_page.employee_timesheets_header).to_be_visible(timeout=20000)
+    except Exception as e:
+        print(f"First attempt failed: {e!r}")
+        print("2nd try - Will access the Time section/page via URL")
+        time_page.go_to_time_employee_timesheet_page()
+        print("2nd try - Accessed the Time section/page via URL - will verify that we're on the Select Employee page")
+        expect(time_page.employee_timesheets_header).to_be_visible(timeout=20000)
+    print("Verified that we're on the Timesheets page - Will click on the Attendance submenu")
     time_page.click_attendance_submenu()
     print("Clicked on the Attendance submenu")
     time_page.click_punchin_punchout_submenu()
