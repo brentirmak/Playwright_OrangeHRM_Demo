@@ -345,7 +345,12 @@ def test_ClaimSubmitClaim(shared_page):
         print("First try - Clicked on the Search button - will verify that 1 record was found")
         expect(claim_page.claim_employee_claims_record_found_header).to_be_visible(timeout=30000)
         print("First try - Record found header was displayed - will click on the view Details button")
-    except:
+    except Exception as e:
+        print(f"First attempt failed: {e!r}")
+        time.sleep(5)
+        print("2nd try - will go to the Employee Claims page via URL")
+        claim_page.go_to_claim_employee_claims_page()
+        expect(claim_page.claim_employee_claims_header).to_be_visible(timeout=20000)
         print("2nd try - Verified that we're on the Employee Claims page - will search for the record we just created")
         print("2nd try - Searching by Employee Name")
         claim_page.click_claim_employee_claims_employee_name_field()
