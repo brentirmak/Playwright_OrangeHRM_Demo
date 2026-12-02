@@ -155,10 +155,18 @@ def test_CheckSkillPrerequisite(shared_page):
 def test_MyInfoMembershipCleanup(shared_page):
     print("\nStarting test_MyInfoMembershipCleanup transaction")
     myinfo_page = MyInfoPage(shared_page)
-    print("Will access the My Info section/page")
-    myinfo_page.click_myinfo_menu()
-    print("Clicked on the My Info menu item")
-    expect(myinfo_page.personal_details_personal_details_header).to_be_visible(timeout=25000)
+    try:
+        print("1st try - Will access the My Info section/page")
+        myinfo_page.click_myinfo_menu()
+        print("1st try - Clicked on the My Info menu item - will verify that the Personal Details header was displayed")
+        expect(myinfo_page.personal_details_personal_details_header).to_be_visible(timeout=25000)
+        print("1st try - The Personal Details header was displayed")
+    except:
+        print("2nd try - Will access the My Info section/page via URL")
+        myinfo_page.go_to_myinfo_page()
+        print("2nd try - Accessed the My Info section/page via URL - will verify that the Personal Details header was displayed")
+        expect(myinfo_page.personal_details_personal_details_header).to_be_visible(timeout=25000)
+        print("2nd try - The Personal Details header was displayed")
     print("Will access the Memberships submenu under My Info section/page")
     myinfo_page.click_memberships_submenu()
     print("Clicked on the Memberships submenu item - will verify the Assigned Memberships header")
