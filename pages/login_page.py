@@ -7,7 +7,7 @@ class LoginPage:
         
         self.login_username_field = page.locator("xpath=//input[@name='username']")
         self.login_password_field = page.locator("xpath=//input[@name='password']")
-        self.login_submit_button = page.locator("xpath=//button[contains(.,'Login')]")
+        self.login_submit_button = page.locator("xpath=//button[@type='submit']")
 
     def login(self, username, password):
         self.click_login_username_field()
