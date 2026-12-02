@@ -16,6 +16,7 @@ class AdminPage:
         self.admin_user_management_system_users_label = page.locator("//h5[contains(.,'System Users')]")
         # Search user
         self.search_button = page.get_by_role("button", name="Search")
+        self.user_management_users_search_button = page.locator("xpath=//button[contains(.,'Search')]")
         self.username_field = page.get_by_role("textbox").nth(1)
         self.reset_button = page.locator("xpath=//button[@type='button'][contains(.,'Reset')]")
         self.user_role_dropdown = page.get_by_text("-- Select --").first
@@ -360,6 +361,9 @@ class AdminPage:
     def click_search_button(self):
         self.search_button.click()
         self.page.wait_for_load_state("networkidle")
+
+    def click_user_search_button(self):
+        self.user_management_users_search_button.click()
 
     def click_reset_button(self):
         self.reset_button.click()
