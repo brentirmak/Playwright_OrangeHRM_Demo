@@ -128,17 +128,30 @@ def test_BuzzPagePostCleanup(shared_page):
     print("Verified that we're on the Buzz Newsfeed page - will delete all buzz posts")
     try:
         buzz_page.delete_all_buzz_posts()
-        expect(buzz_page.buzz_post_successfully_deleted_message).to_be_visible(timeout=30000)
+        expect(buzz_page.buzz_post_successfully_deleted_message).to_be_visible(timeout=20000)
         print("Verified that the buzz entries were completely cleaned up")
+
+        print("Checking to see if the No Posts Available is seen")
+        expect(buzz_page.buzz_no_posts_available_header).to_be_visible(timeout=20000)
+
+        print("Confirmed - No Posts Available is seen")
     except:
         try:
+            buzz_page.delete_all_buzz_posts()
+            expect(buzz_page.buzz_post_successfully_deleted_message).to_be_visible(timeout=20000)
+            print("Verified that the buzz entries were completely cleaned up")
+
             print("Checking to see if the No Posts Available is seen")
-            expect(buzz_page.buzz_no_posts_available_header).to_be_visible(timeout=30000)
+            expect(buzz_page.buzz_no_posts_available_header).to_be_visible(timeout=20000)
+
             print("Confirmed - No Posts Available is seen")
         except:
             buzz_page.delete_all_buzz_posts()
-            expect(buzz_page.buzz_post_successfully_deleted_message).to_be_visible(timeout=30000)
-            print("Verified that the buzz entries were completely cleaned up")
+
+            print("Checking to see if the No Posts Available is seen")
+            expect(buzz_page.buzz_no_posts_available_header).to_be_visible(timeout=20000)
+
+            print("Confirmed - No Posts Available is seen")
         print("There was nothing to clean up - procceding with other tests...")
 
     print("\nEnded test_BuzzPagePostCleanup transaction")
@@ -185,8 +198,6 @@ def test_BuzzPageAccessMostCommentedPosts(shared_page):
     print("Verified that the No Posts Available message is displayed")
     print("\nEnded test_BuzzPageAccessMostCommentedPosts transaction")
 
-# Create Post
-
 def test_BuzzPageAddPost(shared_page):
     print("\nStarting test_BuzzPageAddPost transaction")
     buzz_page = BuzzPage(shared_page)
@@ -219,8 +230,6 @@ def test_BuzzPageAddPost(shared_page):
 
     print("\nEnded test_BuzzPageAddPost transaction")
 
-# Like Post
-
 def test_BuzzPageLikePost(shared_page):
     print("\nStarting test_BuzzPageLikePost transaction")
     buzz_page = BuzzPage(shared_page)
@@ -233,9 +242,6 @@ def test_BuzzPageLikePost(shared_page):
     expect(buzz_page.buzz_post_liked_message).to_be_visible(timeout=30000)
     print("Verified that the post was successfully liked")
     print("\nEnded test_BuzzPageLikePost transaction")
-
-
-# Modify Post
 
 def test_BuzzPageModifyPost(shared_page):
     print("\nStarting test_BuzzPageModifyPost transaction")
@@ -257,9 +263,6 @@ def test_BuzzPageModifyPost(shared_page):
     expect(buzz_page.buzz_post_successfully_updated_message).to_be_visible(timeout=30000)
     print("Verified that the post was successfully modified")
     print("\nEnded test_BuzzPageModifyPost transaction")
-
-
-# Delete Post
 
 def test_BuzzPageDeletePost(shared_page):
     print("\nStarting test_BuzzPageDeletePost transaction")
