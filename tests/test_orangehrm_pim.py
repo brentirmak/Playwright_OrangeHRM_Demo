@@ -1,5 +1,5 @@
 '''
-11/30 - 15 Tests
+12/3 - 15 Tests
 '''
 from playwright.sync_api import Page, expect
 
@@ -109,6 +109,35 @@ def test_CheckLocalizationSetup(shared_page):
         print("Localization Setup Check Completed with SUCCESS")
 
     print("\nEnding test_CheckLocalizationSetup transaction")
+
+
+def test_PIMPageEmployeeListEmployeeCleanup(shared_page):
+    print("\nStarting test_PIMPageEmployeeListEmployeeCleanup transaction")
+    pim_page = PIMPage(shared_page)
+    try:
+        pim_page.go_to_pim_employee_information_page()
+        expect(pim_page.pim_employee_information_header).to_be_visible(timeout=30000)
+        print("Verified Employee Information header")
+        pim_page.click_pim_employee_list_employee_name_field()
+        pim_page.enter_pim_employee_list_employee_name_field_value("Temporary User")
+        employee_locator = pim_page.get_pim_employee_list_employee_option_by_name("Temporary User")
+        employee_locator.click()
+        pim_page.click_pim_employee_list_employee_search_button()
+        print("Entered Temporary User into the Employee Name field and clicked Search button")
+        expect(shared_page.get_by_text("(1) Record Found")).to_be_visible(timeout=20000)
+        print("Verified that record was found")
+        pim_page.click_pim_employee_list_delete_employee_checkbox_field()
+        print("Clicked on the checkbox associated with the record to delete")
+        pim_page.click_pim_employee_list_delete_employee_delete_selected_button()
+        print("Clicked on the delete button")
+        expect(pim_page.delete_report_confirmation_prompt).to_be_visible(timeout=25000)
+        pim_page.click_pim_reports_delete_report_confirm_button()
+        print("Clicked on the confirm delete button")
+        expect(pim_page.pim_report_successfully_deleted_message).to_be_visible(timeout=25000)
+        print("Verified that the Successfully Deleted toast message was displayed")
+    except:
+        print("The Temporary User was not found - proceeding with script/tests")
+    print("\nEnded test_PIMPageEmployeeListEmployeeCleanup transaction")
 
 ##################################################################################################################
 # END PRECONDITION SETUP - No Input Data Required
