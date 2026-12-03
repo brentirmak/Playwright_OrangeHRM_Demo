@@ -1,9 +1,10 @@
-# 11/29/26
-# 43 subtransactions
+# 12/03/26
+# 44 subtransactions
 #
 # Prequisities:
 # 1) Need to have Content Creation available as a skill
 # 2) Localization needs to be in 'yyyy-dd-mm' format
+# 3) Microsoft Certified Systems Engineer (MCSE) license needs to exist
 
 from playwright.sync_api import Page, expect
 from conftest import shared_page
@@ -143,6 +144,36 @@ def test_CheckSkillPrerequisite(shared_page):
     except:
         print("Unable to create the Content Creation skill - it probably already exists. Proceeding...")
     print("\nEnded test_CheckSkillPrerequisite transaction")
+
+def test_CheckQualificationsLicencesPrerequisite(shared_page):
+    print("\nStarting test_CheckQualificationsLicencesPrerequisite transaction")
+    try:
+        admin_page = AdminPage(shared_page)
+        print("Will click on Admin menu")
+        admin_page.click_admin_menu()
+        print("Clicked on Admin menu")
+        print("Will click on Qualifications submenu")
+        admin_page.click_qualifications_submenu()
+        print("Clicked on Qualifications submenu")
+        print("Will click on Licenses submenu")
+        admin_page.click_licenses_submenu()
+        print("Clicked on Licenses submenu")
+        expect(admin_page.qualifications_licenses_header).to_be_visible(timeout=30000)
+        print("Verified Licenses heading is visible on the Licenses page - will click on the Add button")
+        admin_page.click_qualifications_licenses_add_button()
+        print("Clicked on the Add button - will verify that we're on the Add License page")
+        expect(admin_page.qualifications_add_license_header).to_be_visible(timeout=20000)
+        print("Verified that we are on the Add Education page - will enter the Level")
+        admin_page.click_qualifications_add_license_name_field()
+        admin_page.enter_qualifications_add_license_name_value("Microsoft Certified Systems Engineer (MCSE)")
+        print("Entered the License Name - will now click on the Save button")
+        admin_page.click_qualifications_add_license_save_button()
+        print("Clicked on the Save button - will verify that the record was created")
+        expect(admin_page.qualifications_license_successfully_added_message).to_be_visible(timeout=20000)
+        print("New record has been created")
+    except:
+        print("Unable to create the Microsoft Certified Systems Engineer (MCSE) license - it probably already exists. Proceeding...")
+    print("\nEnded test_CheckQualificationsLicencesPrerequisite transaction")
 
 ##################################################################################################################
 # END PRECONDITION SETUP - Input Data Required

@@ -161,8 +161,13 @@ class MyInfoPage:
         self.qualifications_add_license_type_ms_certified_engr = page.locator("xpath=//span[contains(.,'Microsoft Certified Systems Engineer (MCSE)')]")
         self.qualifications_add_license_type_ccna = page.locator("xpath=//span[contains(.,'Cisco Certified Network Associate (CCNA)')]")
         self.qualifications_add_license_license_number_field = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div/div/div[2]/div[6]/div[1]/form/div[1]/div/div[2]/div/div[2]/input")
+        
         self.qualifications_add_license_issued_date_field = page.get_by_role("textbox", name="yyyy-dd-mm").first
+        self.qualifications_add_license_issued_date_field_alt1 = page.get_by_role("textbox", name="yyyy-mm-dd").first
+        
         self.qualifications_add_license_expiry_date_field = page.get_by_role("textbox", name="yyyy-dd-mm").nth(1)
+        self.qualifications_add_license_expiry_date_field_alt1 = page.get_by_role("textbox", name="yyyy-mm-dd").nth(1)
+
         self.qualifications_add_license_save_button = page.locator("xpath=//button[@type='submit'][contains(.,'Save')]")
         self.qualifications_license_successfully_saved_message = page.locator("xpath=//p[contains(.,'Successfully Saved')]")
         self.qualifications_licenses_delete_selected_button = page.locator("xpath=//button[@type='button'][contains(.,'Delete Selected')]")
@@ -715,16 +720,36 @@ class MyInfoPage:
         self.qualifications_add_license_license_number_field.fill("123456789")
 
     def click_qualifications_add_license_issued_date_field(self):
-        self.qualifications_add_license_issued_date_field.click()
+        try:
+            print("Trying the 1st date format")
+            self.qualifications_add_license_issued_date_field.click()
+        except:
+            print("Trying the 2nd date format")
+            self.qualifications_add_license_issued_date_field_alt1.click()
 
     def enter_qualifications_add_license_issued_date_value(self):
-        self.qualifications_add_license_issued_date_field.fill("2024-01-01")
+        try:
+            print("Trying the 1st date format")
+            self.qualifications_add_license_issued_date_field.fill("2024-01-01")
+        except:
+            print("Trying the 2nd date format")
+            self.qualifications_add_license_issued_date_field_alt1.fill("2024-01-01")
 
     def click_qualifications_add_license_expiry_date_field(self):
-        self.qualifications_add_license_expiry_date_field.click()
-    
+        try:
+            print("Trying the 1st date format")
+            self.qualifications_add_license_expiry_date_field.click()
+        except:
+            print("Trying the 2nd date format")
+            self.qualifications_add_license_expiry_date_field_alt1.click()
+
     def enter_qualifications_add_license_expiry_date_value(self):
-        self.qualifications_add_license_expiry_date_field.fill("2030-12-12")
+        try:
+            print("Trying the 1st date format")
+            self.qualifications_add_license_expiry_date_field.fill("2030-12-12")
+        except:
+            print("Trying the 2nd date format")
+            self.qualifications_add_license_expiry_date_field_alt1.fill("2030-12-12")
 
     def click_qualifications_add_license_save_button(self):
         self.qualifications_add_license_save_button.click()
