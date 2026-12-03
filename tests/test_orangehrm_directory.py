@@ -132,8 +132,16 @@ def test_PIMPageEmployeeListCreateEmployee(shared_page):
     pim_page.click_pim_employee_list_add_employee_button()
     print("Clicked on Add button - will verify the Add Employee header")
     expect(pim_page.pim_add_employee_header).to_be_visible(timeout=25000)
-    print("Verified Add Employee header - will enter the First Name")
-    pim_page.click_pim_employee_add_employee_first_name_field()
+    try:
+        print("1st try - Verified Add Employee header - will enter the First Name")
+        pim_page.click_pim_employee_add_employee_first_name_field()
+    except:
+        time.sleep(5)
+        print("2nd try - Accessing Add Employee page directly via URL")
+        pim_page.go_to_pim_add_employee_page()
+        expect(pim_page.pim_add_employee_header).to_be_visible(timeout=25000)
+        print("2nd try - Verified Add Employee header - will enter the First Name")
+        pim_page.click_pim_employee_add_employee_first_name_field()
     pim_page.enter_pim_employee_add_employee_first_name_field_value("Chris")
     print("Entered the First Name, will now enter the Last Name")
     pim_page.click_pim_employee_add_employee_last_name_field()

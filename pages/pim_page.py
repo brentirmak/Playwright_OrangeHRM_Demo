@@ -108,6 +108,9 @@ class PIMPage:
     def go_to_pim_employee_information_page(self):
         self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewEmployeeList", timeout=35000)
 
+    def go_to_pim_add_employee_page(self):
+        self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/pim/addEmployee", timeout=35000)
+
     def click_pim_employee_list_add_employee_button(self):
         self.pim_employee_list_add_button.click()
 
