@@ -166,7 +166,7 @@ class PerformancePage:
     def select_performance_configure_trackers_add_performance_tracker_reviewers_field_value(self, reviewer_name):
         self.performance_configure_trackers_add_performance_tracker_reviewers_field.fill(reviewer_name)
         time.sleep(1)
-        self.page.locator("//span[contains(.,'Peter Mac Anderson')]").click()
+        self.page.locator("//span[contains(.,'Peter Mac Anderson')]").first.click()
 
     def click_performance_configure_trackers_add_performance_tracker_save_button(self):
         self.performance_configure_trackers_add_performance_tracker_save_button.click()
