@@ -90,7 +90,8 @@ class RecruitmentPage:
 
 
         self.vacancies_search_vacancy_search_button = page.locator("xpath=//button[contains(.,'Search')]")
-        self.vacancies_search_vacancy_record_found_header = page.locator("xpath=//span[contains(.,'(1) Record Found')]")
+        self.vacancies_search_vacancy_record_found_header = page.get_by_text(re.compile(r"\(\d+\)\s+Records?\s+Found"))
+
         self.vacancies_search_vacancy_records_found_header = page.locator("span", has_text=re.compile(r"Records? Found"))
     ########################################################################################################################################
     # Recruitment section/page methods
