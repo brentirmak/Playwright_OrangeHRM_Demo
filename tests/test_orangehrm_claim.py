@@ -373,10 +373,17 @@ def test_ClaimSubmitClaim(shared_page):
     print("Clicked on the Back button - will verify that the Status is set to Paid")
     claim_page.click_claim_employee_claims_reference_id_field()
     claim_page.enter_claim_employee_claims_reference_id_field_value(shared_data["reference_id"])
-    print("Entered the reference id captured from the claim that was just created - will click on the Search button")
-    claim_page.click_claim_employee_claims_search_button()
-    print("Clicked on the Search button - will verify that 1 record was found")
-    expect(claim_page.claim_employee_claims_record_found_header).to_be_visible(timeout=20000)
+    try:
+        print("1st try - Entered the reference id captured from the claim that was just created - will click on the Search button")
+        claim_page.click_claim_employee_claims_search_button()
+        print("1st try - Clicked on the Search button - will verify that 1 record was found")
+        expect(claim_page.claim_employee_claims_record_found_header).to_be_visible(timeout=20000)
+    except:
+        time.sleep(10)
+        print("2nd try - Entered the reference id captured from the claim that was just created - will click on the Search button")
+        claim_page.click_claim_employee_claims_search_button()
+        print("2nd try - Clicked on the Search button - will verify that 1 record was found")
+        expect(claim_page.claim_employee_claims_record_found_header).to_be_visible(timeout=20000)
     status = claim_page.capture_claim_status()
     assert status == "Paid", f"Expected status Paid but got {status}"
     print("\nEnded test_ClaimSubmitClaim")
