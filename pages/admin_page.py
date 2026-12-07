@@ -942,8 +942,8 @@ class AdminPage:
     def click_nationalities_add_nationality_field(self):
         self.nationalities_add_nationality_field.click()
 
-    def enter_nationalities_add_nationality_value(self):
-        self.nationalities_add_nationality_field.fill("US Citizen")
+    def enter_nationalities_add_nationality_value(self, nationality):
+        self.nationalities_add_nationality_field.fill(nationality)
 
     def click_nationalities_save_button(self):
         self.nationalities_save_button.click()

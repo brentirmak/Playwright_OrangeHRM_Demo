@@ -1,4 +1,4 @@
-# 11/6/26
+# 12/7/26
 # 15 subtransactions
 #
 from playwright.sync_api import Page, expect
@@ -287,7 +287,7 @@ def test_NationalitiesAddNationality(shared_page):
     admin_page.click_nationalities_add_button()
     print("Clicked on the Add button - will now enter the name")
     admin_page.click_nationalities_add_nationality_field()
-    admin_page.enter_nationalities_add_nationality_value()
+    admin_page.enter_nationalities_add_nationality_value("US Citizen")
     print("Entered the new nationality value - will click on the Save button")
     admin_page.click_nationalities_save_button()
     print("Clicked on the Save button - will verify that the toast message was displayed")
