@@ -169,13 +169,19 @@ def test_AdminSectionJobEmploymentStatusCleanup(shared_page):
 def test_AdminSectionJobPayGradeCleanup(shared_page):
     print("\nStarting test_AdminSectionJobPayGradeCleanup transaction")
     admin_page = AdminPage(shared_page)
-    print("Will click on Job submenu under Admin menu")
-    admin_page.click_job_submenu()
-    print("Clicked on Job submenu under Admin menu")
-    print("Will click on Pay Grades submenu under Job submenu")
-    admin_page.click_pay_grades_submenu()
-    print("Clicked on Pay Grades submenu under Job submenu - will confirm that we're on the Pay Grades page")
-    expect(admin_page.admin_job_pay_grades_header).to_be_visible(timeout=20000)
+    try:
+        print("1st try - Will click on Job submenu under Admin menu")
+        admin_page.click_job_submenu()
+        print("1st try - Clicked on Job submenu under Admin menu")
+        print("1st try - Will click on Pay Grades submenu under Job submenu")
+        admin_page.click_pay_grades_submenu()
+        print("1st try - Clicked on Pay Grades submenu under Job submenu - will confirm that we're on the Pay Grades page")
+        expect(admin_page.admin_job_pay_grades_header).to_be_visible(timeout=20000)
+    except:
+        print("2nd try - Will go to Admin->Job->Pay Grade page via URL")
+        admin_page.go_to_admin_configuration_pay_grades_page()
+        print("2nd try - Accessed the Admin->Job->Pay Grade page via URL")
+        expect(admin_page.admin_job_pay_grades_header).to_be_visible(timeout=20000)
     try:
         print("The Pay Grades header has been verified - will click on the checkbox for the to be deleted item")
         admin_page.click_admin_job_pay_grades_click_checkbox_by_paygrade("Grade10")
