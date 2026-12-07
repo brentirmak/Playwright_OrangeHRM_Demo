@@ -40,14 +40,15 @@ class PIMPage:
         self.pim_employee_edit_employee_successfully_saved_message = page.locator("xpath=//p[contains(.,'Successfully Saved')]")
 
         # Employee List / Search Employee
-        self.pim_employee_information_header = page.locator("xpath=//h5[contains(.,'Employee Information')]")
-        self.pim_employee_list_employee_name_field = page.get_by_role("textbox", name="Type for hints...").first
-        self.pim_employee_list_employee_search_button = page.get_by_role("button", name="Search")
-        self.pim_employee_list_reset_button = page.get_by_role("button", name="Reset")
-        self.pim_employee_list_employment_status_dropdown = page.get_by_text("-- Select --").first
+        self.pim_employee_information_header = page.locator("xpath=//h5[contains(.,'Employee Information')]")        
+        self.pim_employee_list_employee_name_field = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div[1]/div[2]/form/div[1]/div/div[1]/div/div[2]/div/div/input")
+        self.pim_employee_list_employment_status_dropdown = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div[1]/div[2]/form/div[1]/div/div[3]/div/div[2]/div/div[1]/div[1]").first
         self.pim_employee_list_employment_full_time_permanent_option = page.locator("xpath=//span[contains(.,'Full-Time Permanent')]")
         self.pim_employee_list_employment_full_time_permanent_result = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div[2]/div[3]/div/div[2]/div[1]/div/div[6]/div")
         self.pim_employee_list_user_records = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div[2]/div[2]/div/span")
+
+        self.pim_employee_list_employee_search_button = page.get_by_role("button", name="Search")
+        self.pim_employee_list_reset_button = page.get_by_role("button", name="Reset")
 
         # Employee List / Delete Employee
         self.pim_employee_list_delete_employee_checkbox_field = page.locator(".oxd-table-card-cell-checkbox > .oxd-checkbox-wrapper > label > .oxd-checkbox-input > .oxd-icon")

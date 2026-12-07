@@ -1,5 +1,5 @@
 '''
-12/3 - 15 Tests
+12/7 - 16 Tests
 '''
 from playwright.sync_api import Page, expect
 
@@ -263,6 +263,23 @@ def test_PIMPageEmployeeListCreateEmployee(shared_page):
     pim_page.click_pim_employee_add_employee_save_button()
     expect(pim_page.pim_employee_add_employee_successfully_saved_message).to_be_visible(timeout=25000)
     print("\nEnded test_PIMPageEmployeeListCreateEmployee transaction")
+
+def test_PIMPageEmployeeListSetEmployee(shared_page):
+    print("\nStarting test_PIMPageEmployeeListSetEmployee transaction")
+    pim_page = PIMPage(shared_page)
+    print("Will click on the Job link")
+    pim_page.click_pim_employee_edit_employee_job_tab()
+    print("Clicked on the Job link - will check for the Job Details header")
+    expect(pim_page.pim_employee_edit_employee_job_details_header).to_be_visible(timeout=25000)
+    print("Job Details header found - will select the Full-Time Permanent Employment Status")
+    pim_page.click_pim_employee_edit_employee_employment_status_dropdown()
+    pim_page.click_pim_employee_list_employment_full_time_permanent_option()
+    print("Selected the Full-Time Permanent Employment Status - will click on the Save button")
+    pim_page.click_pim_employee_edit_employee_save2_button()
+    print("Clicked on the Save button - will confirm that the successfully updated message was displayed")
+    expect(pim_page.pim_employee_edit_employee_successfully_updated_message).to_be_visible(timeout=25000)
+    print("The successfully updated message was displayed")
+    print("\nEnded test_PIMPageEmployeeListSetEmployee transaction")
 
 def test_PIMPageEmployeeListSearchByEmployeeName(shared_page):
     print("\nStarting test_PIMPageEmployeeListSearchByEmployeeName transaction")
