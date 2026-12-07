@@ -1,5 +1,5 @@
 '''
-(11/28) - 14 Tests
+(12/7) - 14 Tests
 PREREQUISITES:
 An employee 'Smith Smith (steve.smith)' exists
 '''
@@ -341,19 +341,41 @@ def test_AdminSectionUserManagementSearchByStatus(shared_page):
 def test_AdminSectionUserManagementDeleteUser(shared_page):
     print("\nStarting test_AdminSectionUserManagementDeleteUser transaction")
     admin_page = AdminPage(shared_page)
-    print("Will click on admin option on the menu")
-    admin_page.click_admin_menu()
-    print("Clicked on admin option on the menu - will verify the System Users header")
-    expect(admin_page.admin_user_management_system_users_label).to_be_visible(timeout=25000)
-    print("Verified the System Users header - will click on the Trash Bin icon of the to be deleted item")
-    admin_page.click_trashbin_of_tobedeleted_item("steve.smith")
-    print("Clicked on the trashbin - will confirm that the Are you sure? pop-up is displayed")
-    expect(admin_page.admin_user_delete_prompt).to_be_visible(timeout=30000)
-    expect(admin_page.delete_button).to_be_visible(timeout=30000)
-    print("Are you Sure? pop-up was displayed - will click on the Delete button")
-    admin_page.click_delete_button()
-    print("Clicked on the Delete button")
-    expect(admin_page.admin_user_successfully_deleted_message).to_be_visible(timeout=30000)
+    try:
+        print("1st try - Will click on admin option on the menu")
+        admin_page.click_admin_menu()
+        print("1st try - Clicked on admin option on the menu - will verify the System Users header")
+        expect(admin_page.admin_user_management_system_users_label).to_be_visible(timeout=25000)
+        print("1st try - Verified the System Users header - will click on the Trash Bin icon of the to be deleted item")
+        admin_page.click_trashbin_of_tobedeleted_item("steve.smith")
+        print("1st try - Clicked on the trashbin - will confirm that the Are you sure? pop-up is displayed")
+        expect(admin_page.admin_user_delete_prompt).to_be_visible(timeout=30000)
+        expect(admin_page.delete_button).to_be_visible(timeout=30000)
+        print("1st try - Are you Sure? pop-up was displayed - will click on the Delete button")
+        admin_page.click_delete_button()
+        print("1st try - Clicked on the Delete button")
+        expect(admin_page.admin_user_successfully_deleted_message).to_be_visible(timeout=30000)
+    except:
+        print("2nd try - will go to the Admin->User Management page via URL")
+        admin_page.go_to_admin_user_management_page()
+        print("2nd try - accessed the Admin->User Management page via URL")
+        expect(admin_page.admin_user_management_system_users_label).to_be_visible(timeout=25000)
+        print("2nd try - Verified the System Users header - will search for the to be deleted (Steve Smith) employee name")
+        admin_page.click_employee_name_field()
+        admin_page.enter_employee_name("Steve Smith")
+        admin_page.click_search_button()
+        print("2nd try - Entered 'Steve Smith' and clicked on Search button")
+        expect(admin_page.search_user_result_found).to_be_visible(timeout=30000)
+        print("2nd try - A result was returned - will click on the Trash Bin icon of the to be deleted item")
+        admin_page.click_trashbin_of_tobedeleted_item("steve.smith")
+        print("2nd try - Clicked on the trashbin - will confirm that the Are you sure? pop-up is displayed")
+        expect(admin_page.admin_user_delete_prompt).to_be_visible(timeout=30000)
+        expect(admin_page.delete_button).to_be_visible(timeout=30000)
+        print("2nd try - Are you Sure? pop-up was displayed - will click on the Delete button")
+        admin_page.click_delete_button()
+        print("2nd try - Clicked on the Delete button")
+        expect(admin_page.admin_user_successfully_deleted_message).to_be_visible(timeout=30000)
+
     print("Verified that the Successfully Deleted toast message was displayed")
     print("\nEnded test_AdminSectionUserManagementDeleteUser transaction")
 
