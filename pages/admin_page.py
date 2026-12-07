@@ -469,6 +469,9 @@ class AdminPage:
     def go_to_admin_organization_locations_page(self):
         self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewLocations", timeout=35000)
 
+    def go_to_admin_qualifications_education_page(self):
+        self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewEducation", timeout=35000)
+
     def click_job_submenu(self):
         self.job_submenu.click()
         self.page.wait_for_load_state("networkidle")
@@ -841,6 +844,9 @@ class AdminPage:
     
     def go_to_admin_qualifications_add_skill_page(self):
         self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveSkills", timeout=35000)
+
+    def go_to_admin_qualifications_memberships_page(self):
+        self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/membership", timeout=35000)
 
     def click_qualifications_submenu(self):
         self.qualifications_submenu.click()

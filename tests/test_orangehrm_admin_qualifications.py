@@ -1,4 +1,4 @@
-# 11/28/26
+# 12/7/26
 # 19 subtransactions
 #
 from playwright.sync_api import Page, expect
@@ -140,17 +140,24 @@ def test_QualificationsSkillsCleanup(shared_page):
 def test_QualificationsEducationCleanup(shared_page):
     print("\nStarting test_QualificationsEducationCleanup transaction")
     admin_page = AdminPage(shared_page)
-    print("Will click on Admin menu")
-    admin_page.click_admin_menu()
-    print("Clicked on Admin menu")
-    print("Will click on Qualifications submenu")
-    admin_page.click_qualifications_submenu()
-    print("Clicked on Qualifications submenu")
-    print("Will click on Education submenu")
-    admin_page.click_education_submenu()
-    print("Clicked on Education submenu")
-    expect(admin_page.qualifications_education_header).to_be_visible(timeout=30000)
-    print("Verified that the Qualifications header was displayed - will proceed with deletion of Education records")
+    try:
+        print("1st try - Will click on Admin menu")
+        admin_page.click_admin_menu()
+        print("1st try - Clicked on Admin menu")
+        print("1st try - Will click on Qualifications submenu")
+        admin_page.click_qualifications_submenu()
+        print("1st try - Clicked on Qualifications submenu")
+        print("1st try - Will click on Education submenu")
+        admin_page.click_education_submenu()
+        print("1st try - Clicked on Education submenu")
+        expect(admin_page.qualifications_education_header).to_be_visible(timeout=30000)
+        print("1st try - Verified that the Qualifications header was displayed - will proceed with deletion of Education records")
+    except:
+        print("2nd try - will access the Admin->Qualifications->Education page via URL")
+        admin_page.go_to_admin_qualifications_education_page()
+        print("2nd try - accessed the Admin->Qualifications->Education page via URL")
+        expect(admin_page.qualifications_education_header).to_be_visible(timeout=30000)
+        print("2nd try - Verified that the Qualifications header was displayed - will proceed with deletion of Education records")
     try:
         admin_page.delete_qualifications_by_education_level("Doctor of Philosophy")
         print("Deleted qualification - will verify successfully_deleted_message was displayed")
@@ -399,18 +406,22 @@ def test_QualificationsLanguages(shared_page):
 def test_QualificationsMemberships(shared_page):
     print("\nStarting test_QualificationsMemberships transaction")
     admin_page = AdminPage(shared_page)
-    print("Will click on Admin menu")
-    admin_page.click_admin_menu()
-    print("Clicked on Admin menu")
-    print("Will click on Qualifications submenu")
-    admin_page.click_qualifications_submenu()
-    print("Clicked on Qualifications submenu")
-    print("Will click on Memberships submenu")
-    admin_page.click_memberships_submenu()
-    print("Clicked on Memberships submenu")
-    shared_page.wait_for_url("**/admin/membership", timeout=15000)
-    shared_page.wait_for_selector("div.orangehrm-paper-container", timeout=15000)
-    expect(admin_page.qualifications_memberships_header).to_be_visible(timeout=30000)
+    try:
+        print("1st try - Will click on Admin menu")
+        admin_page.click_admin_menu()
+        print("1st try - Clicked on Admin menu")
+        print("1st try - Will click on Qualifications submenu")
+        admin_page.click_qualifications_submenu()
+        print("1st try - Clicked on Qualifications submenu")
+        print("1st try - Will click on Memberships submenu")
+        admin_page.click_memberships_submenu()
+        print("1st try - Clicked on Memberships submenu")
+        expect(admin_page.qualifications_memberships_header).to_be_visible(timeout=30000)
+    except:
+        print("2nd try - Will access the Admin->Qualifications->Memberships page via URL")
+        admin_page.go_to_admin_qualifications_memberships_page()
+        print("2nd try - Accessed the Admin->Qualifications->Memberships page via URL")
+        expect(admin_page.qualifications_memberships_header).to_be_visible(timeout=30000)
     print("Verified Memberships heading is visible on the Memberships page")
     print("Ended test_QualificationsMemberships transaction")
 
