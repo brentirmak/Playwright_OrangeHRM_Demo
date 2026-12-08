@@ -289,6 +289,28 @@ class AdminPage:
         self.register_oauth_client_submenu = page.get_by_role("menuitem", name="Register OAuth Client")
         self.ldap_configuration_submenu = page.get_by_role("menuitem", name="LDAP Configuration")
 
+        # Configuration - Email Subscriptions
+        self.admin_configuration_email_subscriptions_leave_applications_subscriber_icon = page.locator("xpath=(//i[@class='oxd-icon bi-person-plus-fill'])[1]")
+        self.admin_configuration_email_subscriptions_leave_approvals_subscriber_icon = page.locator("xpath=(//i[@class='oxd-icon bi-person-plus-fill'])[2]")
+        self.admin_configuration_email_subscriptions_leave_assignments_subscriber_icon = page.locator("xpath=(//i[@class='oxd-icon bi-person-plus-fill'])[3]")
+        self.admin_configuration_email_subscriptions_leave_cancellations_subscriber_icon = page.locator("xpath=(//i[@class='oxd-icon bi-person-plus-fill'])[4]")
+        self.admin_configuration_email_subscriptions_leave_rejections_subscriber_icon = page.locator("xpath=(//i[@class='oxd-icon bi-person-plus-fill'])[5]")
+        self.admin_configuration_email_subscriptions_leave_applications_header = page.locator("xpath=//h6[contains(.,'Subscribers: Leave Applications')]")
+        self.admin_configuration_email_subscriptions_add_subscriber_button = page.locator("xpath=//button[contains(.,'Add')]")
+        self.admin_configuration_email_subscriptions_add_subscriber_header = page.locator("xpath=//p[contains(.,'Add Subscriber')]")
+        self.admin_configuration_email_subscriptions_add_subscriber_name_field = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div[2]/div/div/div/form/div[1]/div/div[2]/input")
+        self.admin_configuration_email_subscriptions_add_subscriber_email_field = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div[2]/div/div/div/form/div[2]/div/div[2]/input")
+        self.admin_configuration_email_subscriptions_add_subscriber_save_button = page.locator("xpath=//button[contains(.,'Save')]")
+        self.admin_configuration_email_subscriptions_add_subscriber_successfully_saved_message = page.locator("xpath=//p[contains(.,'Successfully Saved')]")
+        self.admin_configuration_email_subscriptions_record_found_header = page.locator("xpath=//span[contains(.,'(1) Record Found')]")
+        self.admin_configuration_email_subscriptions_multiple_records_found_header = page.locator("xpath=//span[contains(.,'Records Found')]")
+        self.admin_configuration_email_subscriptions_delete_subscriber_icon = page.locator("xpath=//i[@class='oxd-icon bi-trash']")
+        self.admin_configuration_email_subscriptions_delete_subscriber_confirmation_header = page.locator("xpath=//p[contains(.,'Are you Sure?')]")
+        self.admin_configuration_email_subscriptions_delete_subscriber_delete_button = page.locator("xpath=//button[contains(.,'Yes, Delete')]")
+        self.admin_configuration_email_subscriptions_delete_subscriber_successfully_deleted_message = page.locator("xpath=//p[contains(.,'Successfully Deleted')]")
+        self.admin_configuration_email_subscriptions_delete_all_checkbox = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div/div[3]/div/div[1]/div/div[1]/div/label/span/i")
+        self.admin_configuration_email_subscriptions_delete_selected_button = page.locator("xpath=//button[contains(.,'Delete Selected')]")
+        
         # Configuration - Modules
         self.admin_configuration_module_configuration_header = page.locator("xpath=//h6[contains(.,'Module Configuration')]")
         self.admin_configuration_modules_admin_module_label = page.locator("xpath=//p[contains(.,'Admin Module')]")
@@ -1084,6 +1106,61 @@ class AdminPage:
         self.ldap_configuration_submenu.click()
         self.page.wait_for_load_state("networkidle")    
 
+
+    #
+    # Admin/Configuration - Email Subscriptions
+    #
+
+    def click_admin_configuration_email_subscriptions_leave_applications_subscriber_icon(self):
+        self.admin_configuration_email_subscriptions_leave_applications_subscriber_icon.click()
+
+    def click_admin_configuration_email_subscriptions_leave_approvals_subscriber_icon(self):
+        self.admin_configuration_email_subscriptions_leave_approvals_subscriber_icon.click()
+
+    def click_admin_configuration_email_subscriptions_leave_assignments_subscriber_icon(self):
+        self.admin_configuration_email_subscriptions_leave_assignments_subscriber_icon.click()
+
+    def click_admin_configuration_email_subscriptions_leave_cancellations_subscriber_icon(self):
+        self.admin_configuration_email_subscriptions_leave_cancellations_subscriber_icon.click()
+
+    def click_admin_configuration_email_subscriptions_leave_rejections_subscriber_icon(self):
+        self.admin_configuration_email_subscriptions_leave_rejections_subscriber_icon.click()
+
+    def click_admin_configuration_email_subscriptions_add_subscriber_button(self):
+        self.admin_configuration_email_subscriptions_add_subscriber_button.click()
+
+    def click_admin_configuration_email_subscriptions_add_subscriber_name_field(self):
+        self.admin_configuration_email_subscriptions_add_subscriber_name_field.click()
+        
+    def enter_admin_configuration_email_subscriptions_add_subscriber_name_field_value(self,subscriber_name):
+        self.admin_configuration_email_subscriptions_add_subscriber_name_field.fill(subscriber_name)
+
+    def click_admin_configuration_email_subscriptions_add_subscriber_email_field(self):
+        self.admin_configuration_email_subscriptions_add_subscriber_email_field.click()
+        
+    def enter_admin_configuration_email_subscriptions_add_subscriber_email_field_value(self,subscriber_email):
+        self.admin_configuration_email_subscriptions_add_subscriber_email_field.fill(subscriber_email)
+
+    def click_admin_configuration_email_subscriptions_add_subscriber_save_button(self):
+        self.admin_configuration_email_subscriptions_add_subscriber_save_button.click()
+
+    def click_admin_configuration_email_subscriptions_delete_subscriber_icon(self):
+        self.admin_configuration_email_subscriptions_delete_subscriber_icon.click()
+
+    def click_admin_configuration_email_subscriptions_delete_subscriber_delete_button(self):
+        self.admin_configuration_email_subscriptions_delete_subscriber_delete_button.click()
+
+    def click_admin_configuration_email_subscriptions_delete_all_checkbox(self):
+        self.admin_configuration_email_subscriptions_delete_all_checkbox.click()
+
+    def click_admin_configuration_email_subscriptions_delete_selected_button(self):
+        self.admin_configuration_email_subscriptions_delete_selected_button.click()
+
+
+
+
+
+
     #
     # Admin/Confguration - Localization Methods
     #
@@ -1104,6 +1181,30 @@ class AdminPage:
 
     def click_admin_configuration_localization_save_button(self):
         self.admin_configuration_localization_save_button.click()
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     #
     # Modules - Methods
