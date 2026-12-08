@@ -127,32 +127,29 @@ def test_BuzzPagePostCleanup(shared_page):
     expect(buzz_page.buzz_newsfeed_header).to_be_visible(timeout=30000)
     print("Verified that we're on the Buzz Newsfeed page - will delete all buzz posts")
     try:
+        print("1st attempt - Performing cleanup")
         buzz_page.delete_all_buzz_posts()
         expect(buzz_page.buzz_post_successfully_deleted_message).to_be_visible(timeout=20000)
-        print("Verified that the buzz entries were completely cleaned up")
-
-        print("Checking to see if the No Posts Available is seen")
+        print("1st attempt - Verified that the buzz entries were cleaned up")
+        print("1st attempt - Checking to see if the No Posts Available is seen")
         expect(buzz_page.buzz_no_posts_available_header).to_be_visible(timeout=20000)
-
-        print("Confirmed - No Posts Available is seen")
+        print("1st attempt - Confirmed - No Posts Available is seen")
     except:
         try:
+            print("2nd attempt - Performing cleanup")
             buzz_page.delete_all_buzz_posts()
             expect(buzz_page.buzz_post_successfully_deleted_message).to_be_visible(timeout=20000)
-            print("Verified that the buzz entries were completely cleaned up")
-
-            print("Checking to see if the No Posts Available is seen")
+            print("2nd attempt - Verified that the buzz entries were cleaned up")
+            print("2nd attempt - Checking to see if the No Posts Available is seen")
             expect(buzz_page.buzz_no_posts_available_header).to_be_visible(timeout=20000)
-
-            print("Confirmed - No Posts Available is seen")
+            print("2nd attempt - Confirmed - No Posts Available is seen")
         except:
+            print("3rd attempt - Performing cleanup")
             buzz_page.delete_all_buzz_posts()
-
-            print("Checking to see if the No Posts Available is seen")
+            print("3rd attempt - Checking to see if the No Posts Available is seen")
             expect(buzz_page.buzz_no_posts_available_header).to_be_visible(timeout=20000)
-
-            print("Confirmed - No Posts Available is seen")
-        print("There was nothing to clean up - procceding with other tests...")
+            print("3rd attempt - Confirmed - No Posts Available is seen")
+        print("There's nothing to clean up - procceding with other tests...")
 
     print("\nEnded test_BuzzPagePostCleanup transaction")
 
