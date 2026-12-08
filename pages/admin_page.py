@@ -91,8 +91,8 @@ class AdminPage:
         self.admin_job_employment_status_add_button = page.locator("xpath=//button[contains(.,'Add')]")
         self.admin_job_employment_status_add_employment_status_header = page.locator("xpath=//h6[contains(.,'Add Employment Status')]")
         self.admin_job_employment_status_add_employment_status_name_field = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div/form/div[1]/div/div[2]/input")
-        #self.admin_job_employment_status_full_time_permanent_record = page.locator("xpath=(//div[contains(.,'Full-Time Permanent')])[13]")
         self.admin_job_employment_status_full_time_permanent_record = page.get_by_text("Full-Time Permanent",exact=True)
+        self.admin_job_employment_status_full_time_contract_record = page.get_by_text("Full-Time Contract",exact=True)
         self.admin_job_employment_status_add_employment_save_button = page.locator("xpath=//button[contains(.,'Save')]")
         self.admin_job_employment_status_add_employment_status_successfully_saved_message = page.locator("xpath=//p[contains(.,'Successfully Saved')]")
 
@@ -132,7 +132,6 @@ class AdminPage:
         #####################################################################################################################
         # Organization section identifiers
         #####################################################################################################################
-        #self.organization_submenu = page.get_by_text("Organization")
         self.organization_submenu = page.locator("xpath=//span[@class='oxd-topbar-body-nav-tab-item'][contains(.,'Organization')]")
         self.general_information_submenu = page.get_by_role("menuitem", name="General Information")
         self.locations_submenu = page.get_by_role("menuitem", name="Locations")

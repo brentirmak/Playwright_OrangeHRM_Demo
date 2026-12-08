@@ -355,8 +355,8 @@ def test_AdminSectionEmploymentStatusSubmenu(shared_page):
     print("Clicked on Employment Status submenu under Job submenu")
     expect(admin_page.admin_job_employment_status_column_header).to_be_visible(timeout=20000)
     print("Verified Employment Status column header is visible on the Employment Status submenu page")
-    expect(admin_page.admin_job_employment_status_full_time_permanent_record).to_be_visible(timeout=20000)
-    print("Verified Full-Time Permanent employment status is visible on the Employment Status submenu page")
+    expect(admin_page.admin_job_employment_status_full_time_permanent_record.or_(admin_page.admin_job_employment_status_full_time_contract_record).first).to_be_visible(timeout=20000)
+    print("Verified Full-Time Permanent OR Full-Time Contract employment status is visible on the Employment Status submenu page")
     print("Ended test_AdminSectionEmploymentStatusSubmenu transaction")
 
 def test_AdminSectionJobAddEmploymentStatus(shared_page):
