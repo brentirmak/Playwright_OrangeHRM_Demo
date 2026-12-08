@@ -1,5 +1,5 @@
 '''
-(11/29) - 10 Tests
+(12/8) - 10 Tests
 Precondition: An employee (Software Engineer) needs to exist
 Precondition Check/Setup: Exists
 '''
@@ -11,6 +11,7 @@ from conftest import shared_page
 from pages.home_page import HomePage
 from pages.login_page import LoginPage
 from pages.admin_page import AdminPage
+from pages.admin_configuration_page import AdminConfigurationPage
 from pages.directory_page import DirectoryPage
 from pages.pim_page import PIMPage
 from pages.logout_page import LogoutPage
@@ -46,73 +47,70 @@ def test_LoginPage(shared_page):
 ##################################################################################################################
 # START PRECONDITION SETUP - No Input Data Required
 #
-
 def test_CheckAdminConfigurationModuleStatus(shared_page):
     print("\nStarting test_CheckAdminConfigurationModuleStatus transaction")
-    admin_page = AdminPage(shared_page)
+    admin_configuration_page = AdminConfigurationPage(shared_page)
     print("Will go to https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules")
-    admin_page.go_to_admin_configuration_modules_page()
+    admin_configuration_page.go_to_admin_configuration_modules_page()
     try:
         print("Accessed the Modules page - will verify that we see the Modules Configuration header")
-        expect(admin_page.admin_configuration_module_configuration_header).to_be_visible(timeout=20000)
+        expect(admin_configuration_page.admin_configuration_module_configuration_header).to_be_visible(timeout=20000)
         print("Verified that we see the Modules Configuration header - will check individual slider status and toggle if needed")
     except:
         print("2nd try - Will verify that we see the Modules Configuration header")
-        expect(admin_page.admin_configuration_modules_admin_module_label).to_be_visible(timeout=20000)
+        expect(admin_configuration_page.admin_configuration_modules_admin_module_label).to_be_visible(timeout=20000)
         print("2nd try - Verified that we see the Admin Module label - will check individual slider status and toggle if needed")
     print("Checking Leave Module Slider")
-    admin_page.verify_admin_configuration_modules_leave_module_slider_status()
+    admin_configuration_page.verify_admin_configuration_modules_leave_module_slider_status()
     print("Checking Time Module Slider")
-    admin_page.verify_admin_configuration_modules_time_module_slider_status()
+    admin_configuration_page.verify_admin_configuration_modules_time_module_slider_status()
     print("Checking Recruitment Module Slider")
-    admin_page.verify_admin_configuration_modules_recruitment_module_slider_status()
+    admin_configuration_page.verify_admin_configuration_modules_recruitment_module_slider_status()
     print("Checking Performance Module Slider")
-    admin_page.verify_admin_configuration_modules_performance_module_slider_status()
+    admin_configuration_page.verify_admin_configuration_modules_performance_module_slider_status()
     print("Checking Directory Module Slider")
-    admin_page.verify_admin_configuration_modules_directory_module_slider_status()
+    admin_configuration_page.verify_admin_configuration_modules_directory_module_slider_status()
     print("Checking Maintenance Module Slider")
-    admin_page.verify_admin_configuration_modules_maintenance_module_slider_status()
+    admin_configuration_page.verify_admin_configuration_modules_maintenance_module_slider_status()
     print("Checking Mobile Module Slider")
-    admin_page.verify_admin_configuration_modules_mobile_module_slider_status()
+    admin_configuration_page.verify_admin_configuration_modules_mobile_module_slider_status()
     print("Checking Claim Module Slider")
-    admin_page.verify_admin_configuration_modules_claim_module_slider_status()
+    admin_configuration_page.verify_admin_configuration_modules_claim_module_slider_status()
     print("Checking Buzz Module Slider")
-    admin_page.verify_admin_configuration_modules_buzz_module_slider_status()
+    admin_configuration_page.verify_admin_configuration_modules_buzz_module_slider_status()
     print("\nStarting test_CheckAdminConfigurationModuleStatus transaction")
 
 def test_CheckLocalizationSetup(shared_page):
     print("\nStarting test_CheckLocalizationSetup transaction")
-    admin_page = AdminPage(shared_page)
-    
+    admin_configuration_page = AdminConfigurationPage(shared_page)
     try:
         print("Starting Localization Setup Check...")
-        admin_page.go_to_admin_configuration_localization_page()
+        admin_configuration_page.go_to_admin_configuration_localization_page()
         print("We should be on the Localization screen - will check for the Localization header being displayed")
-        expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
+        expect(admin_configuration_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
         print("Localization header displayed - will check for the English language being selected")
-        expect(admin_page.admin_configuration_localization_language_dropdown).to_be_visible(timeout=10000)
+        expect(admin_configuration_page.admin_configuration_localization_language_dropdown).to_be_visible(timeout=10000)
         print("The English language is selected, will check for the 'yyyy-dd-mm' format being used")
-        expect(admin_page.admin_configuration_localization_date_format_dropdown).to_be_visible(timeout=10000)
+        expect(admin_configuration_page.admin_configuration_localization_date_format_dropdown).to_be_visible(timeout=10000)
         print("The 'yyyy-dd-mm' format is being used")
         print("Localization Setup Check Completed with SUCCESS")
     except:
         print("Localization Setup Check - FAILED")
         print("Will click on the Localization Language dropdown")
-        admin_page.click_admin_configuration_localization_language_dropdown()
+        admin_configuration_page.click_admin_configuration_localization_language_dropdown()
         print("Clicked on the Localization Language dropdown - will select the English language")
-        admin_page.select_admin_configuration_localization_english_dropdown_option()
+        admin_configuration_page.select_admin_configuration_localization_english_dropdown_option()
         print("Selected the English language - will now click on the Localization Date format dropdown")
-        admin_page.click_admin_configuration_localization_date_format_dropdown()
+        admin_configuration_page.click_admin_configuration_localization_date_format_dropdown()
         print("Clicked on the Localization Date format dropdown - will select the 'yyyy-dd-mm' format")
-        admin_page.select_admin_configuration_localization_date_option()
+        admin_configuration_page.select_admin_configuration_localization_date_option()
         print("Selected the 'yyyy-dd-mm' format - will click on the Save button")
-        admin_page.click_admin_configuration_localization_save_button()
+        admin_configuration_page.click_admin_configuration_localization_save_button()
         print("Clicked on the Save button - will verify that the Localization header is displayed")
-        expect(admin_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
+        expect(admin_configuration_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
         print("Localization Setup Check Completed with SUCCESS")
 
     print("\nEnding test_CheckLocalizationSetup transaction")
-
 
 ##################################################################################################################
 # END PRECONDITION SETUP - No Input Data Required
