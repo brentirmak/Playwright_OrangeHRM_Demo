@@ -6,10 +6,11 @@ from playwright.sync_api import Page, expect
 from conftest import shared_page
 from pages.home_page import HomePage
 from pages.login_page import LoginPage
-from pages.admin_page import AdminPage
 from pages.admin_configuration_page import AdminConfigurationPage
+from pages.admin_job_page import AdminJobPage
 from pages.pim_page import PIMPage
 from pages.logout_page import LogoutPage
+from pages.urls_page import URLsPage
 
 import time
 
@@ -47,42 +48,44 @@ def test_LoginPage(shared_page):
 def test_CheckAdminConfigurationModuleStatus(shared_page):
     print("\nStarting test_CheckAdminConfigurationModuleStatus transaction")
     admin_configuration_page = AdminConfigurationPage(shared_page)
+    urls_page = URLsPage(shared_page)
     print("Will go to https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules")
-    admin_configuration_page.go_to_admin_configuration_modules_page()
+    urls_page.go_to_admin_configuration_modules_page()
     try:
-        print("Accessed the Modules page - will verify that we see the Modules Configuration header")
+        print("1st try - Accessed the Modules page - will verify that we see the Modules Configuration header")
         expect(admin_configuration_page.admin_configuration_module_configuration_header).to_be_visible(timeout=20000)
-        print("Verified that we see the Modules Configuration header - will check individual slider status and toggle if needed")
+        print("1st try - Verified that we see the Modules Configuration header - will check individual slider status and toggle if needed")
     except:
         print("2nd try - Will verify that we see the Modules Configuration header")
         expect(admin_configuration_page.admin_configuration_modules_admin_module_label).to_be_visible(timeout=20000)
         print("2nd try - Verified that we see the Admin Module label - will check individual slider status and toggle if needed")
-    print("Checking Leave Module Slider")
+    print("Checking Leave Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_leave_module_slider_status()
-    print("Checking Time Module Slider")
+    print("Checking Time Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_time_module_slider_status()
-    print("Checking Recruitment Module Slider")
+    print("Checking Recruitment Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_recruitment_module_slider_status()
-    print("Checking Performance Module Slider")
+    print("Checking Performance Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_performance_module_slider_status()
-    print("Checking Directory Module Slider")
+    print("Checking Directory Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_directory_module_slider_status()
-    print("Checking Maintenance Module Slider")
+    print("Checking Maintenance Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_maintenance_module_slider_status()
-    print("Checking Mobile Module Slider")
+    print("Checking Mobile Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_mobile_module_slider_status()
-    print("Checking Claim Module Slider")
+    print("Checking Claim Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_claim_module_slider_status()
-    print("Checking Buzz Module Slider")
+    print("Checking Buzz Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_buzz_module_slider_status()
-    print("\nStarting test_CheckAdminConfigurationModuleStatus transaction")
+    print("\nEnded test_CheckAdminConfigurationModuleStatus transaction")
 
 def test_CheckLocalizationSetup(shared_page):
     print("\nStarting test_CheckLocalizationSetup transaction")
     admin_configuration_page = AdminConfigurationPage(shared_page)
+    urls_page = URLsPage(shared_page)
     try:
         print("Starting Localization Setup Check...")
-        admin_configuration_page.go_to_admin_configuration_localization_page()
+        urls_page.go_to_admin_configuration_localization_page()
         print("We should be on the Localization screen - will check for the Localization header being displayed")
         expect(admin_configuration_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
         print("Localization header displayed - will check for the English language being selected")
@@ -106,19 +109,18 @@ def test_CheckLocalizationSetup(shared_page):
         print("Clicked on the Save button - will verify that the Localization header is displayed")
         expect(admin_configuration_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
         print("Localization Setup Check Completed with SUCCESS")
-
-    print("\nEnding test_CheckLocalizationSetup transaction")
+    print("\nEnded test_CheckLocalizationSetup transaction")
 
 ##################################################################################################################
 # END PRECONDITION SETUP - No Input Data Required
 #
 
-
 def test_PIMPageEmployeeListEmployeeCleanup(shared_page):
     print("\nStarting test_PIMPageEmployeeListEmployeeCleanup transaction")
     pim_page = PIMPage(shared_page)
+    urls_page = URLsPage(shared_page)
     try:
-        pim_page.go_to_pim_employee_information_page()
+        urls_page.go_to_pim_employee_information_page()
         expect(pim_page.pim_employee_information_header).to_be_visible(timeout=30000)
         print("Verified Employee Information header")
         pim_page.click_pim_employee_list_employee_name_field()
@@ -151,26 +153,27 @@ def test_PIMPageEmployeeListEmployeeCleanup(shared_page):
 #
 def test_EmploymentStatusFullTimePermanentExists(shared_page):
     print("\nStarting test_EmploymentStatusFullTimePermanentExists transaction")
-    admin_page = AdminPage(shared_page)
+    urls_page = URLsPage(shared_page)
+    admin_job_page = AdminJobPage(shared_page)
     print("Go to https://opensource-demo.orangehrmlive.com/web/index.php/admin/employmentStatus")
-    admin_page.go_to_admin_employment_status_page()
-    expect(admin_page.admin_job_employment_status_header).to_be_visible(timeout=25000)
+    urls_page.go_to_admin_employment_status_page()
+    expect(admin_job_page.admin_job_employment_status_header).to_be_visible(timeout=25000)
     try:
         print("We are on the Employment Status page - will check to see if the Full-Time Permanent entry exists")
-        expect(admin_page.admin_job_employment_status_full_time_permanent_record).to_be_visible(timeout=10000)
+        expect(admin_job_page.admin_job_employment_status_full_time_permanent_record).to_be_visible(timeout=10000)
         print("The Full-Time Permanent entry exists - OK to proceed with the tests")
     except:
         print("We do not see the Full-Time Permanent entry - need to create it first before proceeding")
         print("Go to URL - will verify that we're on the Add Employment Status page")
-        admin_page.go_to_admin_add_employment_status_page()
-        expect(admin_page.admin_job_employment_status_add_employment_status_header).to_be_visible(timeout=20000)
+        urls_page.go_to_admin_add_employment_status_page()
+        expect(admin_job_page.admin_job_employment_status_add_employment_status_header).to_be_visible(timeout=20000)
         print("Verified that we're on the Add Employment Status page - will enter the Name")
-        admin_page.click_admin_job_employment_status_add_employment_status_name_field()
-        admin_page.enter_admin_job_employment_status_add_employment_status_name_field_value("Full-Time Permanent")
+        admin_job_page.click_admin_job_employment_status_add_employment_status_name_field()
+        admin_job_page.enter_admin_job_employment_status_add_employment_status_name_field_value("Full-Time Permanent")
         print("Added the Employment Status name - will click on the Save button")
-        admin_page.click_admin_job_employment_status_add_employment_save_button()
+        admin_job_page.click_admin_job_employment_status_add_employment_save_button()
         print("Clicked on the Save button - will confirm that the record has been saved")
-        expect(admin_page.admin_job_employment_status_add_employment_status_successfully_saved_message).to_be_visible(timeout=20000)
+        expect(admin_job_page.admin_job_employment_status_add_employment_status_successfully_saved_message).to_be_visible(timeout=20000)
         print("Verified that the record was successfully saved message was displayed")
         print("We can proceed with the rest of the test")
     print("\nEnding test_EmploymentStatusFullTimePermanentExists transaction")
@@ -287,6 +290,7 @@ def test_PIMPageEmployeeListSetEmployee(shared_page):
 def test_PIMPageEmployeeListSearchByEmployeeName(shared_page):
     print("\nStarting test_PIMPageEmployeeListSearchByEmployeeName transaction")
     pim_page = PIMPage(shared_page)
+    urls_page = URLsPage(shared_page)
     try:
         print("1st try - Will click on the PIM menu option")
         pim_page.click_pim_menu()
@@ -300,7 +304,7 @@ def test_PIMPageEmployeeListSearchByEmployeeName(shared_page):
         employee_locator.click()
     except:
         print("2nd try - Navigating directly to the URL")
-        pim_page.go_to_pim_employee_information_page()
+        urls_page.go_to_pim_employee_information_page()
         print("2nd try - Accessed the Employee Information page via URL - will verify the Employee Information header")
         expect(pim_page.pim_employee_information_header).to_be_visible(timeout=30000)
         print("2nd try - Verified Employee Information header - will enter the Employee Name")

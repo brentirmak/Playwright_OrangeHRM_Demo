@@ -6,8 +6,12 @@ import time, re
 from playwright.sync_api import Page, expect
 from pages.home_page import HomePage
 from pages.login_page import LoginPage
-from pages.admin_page import AdminPage
 from pages.admin_configuration_page import AdminConfigurationPage
+from pages.admin_user_management_page import AdminUserManagementPage
+from pages.admin_qualifications_page import AdminQualificationsPage
+from pages.admin_job_page import AdminJobPage
+from pages.urls_page import URLsPage
+
 from pages.pim_page import PIMPage
 from pages.logout_page import LogoutPage
 
@@ -45,8 +49,9 @@ def test_LoginPage(shared_page):
 def test_CheckAdminConfigurationModuleStatus(shared_page):
     print("\nStarting test_CheckAdminConfigurationModuleStatus transaction")
     admin_configuration_page = AdminConfigurationPage(shared_page)
+    urls_page = URLsPage(shared_page)
     print("Will go to https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules")
-    admin_configuration_page.go_to_admin_configuration_modules_page()
+    urls_page.go_to_admin_configuration_modules_page()
     try:
         print("Accessed the Modules page - will verify that we see the Modules Configuration header")
         expect(admin_configuration_page.admin_configuration_module_configuration_header).to_be_visible(timeout=20000)
@@ -78,9 +83,10 @@ def test_CheckAdminConfigurationModuleStatus(shared_page):
 def test_CheckLocalizationSetup(shared_page):
     print("\nStarting test_CheckLocalizationSetup transaction")
     admin_configuration_page = AdminConfigurationPage(shared_page)
+    urls_page = URLsPage(shared_page)
     try:
         print("Starting Localization Setup Check...")
-        admin_configuration_page.go_to_admin_configuration_localization_page()
+        urls_page.go_to_admin_configuration_localization_page()
         print("We should be on the Localization screen - will check for the Localization header being displayed")
         expect(admin_configuration_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
         print("Localization header displayed - will check for the English language being selected")
@@ -114,15 +120,15 @@ def test_CheckLocalizationSetup(shared_page):
 
 def test_AdminSectionUserManagementBulkCleanup(shared_page):
     print("\nStarting test_AdminSectionUserManagementBulkCleanup transaction")
-    admin_page = AdminPage(shared_page)
+    admin_user_management_page = AdminUserManagementPage(shared_page)
     print("Will click on admin option on the menu")
-    admin_page.click_admin_menu()
+    admin_user_management_page.click_admin_menu()
     print("Clicked on admin option on the menu - will verify the System Users header")
-    expect(admin_page.admin_user_management_system_users_label).to_be_visible(timeout=20000)
+    expect(admin_user_management_page.admin_default_user_management_system_users_label).to_be_visible(timeout=20000)
     print("Will capture the current user count")
 
-    admin_page.user_records.wait_for(state="visible")
-    user_count_text = admin_page.user_records.inner_text()
+    admin_user_management_page.user_records.wait_for(state="visible")
+    user_count_text = admin_user_management_page.user_records.inner_text()
     match = re.search(r"\d+", user_count_text)
     if match:
         user_count = int(match.group())
@@ -131,40 +137,40 @@ def test_AdminSectionUserManagementBulkCleanup(shared_page):
     if int(user_count) > 1:
         while int(user_count) > 1:
             print("Will click on the checkbox to highlight all records")
-            admin_page.click_admin_user_management_system_users_all_checkbox()
+            admin_user_management_page.click_admin_user_management_system_users_all_checkbox()
             print("Clicked on the checkbox to highlight all records - will click on the Delete Selected button")
-            admin_page.click_admin_user_management_system_users_delete_selected_button()
+            admin_user_management_page.click_admin_user_management_system_users_delete_selected_button()
             print("Clicked on the Delete Selected button - will click on Yes on the confirmation window")
-            admin_page.click_admin_user_management_system_users_delete_confirmation_button()
+            admin_user_management_page.click_admin_user_management_system_users_delete_confirmation_button()
             print("Clicked on Yes, Delete on the confirmation window - will verify that the deletion was successful")
-            expect(admin_page.admin_user_management_system_users_delete_successful_message).to_be_visible(timeout=20000)
+            expect(admin_user_management_page.admin_user_management_system_users_delete_successful_message).to_be_visible(timeout=20000)
 
-            admin_page.user_records.wait_for(state="visible")
-            user_count_text = admin_page.user_records.inner_text()
+            admin_user_management_page.user_records.wait_for(state="visible")
+            user_count_text = admin_user_management_page.user_records.inner_text()
             match = re.search(r"\d+", user_count_text)
             if match:
                 user_count = int(match.group())
             print("User Count:", user_count)
 
     else:
-        expect(admin_page.admin_user_management_system_users_one_record_found_header).to_be_visible(timeout=20000)
+        expect(admin_user_management_page.admin_user_management_system_users_one_record_found_header).to_be_visible(timeout=20000)
         print("Only 1 record found - there's nothing to cleanup")
     
     print("\nEnded test_AdminSectionUserManagementBulkCleanup transaction")
 
 def test_AdminSectionJobTitlesBulkCleanup(shared_page):
     print("\nStarting test_AdminSectionJobTitlesBulkCleanup transaction")
-    admin_page = AdminPage(shared_page)
+    admin_job_page = AdminJobPage(shared_page)
     print("Will click on admin option on the menu")
-    admin_page.click_admin_menu()
+    admin_job_page.click_admin_menu()
     print("Will click on Job submenu under Admin menu")
-    admin_page.click_job_submenu()
+    admin_job_page.click_job_submenu()
     print("Clicked on Job submenu under Admin menu")
     print("Will click on Job Titles submenu under Job submenu")
-    admin_page.click_job_titles_submenu()
+    admin_job_page.click_job_titles_submenu()
     print("Clicked on Job Titles submenu under Job submenu")
-    expect(admin_page.admin_job_titles_job_description_column_header).to_be_visible(timeout=20000)
-    expect(admin_page.admin_job_titles_header).to_be_visible(timeout=20000)
+    expect(admin_job_page.admin_job_titles_job_description_column_header).to_be_visible(timeout=20000)
+    expect(admin_job_page.admin_job_titles_header).to_be_visible(timeout=20000)
     try:
         print("Verified that we're on the Job Titles page - scanning for records to cleanup...")
         
@@ -182,7 +188,7 @@ def test_AdminSectionJobTitlesBulkCleanup(shared_page):
         
         # Locate all job title cells in the table (adjust the selector if your page object has a specific locator for them)
         # OrangeHRM typically stores job titles in the second column of the table rows
-        job_title_elements = admin_page.page.locator("div.oxd-table-body div.oxd-table-card div.oxd-table-cell:nth-child(2)")
+        job_title_elements = admin_job_page.page.locator("div.oxd-table-body div.oxd-table-card div.oxd-table-cell:nth-child(2)")
         
         # Get all text contents currently displayed on the page
         current_titles = job_title_elements.all_inner_texts()
@@ -195,17 +201,17 @@ def test_AdminSectionJobTitlesBulkCleanup(shared_page):
             
             # Select the checkboxes for each unpreserved job title using your existing page helper
             for title in titles_to_delete:
-                admin_page.click_admin_job_titles_click_checkbox_by_jobtitle(title)
+                admin_job_page.click_admin_job_titles_click_checkbox_by_jobtitle(title)
                 print(f"Clicked on the checkbox associated with {title}")
                 
             # Perform the bulk delete for all selected items
-            admin_page.click_admin_job_titles_delete_job_title_delete_selected_button()
+            admin_job_page.click_admin_job_titles_delete_job_title_delete_selected_button()
             print("Clicked on the Delete Selected button - will now click on the Yes, Delete button on the confirmation window")
             
-            admin_page.click_admin_job_titles_delete_job_title_delete_confirmation_button()
+            admin_job_page.click_admin_job_titles_delete_job_title_delete_confirmation_button()
             print("Clicked on the Yes, Delete button, will confirm that the records have been deleted")
             
-            expect(admin_page.admin_job_titles_delete_job_title_delete_confirmation_message).to_be_visible(timeout=10000)
+            expect(admin_job_page.admin_job_titles_delete_job_title_delete_confirmation_message).to_be_visible(timeout=10000)
             print("Verified unpreserved job titles have been successfully deleted")
         else:
             print("No cleanup needed: All current job titles are in the preserved list.")
@@ -216,17 +222,17 @@ def test_AdminSectionJobTitlesBulkCleanup(shared_page):
 
 def test_QualificationsSkillsBulkCleanup(shared_page):
     print("\nStarting test_QualificationsSkillsBulkCleanup transaction")
-    admin_page = AdminPage(shared_page)
+    admin_qualifications_page = AdminQualificationsPage(shared_page)
     print("Will click on Admin menu")
-    admin_page.click_admin_menu()
+    admin_qualifications_page.click_admin_menu()
     print("Clicked on Admin menu")
     print("Will click on Qualifications submenu")
-    admin_page.click_qualifications_submenu()
+    admin_qualifications_page.click_qualifications_submenu()
     print("Clicked on Qualifications submenu")
     print("Will click on Skills submenu")
-    admin_page.click_skills_submenu()
+    admin_qualifications_page.click_skills_submenu()
     print("Clicked on Skills submenu")
-    expect(admin_page.qualifications_skills_header).to_be_visible(timeout=20000)
+    expect(admin_qualifications_page.qualifications_skills_header).to_be_visible(timeout=20000)
     print("Verified that the Skills header was displayed - will proceed with scanning for records to cleanup")
     
     try:
@@ -256,7 +262,7 @@ def test_QualificationsSkillsBulkCleanup(shared_page):
                     confirm_btn.click()
                     
                     # Wait for the success toast message and for the modal overlay to fully detach/disappear
-                    expect(admin_page.qualifications_successfully_deleted_message).to_be_visible(timeout=10000)
+                    expect(admin_qualifications_page.qualifications_successfully_deleted_message).to_be_visible(timeout=10000)
                     shared_page.locator("div.oxd-dialog-container-default").wait_for(state="detached", timeout=10000)
                     
                     print(f"Successfully deleted skill: {skill}")

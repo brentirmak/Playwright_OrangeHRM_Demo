@@ -13,11 +13,12 @@ from playwright.sync_api import Page, expect
 from conftest import shared_page
 from pages.home_page import HomePage
 from pages.login_page import LoginPage
-from pages.admin_page import AdminPage
 from pages.admin_configuration_page import AdminConfigurationPage
+from pages.admin_job_page import AdminJobPage
 from pages.pim_page import PIMPage
 from pages.performance_page import PerformancePage
 from pages.logout_page import LogoutPage
+from pages.urls_page import URLsPage
 
 def test_HomePage(shared_page):
     print("\nStarting test_HomePage transaction")
@@ -53,42 +54,44 @@ def test_LoginPage(shared_page):
 def test_CheckAdminConfigurationModuleStatus(shared_page):
     print("\nStarting test_CheckAdminConfigurationModuleStatus transaction")
     admin_configuration_page = AdminConfigurationPage(shared_page)
+    urls_page = URLsPage(shared_page)
     print("Will go to https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules")
-    admin_configuration_page.go_to_admin_configuration_modules_page()
+    urls_page.go_to_admin_configuration_modules_page()
     try:
-        print("Accessed the Modules page - will verify that we see the Modules Configuration header")
+        print("1st try - Accessed the Modules page - will verify that we see the Modules Configuration header")
         expect(admin_configuration_page.admin_configuration_module_configuration_header).to_be_visible(timeout=20000)
-        print("Verified that we see the Modules Configuration header - will check individual slider status and toggle if needed")
+        print("1st try - Verified that we see the Modules Configuration header - will check individual slider status and toggle if needed")
     except:
         print("2nd try - Will verify that we see the Modules Configuration header")
         expect(admin_configuration_page.admin_configuration_modules_admin_module_label).to_be_visible(timeout=20000)
         print("2nd try - Verified that we see the Admin Module label - will check individual slider status and toggle if needed")
-    print("Checking Leave Module Slider")
+    print("Checking Leave Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_leave_module_slider_status()
-    print("Checking Time Module Slider")
+    print("Checking Time Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_time_module_slider_status()
-    print("Checking Recruitment Module Slider")
+    print("Checking Recruitment Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_recruitment_module_slider_status()
-    print("Checking Performance Module Slider")
+    print("Checking Performance Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_performance_module_slider_status()
-    print("Checking Directory Module Slider")
+    print("Checking Directory Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_directory_module_slider_status()
-    print("Checking Maintenance Module Slider")
+    print("Checking Maintenance Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_maintenance_module_slider_status()
-    print("Checking Mobile Module Slider")
+    print("Checking Mobile Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_mobile_module_slider_status()
-    print("Checking Claim Module Slider")
+    print("Checking Claim Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_claim_module_slider_status()
-    print("Checking Buzz Module Slider")
+    print("Checking Buzz Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_buzz_module_slider_status()
-    print("\nStarting test_CheckAdminConfigurationModuleStatus transaction")
+    print("\nEnded test_CheckAdminConfigurationModuleStatus transaction")
 
 def test_CheckLocalizationSetup(shared_page):
     print("\nStarting test_CheckLocalizationSetup transaction")
     admin_configuration_page = AdminConfigurationPage(shared_page)
+    urls_page = URLsPage(shared_page)
     try:
         print("Starting Localization Setup Check...")
-        admin_configuration_page.go_to_admin_configuration_localization_page()
+        urls_page.go_to_admin_configuration_localization_page()
         print("We should be on the Localization screen - will check for the Localization header being displayed")
         expect(admin_configuration_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
         print("Localization header displayed - will check for the English language being selected")
@@ -112,8 +115,7 @@ def test_CheckLocalizationSetup(shared_page):
         print("Clicked on the Save button - will verify that the Localization header is displayed")
         expect(admin_configuration_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
         print("Localization Setup Check Completed with SUCCESS")
-
-    print("\nEnding test_CheckLocalizationSetup transaction")
+    print("\nEnded test_CheckLocalizationSetup transaction")
 
 ##################################################################################################################
 # END PRECONDITION SETUP - No Input Data Required
@@ -164,6 +166,7 @@ def test_PIMPagePreReqCreateCharlesCarterEmployee(shared_page):
 def test_PIMPagePreReqCreatePeterMacAndersonEmployee(shared_page):
     print("\nStarting test_PIMPagePreReqCreatePeterMacAndersonEmployee transaction")
     pim_page = PIMPage(shared_page)
+    urls_page = URLsPage(shared_page)
     try:
         print("1st attempt - will click on PIM menu")
         pim_page.click_pim_menu()
@@ -172,7 +175,7 @@ def test_PIMPagePreReqCreatePeterMacAndersonEmployee(shared_page):
     except Exception as e:
         print(f"First attempt failed: {e!r}")
         print("2nd attempt - will go directly to PIM landing page via URL")
-        pim_page.go_to_pim_employee_information_page()
+        urls_page.go_to_pim_employee_information_page()
         print("2nd attempt - Accessed PIM landing page - will verify Employee information header")
         expect(pim_page.pim_employee_information_header).to_be_visible(timeout=25000)
     print("Verified Employee Information header - will now click on the Add button")
@@ -203,18 +206,19 @@ def test_PIMPagePreReqCreatePeterMacAndersonEmployee(shared_page):
 
 def test_PIMPagePreReqCreateSoftwareEngineer(shared_page):
     print("\nStarting test_PIMPagePreReqCreateSoftwareEngineer transaction")
-    admin_page = AdminPage(shared_page)
+    urls_page = URLsPage(shared_page)
+    admin_job_page = AdminJobPage(shared_page)
     try:
         print("Will go to https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveJobTitle")
-        admin_page.go_to_admin_add_job_title_page()
-        expect(admin_page.admin_job_titles_add_job_title_header).to_be_visible(timeout=20000)
+        urls_page.go_to_admin_add_job_title_page()
+        expect(admin_job_page.admin_job_titles_add_job_title_header).to_be_visible(timeout=20000)
         print("We are on the Add Job Title page - will now enter the job Title")
-        admin_page.click_admin_job_titles_add_job_title_field()
-        admin_page.enter_admin_job_titles_add_job_title_field_value("Software Engineer")
+        admin_job_page.click_admin_job_titles_add_job_title_field()
+        admin_job_page.enter_admin_job_titles_add_job_title_field_value("Software Engineer")
         print("Entered the CloudOps Engineer title - will click on the Save button")
-        admin_page.click_admin_job_titles_add_job_title_save_button()
+        admin_job_page.click_admin_job_titles_add_job_title_save_button()
         print("Clicked on the Save button - will verify that the record was saved")
-        expect(admin_page.admin_job_titles_add_job_title_successfully_saved_message).to_be_visible(timeout=30000)
+        expect(admin_job_page.admin_job_titles_add_job_title_successfully_saved_message).to_be_visible(timeout=30000)
         print("Verified Software Engineer title is visible on the Job Titles page")
     except:
         print("Was not able to create the Software Engineer option - most likely it already exists")
@@ -349,6 +353,7 @@ def test_PerformanceConfigureKPIsCreateKPI(shared_page):
 def test_KPISearchByJobTitle(shared_page):
     print("\nStarting test_KPISearchByJobTitle transaction")
     performance_page = PerformancePage(shared_page)
+    urls_page = URLsPage(shared_page)
     try:
         print("1st try - Will access the Performance section/page")
         performance_page.click_performance_menu()
@@ -356,7 +361,7 @@ def test_KPISearchByJobTitle(shared_page):
         expect(performance_page.performance_manage_reviews_employee_reviews_header).to_be_visible(timeout=30000)
     except:
         print("2nd try - Will access the Performance section/page via URL")
-        performance_page.go_to_performance_page()
+        urls_page.go_to_performance_page()
         print("2nd try - Accessed Performance section/page via URL - will verify that we're on the Employee Reviews (default) page")
         expect(performance_page.performance_manage_reviews_employee_reviews_header).to_be_visible(timeout=30000)
         
@@ -434,6 +439,7 @@ def test_PerformanceTrackersAddPerformanceTracker(shared_page):
 def test_AccessPerformanceManageReviewsSubmenu(shared_page):
     print("\nStarting test_AccessPerformanceManageReviewsSubmenu transaction")
     performance_page = PerformancePage(shared_page)
+    urls_page = URLsPage(shared_page)
     try:
         print("First try - Will access the Performance section/page")
         performance_page.click_performance_menu()
@@ -441,7 +447,7 @@ def test_AccessPerformanceManageReviewsSubmenu(shared_page):
         expect(performance_page.performance_manage_reviews_employee_reviews_header).to_be_visible(timeout=30000)
     except:
         print("2nd try - Will access the Performance section/page via URL")
-        performance_page.go_to_performance_page()
+        urls_page.go_to_performance_page()
         print("2nd try - Accessed the Performance section/page via URL - will verify that we're on the Employee Reviews (default) page")
         expect(performance_page.performance_manage_reviews_employee_reviews_header).to_be_visible(timeout=30000)
     print("Verified that we're on the Employee Reviews page - will click on the Manage Reviews submenu under Performance section/page")
