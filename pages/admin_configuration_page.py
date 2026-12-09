@@ -207,11 +207,6 @@ class AdminConfigurationPage:
     def click_admin_configuration_email_subscriptions_delete_selected_button(self):
         self.admin_configuration_email_subscriptions_delete_selected_button.click()
 
-
-
-
-
-
     #
     # Admin/Confguration - Localization Methods
     #
@@ -232,30 +227,6 @@ class AdminConfigurationPage:
 
     def click_admin_configuration_localization_save_button(self):
         self.admin_configuration_localization_save_button.click()
-
-
-    
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     #
     # Modules - Methods

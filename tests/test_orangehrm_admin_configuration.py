@@ -126,7 +126,7 @@ def test_AdminConfigurationEmailSubscriptionsRecipientsCleanup(shared_page):
     expect(admin_configuration_page.admin_configuration_email_subscriptions_leave_applications_header).to_be_visible(timeout=25000)
     try:
         print("Verified that we're on the Subscribers: Leave Applications page - will verify that there's a record found")
-        expect(admin_configuration_page.admin_configuration_email_subscriptions_record_found_header.or_(admin_page.admin_configuration_email_subscriptions_multiple_records_found_header)).to_be_visible(timeout=25000)
+        expect(admin_configuration_page.admin_configuration_email_subscriptions_record_found_header.or_(admin_configuration_page.admin_configuration_email_subscriptions_multiple_records_found_header)).to_be_visible(timeout=25000)
         print("Verified that there's a record (or records) found - will proceed with the (bulk) deletion")
         admin_configuration_page.click_admin_configuration_email_subscriptions_delete_all_checkbox()
         print("Checked the checkbox to delete all records - will click on the Delete Selected button")
