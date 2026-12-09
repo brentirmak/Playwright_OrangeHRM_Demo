@@ -4,7 +4,6 @@ class PIMPage:
 
     def __init__(self, page):
         self.page = page
-        #self.pim_menu = page.get_by_role("link", name="PIM")
         self.pim_menu = page.locator("xpath=//span[@class='oxd-text oxd-text--span oxd-main-menu-item--name'][contains(.,'PIM')]")
         self.pim_page_header = page.locator("xpath=//h6[contains(.,'PIM')]")
         
@@ -105,12 +104,6 @@ class PIMPage:
     #################################################################################################################
     # PIM - Add Employee methods
     #################################################################################################################
-
-    def go_to_pim_employee_information_page(self):
-        self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewEmployeeList", timeout=35000)
-
-    def go_to_pim_add_employee_page(self):
-        self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/pim/addEmployee", timeout=35000)
 
     def click_pim_employee_list_add_employee_button(self):
         self.pim_employee_list_add_button.click()

@@ -2,7 +2,6 @@ class TimePage:
 
     def __init__(self, page):
         self.page = page
-        #self.time_menu = page.get_by_role("link", name="Time")
         self.time_menu = page.locator("xpath=//span[@class='oxd-text oxd-text--span oxd-main-menu-item--name'][contains(.,'Time')]")
         self.timesheets_submenu = page.get_by_label("Topbar Menu").get_by_text("Timesheets")
         self.my_timesheets_submenu = page.get_by_role("menuitem", name="My Timesheets")
@@ -71,9 +70,6 @@ class TimePage:
         self.time_attendance_punchout_successfully_saved_message = page.locator("xpath=//p[contains(.,'Successfully Saved')]")
         self.time_attendance_punchin_successfully_saved_message = page.locator("xpath=//p[contains(.,'Successfully Saved')]")
 
-    def go_to_time_employee_timesheet_page(self):
-        self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/time/viewEmployeeTimesheet", timeout=35000)
-
     def click_time_menu(self):
         self.time_menu.click()
 
@@ -119,7 +115,6 @@ class TimePage:
     def click_projects_submenu(self):
         self.projects_submenu.click()
 
-
     #####################################################################################################################
     #
     # Attendance - My attendance functions
@@ -132,7 +127,6 @@ class TimePage:
 
     def click_my_attendance_records_confirm_delete_button(self):
         self.time_attendance_my_records_confirm_delete_button.click(timeout=5000)
-
 
     #####################################################################################################################
     #
