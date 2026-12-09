@@ -115,15 +115,15 @@ class AdminConfigurationPage:
     def go_to_admin_user_management_page(self):
         self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewSystemUsers", timeout=35000)
 
-    def go_to_admin_configuration_modules_page(self):
-        self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules", timeout=35000)
+    #def go_to_admin_configuration_modules_page(self):
+    #    self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules", timeout=35000)
 
     def click_configuration_submenu(self):
         self.configuration_submenu.click()
         self.page.wait_for_load_state("networkidle")
 
-    def go_to_admin_configuration_email_configuration_page(self):
-        self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/listMailConfiguration", timeout=35000)
+    #def go_to_admin_configuration_email_configuration_page(self):
+    #    self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/listMailConfiguration", timeout=35000)
 
     def click_email_configuration_submenu(self):
         self.email_configuration_submenu.click()
@@ -210,8 +210,8 @@ class AdminConfigurationPage:
     #
     # Admin/Confguration - Localization Methods
     #
-    def go_to_admin_configuration_localization_page(self):
-        self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/localization", timeout=35000)
+    #def go_to_admin_configuration_localization_page(self):
+    #    self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/localization", timeout=35000)
 
     def click_admin_configuration_localization_language_dropdown(self):
         self.admin_configuration_localization_language_dropdown.click()
