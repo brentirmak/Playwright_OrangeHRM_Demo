@@ -99,9 +99,6 @@ class PerformancePage:
     def click_performance_menu(self):
         self.performance_menu.click()
 
-    def go_to_performance_page(self):
-        self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/performance/searchEvaluatePerformanceReview", timeout=35000)
-
     def click_performance_configure_submenu(self):
         self.performance_configure_submenu.click()
 

@@ -202,9 +202,6 @@ class MyInfoPage:
     def click_myinfo_menu(self):
         self.myinfo_menu.click()
 
-    def go_to_myinfo_page(self):
-        self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewPersonalDetails/empNumber/7", timeout=35000)
-
     def click_contact_details_submenu(self):
         self.contact_details_submenu.click()
 

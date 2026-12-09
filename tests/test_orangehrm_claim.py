@@ -10,6 +10,7 @@ from pages.admin_configuration_page import AdminConfigurationPage
 from pages.pim_page import PIMPage
 from pages.claim_page import ClaimPage
 from pages.logout_page import LogoutPage
+from pages.urls_page import URLsPage
 import time
 
 shared_data = {}
@@ -49,8 +50,9 @@ def test_LoginPage(shared_page):
 def test_CheckAdminConfigurationModuleStatus(shared_page):
     print("\nStarting test_CheckAdminConfigurationModuleStatus transaction")
     admin_configuration_page = AdminConfigurationPage(shared_page)
+    urls_page = URLsPage(shared_page)
     print("Will go to https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules")
-    admin_configuration_page.go_to_admin_configuration_modules_page()
+    urls_page.go_to_admin_configuration_modules_page()
     try:
         print("Accessed the Modules page - will verify that we see the Modules Configuration header")
         expect(admin_configuration_page.admin_configuration_module_configuration_header).to_be_visible(timeout=20000)
@@ -82,9 +84,10 @@ def test_CheckAdminConfigurationModuleStatus(shared_page):
 def test_CheckLocalizationSetup(shared_page):
     print("\nStarting test_CheckLocalizationSetup transaction")
     admin_configuration_page = AdminConfigurationPage(shared_page)
+    urls_page = URLsPage(shared_page)
     try:
         print("Starting Localization Setup Check...")
-        admin_configuration_page.go_to_admin_configuration_localization_page()
+        urls_page.go_to_admin_configuration_localization_page()
         print("We should be on the Localization screen - will check for the Localization header being displayed")
         expect(admin_configuration_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
         print("Localization header displayed - will check for the English language being selected")
@@ -150,6 +153,7 @@ def test_CreateEmployeeForClaimUseCases(shared_page):
 def test_ClaimConfigurationEventsEventCleanup(shared_page):
     print("\nStarting test_ClaimConfigurationEventsEventCleanup")
     claim_page = ClaimPage(shared_page)
+    urls_page = URLsPage(shared_page)
     try:
         print("First try - Will click on the Claim menu")
         claim_page.click_claim_menu()
@@ -163,7 +167,7 @@ def test_ClaimConfigurationEventsEventCleanup(shared_page):
         expect(claim_page.claim_configuration_events_header).to_be_visible(timeout=20000)
     except:
         print("2nd try - will go to the Claim->Configuration->Events page via URL")
-        claim_page.go_to_claim_configuration_events_page()
+        urls_page.go_to_claim_configuration_events_page()
         print("2nd try - Accessed the Events page via URL - will confirm that we're on the Events page")
         expect(claim_page.claim_configuration_events_header).to_be_visible(timeout=20000)
 
@@ -255,6 +259,7 @@ def test_ClaimConfigurationEventsAddEvent(shared_page):
 def test_ClaimConfigurationEventsAddExpenseType(shared_page):
     print("\nStarting test_ClaimConfigurationEventsAddExpenseType")
     claim_page = ClaimPage(shared_page)
+    urls_page = URLsPage(shared_page)
     try:
         print("First try - Will click on the Claim menu")
         claim_page.click_claim_menu()
@@ -264,7 +269,7 @@ def test_ClaimConfigurationEventsAddExpenseType(shared_page):
         claim_page.click_claim_configuration_tab()
     except:
         print("2nd Attempt - Navigating directly to the URL")
-        claim_page.go_to_claim_employee_claims_page()
+        urls_page.go_to_claim_employee_claims_page()
         expect(claim_page.claim_employee_claims_header).to_be_visible(timeout=20000)
         print("2nd try - Verified that we're on the Employee Claims page - will now click on the Configuration tab")
         claim_page.click_claim_configuration_tab()
@@ -292,6 +297,7 @@ def test_ClaimConfigurationEventsAddExpenseType(shared_page):
 def test_ClaimAssignClaim(shared_page):
     print("\nStarting test_ClaimAssignClaim")
     claim_page = ClaimPage(shared_page)
+    urls_page = URLsPage(shared_page)
     try:
         print("First try - Will click on the Claim menu")
         claim_page.click_claim_menu()
@@ -299,7 +305,7 @@ def test_ClaimAssignClaim(shared_page):
         expect(claim_page.claim_employee_claims_header).to_be_visible(timeout=20000)
     except:
         print("2nd Attempt - Navigating directly to the URL")
-        claim_page.go_to_claim_employee_claims_page()
+        urls_page.go_to_claim_employee_claims_page()
         expect(claim_page.claim_employee_claims_header).to_be_visible(timeout=20000)
     print("Verified that we're on the Employee Claims page - will click on the Assign Claim tab")
     claim_page.click_claim_assign_claim_tab()
@@ -330,6 +336,7 @@ def test_ClaimAssignClaim(shared_page):
 def test_ClaimSubmitClaim(shared_page):
     print("\nStarting test_ClaimSubmitClaim")
     claim_page = ClaimPage(shared_page)
+    urls_page = URLsPage(shared_page)
     print("Will click on the Claim menu")
     claim_page.click_claim_menu()
     print("Clicked on the Claim menu - will verify that we're on the Employee Claims page")
@@ -347,7 +354,7 @@ def test_ClaimSubmitClaim(shared_page):
         print(f"First attempt failed: {e!r}")
         time.sleep(5)
         print("2nd try - will go to the Employee Claims page via URL")
-        claim_page.go_to_claim_employee_claims_page()
+        urls_page.go_to_claim_employee_claims_page()
         expect(claim_page.claim_employee_claims_header).to_be_visible(timeout=20000)
         print("2nd try - Verified that we're on the Employee Claims page - will search for the record we just created")
         print("2nd try - Searching by Employee Name")
@@ -389,6 +396,7 @@ def test_ClaimSubmitClaim(shared_page):
 def test_ClaimConfigurationEventsDeleteExpenseType(shared_page):
     print("\nStarting test_ClaimConfigurationEventsDeleteExpenseType")
     claim_page = ClaimPage(shared_page)
+    urls_page = URLsPage(shared_page)
     try:
         print("First try - Will click on the Claim menu")
         claim_page.click_claim_menu()
@@ -396,7 +404,7 @@ def test_ClaimConfigurationEventsDeleteExpenseType(shared_page):
         expect(claim_page.claim_employee_claims_header).to_be_visible(timeout=20000)
     except:
         print("2nd Attempt - Navigating directly to the URL")
-        claim_page.go_to_claim_employee_claims_page()
+        urls_page.go_to_claim_employee_claims_page()
         expect(claim_page.claim_employee_claims_header).to_be_visible(timeout=20000)
     print("Verified that we're on the Employee Claims page - will now click on the Configuration tab")
     claim_page.click_claim_configuration_tab()
@@ -431,6 +439,7 @@ def test_ClaimConfigurationEventsDeleteExpenseType(shared_page):
 def test_ClaimConfigurationEventsDeleteEvent(shared_page):
     print("\nStarting test_ClaimConfigurationEventsDeleteEvent")
     claim_page = ClaimPage(shared_page)
+    urls_page = URLsPage(shared_page)
     try:
         print("First try - Will click on the Claim menu")
         claim_page.click_claim_menu()
@@ -438,7 +447,7 @@ def test_ClaimConfigurationEventsDeleteEvent(shared_page):
         expect(claim_page.claim_employee_claims_header).to_be_visible(timeout=20000)
     except:
         print("2nd Attempt - Navigating directly to the URL")
-        claim_page.go_to_claim_employee_claims_page()
+        urls_page.go_to_claim_employee_claims_page()
         expect(claim_page.claim_employee_claims_header).to_be_visible(timeout=20000)
     print("Verified that we're on the Employee Claims page - will now click on the Configuration tab")
     claim_page.click_claim_configuration_tab()

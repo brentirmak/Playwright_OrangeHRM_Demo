@@ -97,7 +97,6 @@ class ClaimPage:
         # Configuration - Search/Delete Expense Types identifiers
         #####################################################################################################################
         self.claim_configuration_search_expense_type_expense_type_name_field = page.locator("xpath=//input[@placeholder='Type for hints...']")
-        #self.claim_configuration_search_expense_type_description_field = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div/form/div[1]/div[2]/div/div[2]/textarea")
         self.claim_configuration_search_expense_type_search_button = page.locator("xpath=//button[contains(.,'Search')]")       
         self.claim_configuration_search_expense_type_record_found = page.locator("xpath=//span[contains(.,'(1) Record Found')]")     
         self.claim_configuration_search_expense_type_trash_icon = page.locator("xpath=//i[@class='oxd-icon bi-trash']")           
@@ -106,12 +105,6 @@ class ClaimPage:
 
     def click_claim_menu(self):
         self.claim_menu.click()
-
-    def go_to_claim_configuration_events_page(self):
-        self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/claim/viewEvents", timeout=35000)
-
-    def go_to_claim_employee_claims_page(self):
-        self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/claim/viewAssignClaim", timeout=35000)
 
     def click_claim_configuration_tab(self):
         self.claim_configuration_tab.click()
@@ -210,6 +203,7 @@ class ClaimPage:
     #########################################################################################################################
     # Claim - Search Claim - Search Methods
     #########################################################################################################################
+    
     def click_claim_employee_claims_reference_id_field(self):
         self.claim_employee_claims_reference_id_field.click()
 

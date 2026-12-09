@@ -1,6 +1,19 @@
-# 12/8/26
-# 13 subtransactions
-#
+'''
+12/8/26
+1 - HomePage
+2 - LoginPage
+3 - CheckAdminConfigurationModuleStatus
+4 - CheckLocalizationSetup
+5 - BuzzPagePostCleanup
+6 - BuzzPageAccessMostRecentPosts
+7 - BuzzPageAccessMostLikedPosts
+8 - BuzzPageAccessMostCommentedPosts
+9 - BuzzPageAddPost
+10 - BuzzPageLikePost
+11 - BuzzPageModifyPost
+12 - BuzzPageDeletePost
+13 - Logout
+'''
 
 from datetime import datetime, timedelta
 from playwright.sync_api import Page, expect
@@ -10,6 +23,7 @@ from pages.login_page import LoginPage
 from pages.admin_configuration_page import AdminConfigurationPage
 from pages.buzz_page import BuzzPage
 from pages.logout_page import LogoutPage
+from pages.urls_page import URLsPage
 import time
 
 def test_HomePage(shared_page):
@@ -37,7 +51,6 @@ def test_LoginPage(shared_page):
         print("Will check for My Actions header")
         expect(login_page.my_actions_header).to_be_visible(timeout=15000)
         print("Verified My Actions heading is visible on the dashboard page")
-
     print("Ended test_LoginPage transaction")
 
 ##################################################################################################################
@@ -46,42 +59,44 @@ def test_LoginPage(shared_page):
 def test_CheckAdminConfigurationModuleStatus(shared_page):
     print("\nStarting test_CheckAdminConfigurationModuleStatus transaction")
     admin_configuration_page = AdminConfigurationPage(shared_page)
+    urls_page = URLsPage(shared_page)
     print("Will go to https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules")
-    admin_configuration_page.go_to_admin_configuration_modules_page()
+    urls_page.go_to_admin_configuration_modules_page()
     try:
-        print("Accessed the Modules page - will verify that we see the Modules Configuration header")
+        print("1st try - Accessed the Modules page - will verify that we see the Modules Configuration header")
         expect(admin_configuration_page.admin_configuration_module_configuration_header).to_be_visible(timeout=20000)
-        print("Verified that we see the Modules Configuration header - will check individual slider status and toggle if needed")
+        print("1st try - Verified that we see the Modules Configuration header - will check individual slider status and toggle if needed")
     except:
         print("2nd try - Will verify that we see the Modules Configuration header")
         expect(admin_configuration_page.admin_configuration_modules_admin_module_label).to_be_visible(timeout=20000)
         print("2nd try - Verified that we see the Admin Module label - will check individual slider status and toggle if needed")
-    print("Checking Leave Module Slider")
+    print("Checking Leave Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_leave_module_slider_status()
-    print("Checking Time Module Slider")
+    print("Checking Time Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_time_module_slider_status()
-    print("Checking Recruitment Module Slider")
+    print("Checking Recruitment Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_recruitment_module_slider_status()
-    print("Checking Performance Module Slider")
+    print("Checking Performance Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_performance_module_slider_status()
-    print("Checking Directory Module Slider")
+    print("Checking Directory Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_directory_module_slider_status()
-    print("Checking Maintenance Module Slider")
+    print("Checking Maintenance Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_maintenance_module_slider_status()
-    print("Checking Mobile Module Slider")
+    print("Checking Mobile Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_mobile_module_slider_status()
-    print("Checking Claim Module Slider")
+    print("Checking Claim Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_claim_module_slider_status()
-    print("Checking Buzz Module Slider")
+    print("Checking Buzz Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_buzz_module_slider_status()
-    print("\nStarting test_CheckAdminConfigurationModuleStatus transaction")
+    print("\nEnded test_CheckAdminConfigurationModuleStatus transaction")
 
 def test_CheckLocalizationSetup(shared_page):
     print("\nStarting test_CheckLocalizationSetup transaction")
     admin_configuration_page = AdminConfigurationPage(shared_page)
+    urls_page = URLsPage(shared_page)
     try:
         print("Starting Localization Setup Check...")
-        admin_configuration_page.go_to_admin_configuration_localization_page()
+        urls_page.go_to_admin_configuration_localization_page()
         print("We should be on the Localization screen - will check for the Localization header being displayed")
         expect(admin_configuration_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
         print("Localization header displayed - will check for the English language being selected")
@@ -105,10 +120,7 @@ def test_CheckLocalizationSetup(shared_page):
         print("Clicked on the Save button - will verify that the Localization header is displayed")
         expect(admin_configuration_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
         print("Localization Setup Check Completed with SUCCESS")
-
-    print("\nEnding test_CheckLocalizationSetup transaction")
-
-##################################################################################################################
+    print("\nEnded test_CheckLocalizationSetup transaction")
 
 ##################################################################################################################
 # END PRECONDITION SETUP - No Input Data Required
@@ -136,7 +148,7 @@ def test_BuzzPagePostCleanup(shared_page):
         print("1st attempt - Confirmed - No Posts Available is seen")
     except:
         try:
-            print("2nd attempt - Performing cleanup")
+            print("2nd attempt - it's possible that some posts still remain - performing cleanup")
             buzz_page.delete_all_buzz_posts()
             expect(buzz_page.buzz_post_successfully_deleted_message).to_be_visible(timeout=20000)
             print("2nd attempt - Verified that the buzz entries were cleaned up")
@@ -144,13 +156,12 @@ def test_BuzzPagePostCleanup(shared_page):
             expect(buzz_page.buzz_no_posts_available_header).to_be_visible(timeout=20000)
             print("2nd attempt - Confirmed - No Posts Available is seen")
         except:
-            print("3rd attempt - Performing cleanup")
+            print("3rd attempt - it's possible that some posts still remain - performing cleanup")
             buzz_page.delete_all_buzz_posts()
             print("3rd attempt - Checking to see if the No Posts Available is seen")
             expect(buzz_page.buzz_no_posts_available_header).to_be_visible(timeout=20000)
             print("3rd attempt - Confirmed - No Posts Available is seen")
         print("There's nothing to clean up - procceding with other tests...")
-
     print("\nEnded test_BuzzPagePostCleanup transaction")
 
 ##################################################################################################################
@@ -177,7 +188,7 @@ def test_BuzzPageAccessMostLikedPosts(shared_page):
     expect(buzz_page.buzz_newsfeed_header).to_be_visible(timeout=30000)
     print("Verified that we're on the Buzz Newsfeed page - will click on the Most Liked Posts button")
     buzz_page.click_buzz_most_liked_posts_button()
-    print("Verified that the No Posts Available message is displayed - will verify that No Posts Available is displayed")
+    print("Clicked on the Most Liked Posts button - will verify that No Posts Available is displayed")
     expect(buzz_page.buzz_no_posts_available_header).to_be_visible(timeout=30000)
     print("Verified that the No Posts Available message is displayed")
     print("\nEnded test_BuzzPageAccessMostLikedPosts transaction")
@@ -198,33 +209,36 @@ def test_BuzzPageAccessMostCommentedPosts(shared_page):
 def test_BuzzPageAddPost(shared_page):
     print("\nStarting test_BuzzPageAddPost transaction")
     buzz_page = BuzzPage(shared_page)
+    urls_page = URLsPage(shared_page)
     print("Will access the Buzz page")
     buzz_page.click_buzz_menu()
     print("Clicked on the Buzz menu - will verify that we're on the Buzz Newsfeed page")
     expect(buzz_page.buzz_newsfeed_header).to_be_visible(timeout=30000)
+    buzz_post_message = "This is a test buzz post"
     try:
-        print("First try - Verified that we're on the Buzz Newsfeed page - will click on the Buzz field")
+        print("1st try - Verified that we're on the Buzz Newsfeed page - will click on the Buzz field")
         buzz_page.click_buzz_post_field()
-        buzz_page.enter_buzz_post_field_value("This is a test buzz post")
-        print("First try - Entered a buzz post - will now click on a Post button")
+        print(f"1st try - Clicked on the Buzz field - will enter {buzz_post_message}")
+        buzz_page.enter_buzz_post_field_value(buzz_post_message)
+        print(f"1st try - Entered {buzz_post_message} as a buzz post - will now click on a Post button")
         buzz_page.click_buzz_post_button()
-        print("First try - Clicked on the Post button - will verify that the post was successfully saved")
+        print("1st try - Clicked on the Post button - will verify that the post was successfully saved")
         expect(buzz_page.buzz_post_successfully_saved_message).to_be_visible(timeout=30000)
-        print("First try - Verified that the post was successfully saved")
+        print("1st try - Verified that the post was successfully saved")
     except:
         time.sleep(5)
-        print("2nd try - going directory to https://opensource-demo.orangehrmlive.com/web/index.php/buzz/viewBuzz")
-        shared_page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/buzz/viewBuzz", timeout=35000)
+        print("2nd try - Going directly to https://opensource-demo.orangehrmlive.com/web/index.php/buzz/viewBuzz")
+        urls_page.go_to_buzz_page()
         expect(buzz_page.buzz_newsfeed_header).to_be_visible(timeout=30000)
         print("2nd try - Verified that we're on the Buzz Newsfeed page - will click on the Buzz field")
         buzz_page.click_buzz_post_field()
-        buzz_page.enter_buzz_post_field_value("This is a test buzz post")
-        print("2nd try - Entered a buzz post - will now click on a Post button")
+        print(f"2nd try - Clicked on the Buzz field - will enter {buzz_post_message}")
+        buzz_page.enter_buzz_post_field_value(buzz_post_message)
+        print(f"2nd try - Entered {buzz_post_message} as a buzz post - will now click on a Post button")
         buzz_page.click_buzz_post_button()
         print("2nd try - Clicked on the Post button - will verify that the post was successfully saved")
         expect(buzz_page.buzz_post_successfully_saved_message).to_be_visible(timeout=30000)
         print("2nd try - Verified that the post was successfully saved")
-
     print("\nEnded test_BuzzPageAddPost transaction")
 
 def test_BuzzPageLikePost(shared_page):
