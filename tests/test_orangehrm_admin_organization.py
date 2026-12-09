@@ -10,6 +10,7 @@ from pages.login_page import LoginPage
 from pages.admin_configuration_page import AdminConfigurationPage
 from pages.admin_organization_page import AdminOrganizationPage
 from pages.logout_page import LogoutPage
+from pages.urls_page import URLsPage
 import time
 
 def test_HomePage(shared_page):
@@ -47,42 +48,44 @@ def test_LoginPage(shared_page):
 def test_CheckAdminConfigurationModuleStatus(shared_page):
     print("\nStarting test_CheckAdminConfigurationModuleStatus transaction")
     admin_configuration_page = AdminConfigurationPage(shared_page)
+    urls_page = URLsPage(shared_page)
     print("Will go to https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules")
-    admin_configuration_page.go_to_admin_configuration_modules_page()
+    urls_page.go_to_admin_configuration_modules_page()
     try:
-        print("Accessed the Modules page - will verify that we see the Modules Configuration header")
+        print("1st try - Accessed the Modules page - will verify that we see the Modules Configuration header")
         expect(admin_configuration_page.admin_configuration_module_configuration_header).to_be_visible(timeout=20000)
-        print("Verified that we see the Modules Configuration header - will check individual slider status and toggle if needed")
+        print("1st try - Verified that we see the Modules Configuration header - will check individual slider status and toggle if needed")
     except:
         print("2nd try - Will verify that we see the Modules Configuration header")
         expect(admin_configuration_page.admin_configuration_modules_admin_module_label).to_be_visible(timeout=20000)
         print("2nd try - Verified that we see the Admin Module label - will check individual slider status and toggle if needed")
-    print("Checking Leave Module Slider")
+    print("Checking Leave Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_leave_module_slider_status()
-    print("Checking Time Module Slider")
+    print("Checking Time Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_time_module_slider_status()
-    print("Checking Recruitment Module Slider")
+    print("Checking Recruitment Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_recruitment_module_slider_status()
-    print("Checking Performance Module Slider")
+    print("Checking Performance Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_performance_module_slider_status()
-    print("Checking Directory Module Slider")
+    print("Checking Directory Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_directory_module_slider_status()
-    print("Checking Maintenance Module Slider")
+    print("Checking Maintenance Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_maintenance_module_slider_status()
-    print("Checking Mobile Module Slider")
+    print("Checking Mobile Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_mobile_module_slider_status()
-    print("Checking Claim Module Slider")
+    print("Checking Claim Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_claim_module_slider_status()
-    print("Checking Buzz Module Slider")
+    print("Checking Buzz Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_buzz_module_slider_status()
-    print("\nStarting test_CheckAdminConfigurationModuleStatus transaction")
+    print("\nEnded test_CheckAdminConfigurationModuleStatus transaction")
 
 def test_CheckLocalizationSetup(shared_page):
     print("\nStarting test_CheckLocalizationSetup transaction")
     admin_configuration_page = AdminConfigurationPage(shared_page)
+    urls_page = URLsPage(shared_page)
     try:
         print("Starting Localization Setup Check...")
-        admin_configuration_page.go_to_admin_configuration_localization_page()
+        urls_page.go_to_admin_configuration_localization_page()
         print("We should be on the Localization screen - will check for the Localization header being displayed")
         expect(admin_configuration_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
         print("Localization header displayed - will check for the English language being selected")
@@ -106,11 +109,7 @@ def test_CheckLocalizationSetup(shared_page):
         print("Clicked on the Save button - will verify that the Localization header is displayed")
         expect(admin_configuration_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
         print("Localization Setup Check Completed with SUCCESS")
-
-    print("\nEnding test_CheckLocalizationSetup transaction")
-
-##################################################################################################################
-
+    print("\nEnded test_CheckLocalizationSetup transaction")
 
 ##################################################################################################################
 # END PRECONDITION SETUP - No Input Data Required
@@ -176,6 +175,7 @@ def test_OrganizationLocationsLocationCleanup(shared_page):
 def test_OrganizationGeneralInformation(shared_page):
     print("\nStarting test_OrganizationGeneralInformation transaction")
     admin_organization_page = AdminOrganizationPage(shared_page)
+    urls_page = URLsPage(shared_page)
     try:
         print("First try - Will click on Admin menu")
         admin_organization_page.click_admin_menu()
@@ -184,7 +184,7 @@ def test_OrganizationGeneralInformation(shared_page):
         print("First try - The System Users label is seen")
     except:
         print("2nd try - Will click on Admin menu")
-        admin_organization_page.go_to_admin_user_management_page()
+        urls_page.go_to_admin_user_management_page()
         print("2nd try - Clicked on Admin menu - will verify that the System Users label is seen")
         expect(admin_organization_page.admin_user_management_system_users_label).to_be_visible(timeout=30000)
         print("2nd try - The System Users label is seen")
@@ -237,6 +237,7 @@ def test_OrganizationUpdateGeneralInformation(shared_page):
 def test_OrganizationSearchLocations(shared_page):
     print("\nStarting test_OrganizationSearchLocations transaction")
     admin_organization_page = AdminOrganizationPage(shared_page)
+    urls_page = URLsPage(shared_page)
     try:
         print("1st try - Clicked on Admin menu - will verify that the System Users label is seen")
         admin_organization_page.click_admin_menu()
@@ -251,7 +252,7 @@ def test_OrganizationSearchLocations(shared_page):
         print("Verified Locations heading is visible on the Locations page - will click on the Country dropdown")
     except:
         print("2nd try - Will go to Admin->Organization->Locations page via URL")
-        admin_organization_page.go_to_admin_organization_locations_page()
+        urls_page.go_to_admin_organization_locations_page()
         print("2nd try - Accessed the Admin->Organization->Locations page via URL")
         expect(admin_organization_page.admin_organizations_locations_header).to_be_visible(timeout=20000)
         print("Verified Locations heading is visible on the Locations page - will click on the Country dropdown")
@@ -310,6 +311,7 @@ def test_OrganizationLocationsAddLocation(shared_page):
 def test_OrganizationLocationsModifyLocation(shared_page):
     print("\nStarting test_OrganizationLocationsModifyLocation transaction")
     admin_organization_page = AdminOrganizationPage(shared_page)
+    urls_page = URLsPage(shared_page)
     try:
         print("First try - Will click on Admin menu")
         admin_organization_page.click_admin_menu()
@@ -318,7 +320,7 @@ def test_OrganizationLocationsModifyLocation(shared_page):
     except:
         time.sleep(5)
         print("2nd try - Will click on Admin menu")
-        admin_organization_page.go_to_admin_user_management_page()
+        urls_page.go_to_admin_user_management_page()
         print("2nd try - Clicked on Admin menu - will verify that the System Users label is seen")
         expect(admin_organization_page.admin_user_management_system_users_label).to_be_visible(timeout=30000)
     print("System Users label is seen - Will click on Organization submenu")
@@ -343,15 +345,16 @@ def test_OrganizationLocationsModifyLocation(shared_page):
 
 def test_OrganizationStructure(shared_page):
     print("\nStarting test_OrganizationStructure transaction")
+    admin_organization_page = AdminOrganizationPage(shared_page)
+    urls_page = URLsPage(shared_page)
     try:
-        admin_organization_page = AdminOrganizationPage(shared_page)
         print("First try - Will click on Admin menu")
         admin_organization_page.click_admin_menu()
         print("First try - Clicked on Admin menu - will verify that the System Users label is seen")
         expect(admin_organization_page.admin_user_management_system_users_label).to_be_visible(timeout=30000)
     except:
         print("2nd try - Will access the Admin landing page via URL")
-        admin_organization_page.go_to_admin_user_management_page()
+        urls_page.go_to_admin_user_management_page()
         print("2nd try - Accessed the Admin landing page via URL - will verify that the System Users label is seen")
         expect(admin_organization_page.admin_user_management_system_users_label).to_be_visible(timeout=30000)
     print("System Users label is seen - Will click on Organization submenu")

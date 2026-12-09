@@ -122,9 +122,6 @@ class AdminOrganizationPage:
     def click_admin_organization_locations_search_button(self):
         self.admin_organization_locations_search_button.click()
 
-    def go_to_admin_organization_locations_page(self):
-        self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewLocations", timeout=35000)
-
     #####################################################################################################################
     # General Information methods
     # Edit
@@ -163,7 +160,6 @@ class AdminOrganizationPage:
 
     def click_admin_organization_general_information_save_button(self):
         self.admin_organization_general_information_save_button.click()
-
 
     #####################################################################################################################
     # Locations methods
@@ -282,24 +278,16 @@ class AdminOrganizationPage:
 
     # Delete
     def click_org_trashbin_of_tobedeleted_item(self, org_name):
-
         org = self.page.get_by_text(org_name, exact=True)
-
         parent = org.locator("xpath=..")
-
-        trash_button = parent.locator(
-            "button:has(i.bi-trash-fill)"
-        )
-
+        trash_button = parent.locator("button:has(i.bi-trash-fill)")
         expect(trash_button).to_have_count(1)
         expect(trash_button).to_be_visible()
-
         trash_button.click()
 
     def click_org_delete_org_confirm_button(self):
         self.admin_organization_structure_delete_org_confirm_button.click()
 
-    
     # Delete
     def click_location_trashbin_of_tobedeleted_item(self, location_name):
         row = self.page.locator("div.oxd-table-card").filter(has_text=location_name)

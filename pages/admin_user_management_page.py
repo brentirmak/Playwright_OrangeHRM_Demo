@@ -13,7 +13,6 @@ class AdminUserManagementPage:
         #####################################################################################################################
         # User Management section identifiers
         #####################################################################################################################
-        #self.admin_user_management_system_users_label = page.locator("//h5[contains(.,'System Users')]")
         self.admin_default_user_management_system_users_label = page.locator("//h5[contains(.,'System Users')]")
 
         # Search user
@@ -61,9 +60,6 @@ class AdminUserManagementPage:
     #####################################################################################################################
     # User Management section methods
     #####################################################################################################################
-    def go_to_admin_user_management_page(self):
-        self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewSystemUsers", timeout=35000)
-    
     def enter_username(self, username):
         self.username_field.fill(username)
         self.page.wait_for_load_state("networkidle")
