@@ -9,6 +9,7 @@ from pages.login_page import LoginPage
 from pages.admin_configuration_page import AdminConfigurationPage
 from pages.admin_job_page import AdminJobPage
 from pages.logout_page import LogoutPage
+from pages.urls_page import URLsPage
 
 def test_HomePage(shared_page):
     print("\nStarting test_HomePage transaction")
@@ -44,42 +45,44 @@ def test_LoginPage(shared_page):
 def test_CheckAdminConfigurationModuleStatus(shared_page):
     print("\nStarting test_CheckAdminConfigurationModuleStatus transaction")
     admin_configuration_page = AdminConfigurationPage(shared_page)
+    urls_page = URLsPage(shared_page)
     print("Will go to https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules")
-    admin_configuration_page.go_to_admin_configuration_modules_page()
+    urls_page.go_to_admin_configuration_modules_page()
     try:
-        print("Accessed the Modules page - will verify that we see the Modules Configuration header")
+        print("1st try - Accessed the Modules page - will verify that we see the Modules Configuration header")
         expect(admin_configuration_page.admin_configuration_module_configuration_header).to_be_visible(timeout=20000)
-        print("Verified that we see the Modules Configuration header - will check individual slider status and toggle if needed")
+        print("1st try - Verified that we see the Modules Configuration header - will check individual slider status and toggle if needed")
     except:
         print("2nd try - Will verify that we see the Modules Configuration header")
         expect(admin_configuration_page.admin_configuration_modules_admin_module_label).to_be_visible(timeout=20000)
         print("2nd try - Verified that we see the Admin Module label - will check individual slider status and toggle if needed")
-    print("Checking Leave Module Slider")
+    print("Checking Leave Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_leave_module_slider_status()
-    print("Checking Time Module Slider")
+    print("Checking Time Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_time_module_slider_status()
-    print("Checking Recruitment Module Slider")
+    print("Checking Recruitment Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_recruitment_module_slider_status()
-    print("Checking Performance Module Slider")
+    print("Checking Performance Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_performance_module_slider_status()
-    print("Checking Directory Module Slider")
+    print("Checking Directory Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_directory_module_slider_status()
-    print("Checking Maintenance Module Slider")
+    print("Checking Maintenance Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_maintenance_module_slider_status()
-    print("Checking Mobile Module Slider")
+    print("Checking Mobile Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_mobile_module_slider_status()
-    print("Checking Claim Module Slider")
+    print("Checking Claim Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_claim_module_slider_status()
-    print("Checking Buzz Module Slider")
+    print("Checking Buzz Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_buzz_module_slider_status()
-    print("\nStarting test_CheckAdminConfigurationModuleStatus transaction")
+    print("\nEnded test_CheckAdminConfigurationModuleStatus transaction")
 
 def test_CheckLocalizationSetup(shared_page):
     print("\nStarting test_CheckLocalizationSetup transaction")
     admin_configuration_page = AdminConfigurationPage(shared_page)
+    urls_page = URLsPage(shared_page)
     try:
         print("Starting Localization Setup Check...")
-        admin_configuration_page.go_to_admin_configuration_localization_page()
+        urls_page.go_to_admin_configuration_localization_page()
         print("We should be on the Localization screen - will check for the Localization header being displayed")
         expect(admin_configuration_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
         print("Localization header displayed - will check for the English language being selected")
@@ -103,10 +106,11 @@ def test_CheckLocalizationSetup(shared_page):
         print("Clicked on the Save button - will verify that the Localization header is displayed")
         expect(admin_configuration_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
         print("Localization Setup Check Completed with SUCCESS")
-
-    print("\nEnding test_CheckLocalizationSetup transaction")
+    print("\nEnded test_CheckLocalizationSetup transaction")
 
 ##################################################################################################################
+# END PRECONDITION SETUP - No Input Data Required
+#
 
 #######################################################################################################
 # CLEANUP - START
@@ -166,6 +170,7 @@ def test_AdminSectionJobEmploymentStatusCleanup(shared_page):
 def test_AdminSectionJobPayGradeCleanup(shared_page):
     print("\nStarting test_AdminSectionJobPayGradeCleanup transaction")
     admin_job_page = AdminJobPage(shared_page)
+    urls_page = URLsPage(shared_page)
     try:
         print("1st try - Will click on Job submenu under Admin menu")
         admin_job_page.click_job_submenu()
@@ -176,7 +181,7 @@ def test_AdminSectionJobPayGradeCleanup(shared_page):
         expect(admin_job_page.admin_job_pay_grades_header).to_be_visible(timeout=20000)
     except:
         print("2nd try - Will go to Admin->Job->Pay Grade page via URL")
-        admin_job_page.go_to_admin_configuration_pay_grades_page()
+        urls_page.go_to_admin_configuration_pay_grades_page()
         print("2nd try - Accessed the Admin->Job->Pay Grade page via URL")
         expect(admin_job_page.admin_job_pay_grades_header).to_be_visible(timeout=20000)
     try:
@@ -300,6 +305,7 @@ def test_AdminSectionJobTitlesAddJobTitles(shared_page):
 def test_AdminSectionPayGradesSubmenu(shared_page):
     print("\nStarting test_AdminSectionPayGradesSubmenu transaction")
     admin_job_page = AdminJobPage(shared_page)
+    urls_page = URLsPage(shared_page)
     try:
         print("First try - Will click on Job submenu under Admin menu")
         admin_job_page.click_job_submenu()
@@ -311,7 +317,7 @@ def test_AdminSectionPayGradesSubmenu(shared_page):
         print("First try - Verified Currency column header is visible on the Pay Grades submenu page")
     except:
         print("2nd try - Will directly go to https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewPayGrades")
-        admin_job_page.go_to_admin_configuration_pay_grades_page()
+        urls_page.go_to_admin_configuration_pay_grades_page()
         print("2nd try - accessed the URL - will verify that Currency column is displayed")
         expect(admin_job_page.admin_job_pay_grades_currency_column_header).to_be_visible(timeout=20000)
         print("2nd try - Verified Currency column header is visible on the Pay Grades submenu page")
@@ -383,6 +389,7 @@ def test_AdminSectionJobAddEmploymentStatus(shared_page):
 def test_AdminSectionJobCategoriesSubmenu(shared_page):
     print("\nStarting test_AdminSectionJobCategoriesSubmenu transaction")
     admin_job_page = AdminJobPage(shared_page)
+    urls_page = URLsPage(shared_page)
     try:
         print("1st try - Will click on Job submenu under Admin menu")
         admin_job_page.click_job_submenu()
@@ -394,7 +401,7 @@ def test_AdminSectionJobCategoriesSubmenu(shared_page):
         print("1st try - Verified Job Category column header is visible on the Job Categories submenu page")
     except:
         print("2nd try - Will access the Admin->Job Categories section via URL")
-        admin_job_page.go_to_admin_job_categories_page()
+        urls_page.go_to_admin_job_categories_page()
         print("2nd try - Accessed the Admin->Job Categories section via URL")
         expect(admin_job_page.admin_job_categories_job_category_column_header).to_be_visible(timeout=20000)
         print("2nd try - Verified Job Category column header is visible on the Job Categories submenu page")
@@ -433,6 +440,7 @@ def test_AdminSectionJobAddJobCategories(shared_page):
 def test_AdminSectionWorkShiftsSubmenu(shared_page):
     print("\nStarting test_AdminSectionWorkShiftsSubmenu transaction")
     admin_job_page = AdminJobPage(shared_page)
+    urls_page = URLsPage(shared_page)
     try:
         print("First try - Will click on Job submenu under Admin menu")
         admin_job_page.click_job_submenu()
@@ -443,7 +451,7 @@ def test_AdminSectionWorkShiftsSubmenu(shared_page):
         expect(admin_job_page.admin_job_work_shifts_hours_per_day_column_header).to_be_visible(timeout=20000)
     except:
         print("2nd try - Will go directly to the Admin->Work Shifts page via URL")
-        admin_job_page.go_to_admin_work_shifts_page()
+        urls_page.go_to_admin_work_shifts_page()
         print("2nd try - Accessed the Admin->Work Shifts page via URL - will verify that the Hours Per Day column is seen")
         expect(admin_job_page.admin_job_work_shifts_hours_per_day_column_header).to_be_visible(timeout=20000)
     print("Verified Hours Per Day column header is visible on the Work Shifts submenu page")
