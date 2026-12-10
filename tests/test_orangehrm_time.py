@@ -1,26 +1,29 @@
 '''
-(12/10) - 21 Tests
+(12/10) - 24 Tests
 1 - HomePage
 2 - LoginPage
 3 - CheckAdminConfigurationModuleStatus
 4 - CheckLocalizationSetup
 5 - AccessProjectInfoCustomerCleanup
-6 - AccessTimeSection
-7 - AccessAttendanceMyRecordsPage
-8 - AttendanceMyRecordsCleanup
-9 - AccessAttendancePunchInOutPage
-10 - AttendancePunchIn
-11 - AttendancePunchOut
-12 - AccessAttendanceEmployeeRecordsPage
-13 - AccessAttendanceConfigurationPage
-14 - AccessReportsProjectReportsPage
-15 - AccessReportsEmployeeReportsPage
-16 - AccessReportsAtendanceSummaryPage
-17 - AccessProjectInfoCustomersPage
-18 - AccessProjectInfoAddCustomer
-19 - AccessProjectInfoDeleteCustomer
-20 - AccessProjectInfoProjectsPage
-21 - Logout
+6 - AccessProjectInfoProjectCleanup
+7 - AccessTimeSection
+8 - AccessAttendanceMyRecordsPage
+9 - AttendanceMyRecordsCleanup
+10 - AccessAttendancePunchInOutPage
+11 - AttendancePunchIn
+12 - AttendancePunchOut
+13 - AccessAttendanceEmployeeRecordsPage
+14 - AccessAttendanceConfigurationPage
+15 - AccessReportsProjectReportsPage
+16 - AccessReportsEmployeeReportsPage
+17 - AccessReportsAtendanceSummaryPage
+18 - AccessProjectInfoCustomersPage
+19 - AccessProjectInfoAddCustomer
+20 - AccessProjectInfoDeleteCustomer
+21 - AccessProjectInfoProjectsPage
+22 - AccessProjectInfoAddProject
+23 - AccessProjectInfoDeleteProject
+24 - Logout
 '''
 from datetime import datetime, timedelta
 
@@ -34,6 +37,7 @@ from pages.logout_page import LogoutPage
 from pages.urls_page import URLsPage
 
 import time
+import random
 
 def test_HomePage(shared_page):
     print("\nStarting test_HomePage transaction")
@@ -157,9 +161,39 @@ def test_AccessProjectInfoCustomerCleanup(shared_page):
         time_page.click_time_project_info_customers_delete_customer_confirm_button()
         print("Clicked on the Confirm buttom - will verify that the Successfully deleted message is displayed")
         expect(time_page.time_project_info_customers_delete_customer_successfully_deleted_message).to_be_visible(timeout=25000)
+        print("Verified that the Successfully deleted message is displayed")
     except:
         print("There was no customer record that needed to be deleted")
     print("\nEnded test_AccessProjectInfoCustomerCleanup transaction")
+
+def test_AccessProjectInfoProjectCleanup(shared_page):
+    print("\nStarting test_AccessProjectInfoProjectCleanup transaction")
+
+    project_name = "TestTempProject_"
+    try:
+        time_page = TimePage(shared_page)
+        print("Will access the Time section/page")
+        time_page.click_time_menu()
+        print("Clicked on the time menu - will verify that we're on the Select Employee page")
+        expect(time_page.time_default_employee_timesheets_header).to_be_visible(timeout=25000)
+        print("Verified that we're on the Select Employee page - Will click on the Project Info submenu")
+        time_page.click_time_project_info_submenu()
+        print("Clicked on the Project Info submenu - will click on the Projects submenu")
+        time_page.click_time_project_info_projects_submenu()
+        print("Clicked on the Projects submenu - will verify that the Projects header is visible")
+        expect(time_page.time_project_info_projects_header).to_be_visible(timeout=25000)
+        print("Verified that the Projects heading was displayed - will click on the to be deleted customer trashbin")
+        time_page.click_time_project_info_customers_trashbin_of_tobedeleted_item(project_name)
+        print("Clicked on the Trash Bin of the to be deleted item - will verify that the confirmation window is displayed")
+        expect(time_page.time_project_info_projects_delete_project_confirmation_window_header).to_be_visible(timeout=25000)
+        print("The confirmation window is displayed - will click on the Confirm button")
+        time_page.click_time_project_info_projects_delete_project_confirm_button()
+        print("Clicked on the Confirm buttom - will verify that the Successfully deleted message is displayed")
+        expect(time_page.time_project_info_projects_delete_project_successfully_deleted_message).to_be_visible(timeout=25000)
+        print("Verified that the Successfully deleted message is displayed")
+    except:
+        print("There was no project record that needed to be deleted")
+    print("\nEnded test_AccessProjectInfoProjectCleanup transaction")
 
 def test_AccessTimeSection(shared_page):
     print("\nStarting test_AccessTimeSection transaction")
@@ -489,6 +523,71 @@ def test_AccessProjectInfoProjectsPage(shared_page):
     expect(time_page.time_project_info_projects_header).to_be_visible(timeout=25000)
     print("Verified that the Projects heading was displayed")
     print("\nEnded test_AccessProjectInfoProjectsPage transaction")
+
+def test_AccessProjectInfoAddProject(shared_page):
+    print("\nStarting test_AccessProjectInfoAddProject transaction")
+    
+    random_number = f"{random.randrange(10**10):010d}"
+    print(random_number)
+    project_name = "TestTempProject_" + random_number
+    print(project_name)
+    
+    time_page = TimePage(shared_page)
+    print("Will access the Time section/page")
+    time_page.click_time_menu()
+    print("Clicked on the time menu - will verify that we're on the Select Employee page")
+    expect(time_page.time_default_employee_timesheets_header).to_be_visible(timeout=25000)
+    print("Verified that we're on the Select Employee page - Will click on the Project Info submenu")
+    time_page.click_time_project_info_submenu()
+    print("Clicked on the Project Info submenu - will click on the Projects submenu")
+    time_page.click_time_project_info_projects_submenu()
+    print("Clicked on the Customers submenu - will verify that the Projects header is visible")
+    expect(time_page.time_project_info_projects_header).to_be_visible(timeout=25000)
+    print("Verified that the Projects heading was displayed - will click on the Add button")
+    time_page.click_time_project_info_projects_add_button()
+    print("Clicked on the Add button - will verify that we're on the Add Project page")
+    expect(time_page.time_project_info_projects_add_project_header).to_be_visible(timeout=25000)
+    print("Verified that the Add Project header is visible - will enter Project Name")
+    time_page.click_time_project_info_projects_add_project_name_field()
+    time_page.enter_time_project_info_projects_add_project_name_value(project_name)
+    print("Entered Customer Name - will enter the Customer Name")
+    time_page.click_time_project_info_projects_add_customer_name_field()
+    time_page.enter_time_project_info_projects_add_customer_name_value("ACME")
+    print("Entered Customer Name - will now click on the Save button")
+    time_page.click_time_project_info_projects_add_project_save_button()
+    print("Clicked on the Save button - will verify that the Successfully saved message is displayed")
+    expect(time_page.time_project_info_projects_add_project_successfully_saved_message).to_be_visible(timeout=30000)
+    print("Verified that the Successfully saved message is displayed - will verify that the Edit Project header is displayed")
+    expect(time_page.time_project_info_projects_edit_project_header).to_be_visible(timeout=25000)
+    print("Verified that the Edit Project header is displayed")
+    print("\nEnded test_AccessProjectInfoAddProject transaction")
+
+def test_AccessProjectInfoDeleteProject(shared_page):
+    print("\nStarting test_AccessProjectInfoDeleteProject transaction")
+
+    project_name = "TestTempProject_"
+
+    time_page = TimePage(shared_page)
+    print("Will access the Time section/page")
+    time_page.click_time_menu()
+    print("Clicked on the time menu - will verify that we're on the Select Employee page")
+    expect(time_page.time_default_employee_timesheets_header).to_be_visible(timeout=25000)
+    print("Verified that we're on the Select Employee page - Will click on the Project Info submenu")
+    time_page.click_time_project_info_submenu()
+    print("Clicked on the Project Info submenu - will click on the Projects submenu")
+    time_page.click_time_project_info_projects_submenu()
+    print("Clicked on the Projects submenu - will verify that the Projects header is visible")
+    expect(time_page.time_project_info_projects_header).to_be_visible(timeout=25000)
+    print("Verified that the Projects heading was displayed - will click on the to be deleted customer trashbin")
+    time_page.click_time_project_info_customers_trashbin_of_tobedeleted_item(project_name)
+    print("Clicked on the Trash Bin of the to be deleted item - will verify that the confirmation window is displayed")
+    expect(time_page.time_project_info_projects_delete_project_confirmation_window_header).to_be_visible(timeout=25000)
+    print("The confirmation window is displayed - will click on the Confirm button")
+    time_page.click_time_project_info_projects_delete_project_confirm_button()
+    print("Clicked on the Confirm buttom - will verify that the Successfully deleted message is displayed")
+    expect(time_page.time_project_info_projects_delete_project_successfully_deleted_message).to_be_visible(timeout=25000)
+    print("Verified that the Successfully deleted message is displayed")
+    print("\nEnded test_AccessProjectInfoDeleteProject transaction")
 
 def test_Logout(shared_page):
     print("\nStarting test_Logout transaction")
