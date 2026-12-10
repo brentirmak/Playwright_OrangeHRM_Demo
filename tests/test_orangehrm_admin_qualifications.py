@@ -217,10 +217,18 @@ def test_QualificationsSkills(shared_page):
 def test_QualificationsSkillsAddSkill(shared_page):
     print("\nStarting test_QualificationsSkillsAddSkill transaction")
     admin_qualifications_page = AdminQualificationsPage(shared_page)
-    print("Will click on Admin menu")
-    admin_qualifications_page.click_admin_menu()
-    print("Clicked on Admin menu")
-    print("Will click on Qualifications submenu")
+    urls_page = URLsPage(shared_page)
+    try:
+        print("1st try - Will click on Admin menu")
+        admin_qualifications_page.click_admin_menu()
+        print("1st try - Clicked on Admin menu - will verify that the System Users label is seen")
+        expect(admin_qualifications_page.admin_default_user_management_system_users_label).to_be_visible(timeout=30000)
+    except:
+        print("2nd try - Will access the Admin landing page via URL")
+        urls_page.go_to_admin_user_management_page()
+        print("2nd try - Accessed the Admin landing page via URL - will verify that the System Users label is seen")
+        expect(admin_qualifications_page.admin_default_user_management_system_users_label).to_be_visible(timeout=30000)
+    print("System Users label is seen - Will click on Qualifications submenu")
     admin_qualifications_page.click_qualifications_submenu()
     print("Clicked on Qualifications submenu")
     print("Will click on Skills submenu")
