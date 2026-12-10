@@ -1,23 +1,26 @@
 '''
-(12/10) - 18 Tests
+(12/10) - 21 Tests
 1 - HomePage
 2 - LoginPage
 3 - CheckAdminConfigurationModuleStatus
 4 - CheckLocalizationSetup
-5 - AccessTimeSection
-6 - AccessAttendanceMyRecordsPage
-7 - AttendanceMyRecordsCleanup
-8 - AccessAttendancePunchInOutPage
-9 - AttendancePunchIn
-10 - AttendancePunchOut
-11 - AccessAttendanceEmployeeRecordsPage
-12 - AccessAttendanceConfigurationPage
-13 - AccessReportsProjectReportsPage
-14 - AccessReportsEmployeeReportsPage
-15 - AccessReportsAtendanceSummaryPage
-16 - AccessProjectInfoCustomersPage
-17 - AccessProjectInfoProjectsPage
-18 - Logout
+5 - AccessProjectInfoCustomerCleanup
+6 - AccessTimeSection
+7 - AccessAttendanceMyRecordsPage
+8 - AttendanceMyRecordsCleanup
+9 - AccessAttendancePunchInOutPage
+10 - AttendancePunchIn
+11 - AttendancePunchOut
+12 - AccessAttendanceEmployeeRecordsPage
+13 - AccessAttendanceConfigurationPage
+14 - AccessReportsProjectReportsPage
+15 - AccessReportsEmployeeReportsPage
+16 - AccessReportsAtendanceSummaryPage
+17 - AccessProjectInfoCustomersPage
+18 - AccessProjectInfoAddCustomer
+19 - AccessProjectInfoDeleteCustomer
+20 - AccessProjectInfoProjectsPage
+21 - Logout
 '''
 from datetime import datetime, timedelta
 
