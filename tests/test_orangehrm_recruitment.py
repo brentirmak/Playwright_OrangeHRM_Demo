@@ -16,7 +16,6 @@ from pages.home_page import HomePage
 from pages.login_page import LoginPage
 from pages.admin_configuration_page import AdminConfigurationPage
 from pages.pim_page import PIMPage
-#from pages.admin_page import AdminPage
 from pages.admin_job_page import AdminJobPage
 from pages.urls_page import URLsPage
 from pages.recruitment_page import RecruitmentPage
@@ -128,7 +127,6 @@ def test_CheckLocalizationSetup(shared_page):
 ##############################################################################################################
 def test_RecruitmentPreconditionSetup(shared_page):
     print("\nStarting test_RecruitmentPreconditionSetup transaction")
-    #admin_page = AdminPage(shared_page)
     pim_page = PIMPage(shared_page)
     admin_job_page = AdminJobPage(shared_page)
     urls_page = URLsPage(shared_page)

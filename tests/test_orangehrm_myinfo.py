@@ -126,7 +126,6 @@ def test_CheckLocalizationSetup(shared_page):
 # 
 def test_CheckSkillPrerequisite(shared_page):
     print("\nStarting test_CheckSkillPrerequisite transaction")
-    #admin_page = AdminPage(shared_page)
     admin_qualifications_page = AdminQualificationsPage(shared_page)
     urls_page = URLsPage(shared_page)
     try:
@@ -151,7 +150,6 @@ def test_CheckSkillPrerequisite(shared_page):
 def test_CheckQualificationsLicencesPrerequisite(shared_page):
     print("\nStarting test_CheckQualificationsLicencesPrerequisite transaction")
     try:
-        #admin_page = AdminPage(shared_page)
         admin_qualifications_page = AdminQualificationsPage(shared_page)
         print("Will click on Admin menu")
         admin_qualifications_page.click_admin_menu()
