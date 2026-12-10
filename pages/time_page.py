@@ -73,6 +73,15 @@ class TimePage:
         # Customers
         self.time_project_info_customers_header = page.locator("xpath=//h6[contains(.,'Customers')]")
         self.time_project_info_customers_records_found = page.locator("xpath=//span[contains(.,'Record Found')] | //span[contains(.,'Records Found')]")
+        self.time_project_info_customers_add_button = page.locator("xpath=//button[@type='button'][contains(.,'Add')]")
+        self.time_project_info_customers_add_customer_header = page.locator("xpath=//h6[contains(.,'Add Customer')]")
+        self.time_project_info_customers_add_customer_name_field = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div/form/div[1]/div/div[2]/input")
+        self.time_project_info_customers_add_customer_description_field = page.locator("xpath=//textarea[@placeholder='Type description here']")
+        self.time_project_info_customers_add_customer_save_button = page.locator("xpath=//button[contains(.,'Save')]")
+        self.time_project_info_customers_add_customer_successfully_saved_message = page.locator("xpath=//p[contains(.,'Successfully Saved')]")
+        self.time_project_info_customers_delete_customer_confirmation_window_header = page.locator("xpath=//p[contains(.,'Are you Sure?')]")
+        self.time_project_info_customers_delete_customer_confirm_button = page.locator("xpath=//button[contains(.,'Yes, Delete')]")
+        self.time_project_info_customers_delete_customer_successfully_deleted_message = page.locator("xpath=//p[contains(.,'Successfully Deleted')]")
         # Projects
         self.time_project_info_projects_header = page.locator("xpath=//h5[contains(.,'Projects')]")
 
@@ -168,3 +177,34 @@ class TimePage:
 
     def click_time_attendance_punchinpunchout_punchout_button(self):
         self.time_attendance_punchinpunchout_out_button.click()
+
+    #####################################################################################################################
+    # Project Info functions
+
+    def click_time_project_info_customers_add_button(self):
+        self.time_project_info_customers_add_button.click()
+
+    def click_time_project_info_customers_add_customer_name_field(self):
+        self.time_project_info_customers_add_customer_name_field.click()
+
+    def enter_time_project_info_customers_add_customer_name_value(self, customer_name):
+        self.time_project_info_customers_add_customer_name_field.fill(customer_name)
+
+    def click_time_project_info_customers_add_customer_description_field(self):
+        self.time_project_info_customers_add_customer_description_field.click()
+
+    def enter_time_project_info_customers_add_customer_description_value(self, customer_description):
+        self.time_project_info_customers_add_customer_description_field.fill(customer_description)
+
+    def click_time_project_info_customers_add_customer_save_button(self):
+        self.time_project_info_customers_add_customer_save_button.click()
+
+
+
+    def click_time_project_info_customers_trashbin_of_tobedeleted_item(self, customer_name):
+        row = self.page.locator("div.oxd-table-card").filter(has_text=customer_name)
+        row.get_by_role("button").filter(has=self.page.locator("i.bi-trash")).click()
+        self.page.wait_for_load_state("networkidle")
+
+    def click_time_project_info_customers_delete_customer_confirm_button(self):
+        self.time_project_info_customers_delete_customer_confirm_button.click()
