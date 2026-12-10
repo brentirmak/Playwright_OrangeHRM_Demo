@@ -27,6 +27,8 @@ class TimePage:
         #####################################################################################################################
         # My Timesheets
         self.time_timesheets_my_timesheet_header = page.locator("xpath=//h6[contains(.,'My Timesheet')]")
+        # Employee Timesheets
+        self.time_timesheets_employee_timesheets_header = page.locator("xpath=//h6[contains(.,'Select Employee')]")
 
         #####################################################################################################################
         # Attendance
@@ -70,6 +72,7 @@ class TimePage:
         #####################################################################################################################
         # Customers
         self.time_project_info_customers_header = page.locator("xpath=//h6[contains(.,'Customers')]")
+        self.time_project_info_customers_records_found = page.locator("xpath=//span[contains(.,'Record Found')] | //span[contains(.,'Records Found')]")
         # Projects
         self.time_project_info_projects_header = page.locator("xpath=//h5[contains(.,'Projects')]")
 
