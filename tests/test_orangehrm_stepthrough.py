@@ -161,7 +161,7 @@ def test_TimePage(shared_page):
     print("Will click on time option on the menu")
     time_page.click_time_menu()
     print("Clicked on time option on the menu")
-    expect(time_page.employee_timesheets_header).to_be_visible(timeout=25000)
+    expect(time_page.time_default_employee_timesheets_header).to_be_visible(timeout=25000)
     print("Verified Select Employee heading is visible on the time page")
     expect(shared_page.locator("form.oxd-form").get_by_role("button", name="View")).to_be_visible(timeout=25000)
     print("Verified View button is visible on the time page")
