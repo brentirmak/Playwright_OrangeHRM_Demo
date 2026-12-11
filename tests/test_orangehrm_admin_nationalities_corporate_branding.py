@@ -1,6 +1,21 @@
-# 12/8/26
-# 15 subtransactions
-#
+'''
+12/8/26 - 15 transactions
+1 - HomePage
+2 - LoginPage
+3 - CheckAdminConfigurationModuleStatus
+4 - CheckLocalizationSetup
+5 - NationalitiesCleanupNationality
+6 - AccessNationalitiesCorporateBranding
+7 - CorporateBrandingUpdatePrimaryColor
+8 - CorporateBrandingUpdateSecondaryColor
+9 - CorporateBrandingUpdatePrimaryFontColor
+10 - CorporateBrandingUpdateSecondaryFontColor
+11 - CorporateBrandingUpdatePrimaryGradientColor1
+12 - CorporateBrandingUpdatePrimaryGradientColor2
+13 - NationalitiesAddNationality
+14 - NationalitiesDeleteNationality
+15 - Logout
+'''
 from playwright.sync_api import Page, expect
 from conftest import shared_page
 from pages.home_page import HomePage
@@ -138,15 +153,13 @@ def test_AccessNationalitiesCorporateBranding(shared_page):
     admin_nationalities_corporate_branding_page = AdminNationalitiesCorporateBrandingPage(shared_page)
     print("Will click on Admin menu")
     admin_nationalities_corporate_branding_page.click_admin_menu()
-    print("Clicked on Admin menu")
-    print("Will click on Nationalities submenu")
+    print("Clicked on Admin menu - will click on Nationalities submenu")
     admin_nationalities_corporate_branding_page.click_nationalities_submenu()
-    print("Clicked on Nationalities submenu")
+    print("Clicked on Nationalities submenu - will verify that the Nationalities header is visible")
     expect(admin_nationalities_corporate_branding_page.nationalities_header).to_be_visible(timeout=30000)
-    print("Verified Nationalities heading is visible on the Nationalities page")
-    print("Will click on Corporate Branding submenu")
+    print("Verified Nationalities heading is visible on the Nationalities page - will click on Corporate Branding submenu")
     admin_nationalities_corporate_branding_page.click_corporate_branding_submenu()
-    print("Clicked on Corporate Branding submenu")
+    print("Clicked on Corporate Branding submenu - will verify that the Corporate Branding header is visible")
     expect(admin_nationalities_corporate_branding_page.corporate_branding_header).to_be_visible(timeout=20000)
     print("Verified Corporate Branding heading is visible on the Corporate Branding page")
     print("Ended test_AccessNationalitiesCorporateBranding transaction")
@@ -158,9 +171,9 @@ def test_CorporateBrandingUpdatePrimaryColor(shared_page):
     admin_nationalities_corporate_branding_page.click_admin_menu()
     print("Clicked on Admin menu - will now click on Corporate Branding submenu")
     admin_nationalities_corporate_branding_page.click_corporate_branding_submenu()
-    print("Clicked on Corporate Branding submenu")
+    print("Clicked on Corporate Branding submenu - will verify that the Corporate Branding header is visible")
     expect(admin_nationalities_corporate_branding_page.corporate_branding_header).to_be_visible(timeout=20000)
-    print("Will now change the Primary Color")
+    print("Verified that the Corporate Branding header is visible - will now change the Primary Color")
     admin_nationalities_corporate_branding_page.click_corporate_branding_primary_color()
     print("Clicked on primary color icon - will now enter a new HEX value")
     admin_nationalities_corporate_branding_page.click_corporate_branding_primary_color_field()
@@ -169,7 +182,7 @@ def test_CorporateBrandingUpdatePrimaryColor(shared_page):
     admin_nationalities_corporate_branding_page.click_corporate_branding_publish_button()
     print("Clicked on the Publish button - will verify that the toast message was displayed")
     expect(admin_nationalities_corporate_branding_page.corporate_branding_successfully_saved_message).to_be_visible(timeout=20000)
-    print("The primary color was successfully updated")
+    print("Verified that the toast message was displayed - the primary color was successfully updated")
     print("Ended test_CorporateBrandingUpdatePrimaryColor transaction")
 
 def test_CorporateBrandingUpdateSecondaryColor(shared_page):
@@ -179,9 +192,9 @@ def test_CorporateBrandingUpdateSecondaryColor(shared_page):
     admin_nationalities_corporate_branding_page.click_admin_menu()
     print("Clicked on Admin menu - will now click on Corporate Branding submenu")
     admin_nationalities_corporate_branding_page.click_corporate_branding_submenu()
-    print("Clicked on Corporate Branding submenu")
+    print("Clicked on Corporate Branding submenu - will verify that the Corporate Branding header is visible")
     expect(admin_nationalities_corporate_branding_page.corporate_branding_header).to_be_visible(timeout=20000)
-    print("Will now change the Secondary Color")
+    print("Verified that the Corporate Branding header is visible - will now change the Secondary Color")
     admin_nationalities_corporate_branding_page.click_corporate_branding_secondary_color()
     print("Clicked on secondary color icon - will now enter a new HEX value")
     admin_nationalities_corporate_branding_page.click_corporate_branding_secondary_color_field()
@@ -190,7 +203,7 @@ def test_CorporateBrandingUpdateSecondaryColor(shared_page):
     admin_nationalities_corporate_branding_page.click_corporate_branding_publish_button()
     print("Clicked on the Publish button - will verify that the toast message was displayed")
     expect(admin_nationalities_corporate_branding_page.corporate_branding_successfully_saved_message).to_be_visible(timeout=20000)
-    print("The secondary color was successfully updated")
+    print("Verified that the toast message was displayed - the secondary color was successfully updated")
     print("Ended test_CorporateBrandingUpdateSecondaryColor transaction")
 
 def test_CorporateBrandingUpdatePrimaryFontColor(shared_page):
@@ -200,9 +213,9 @@ def test_CorporateBrandingUpdatePrimaryFontColor(shared_page):
     admin_nationalities_corporate_branding_page.click_admin_menu()
     print("Clicked on Admin menu - will now click on Corporate Branding submenu")
     admin_nationalities_corporate_branding_page.click_corporate_branding_submenu()
-    print("Clicked on Corporate Branding submenu")
+    print("Clicked on Corporate Branding submenu - will verify that the Corporate Branding header is visible")
     expect(admin_nationalities_corporate_branding_page.corporate_branding_header).to_be_visible(timeout=20000)
-    print("Will now change the Primary Font Color")
+    print("Verified that the Corporate Branding header is visible - will now change the Primary Font Color")
     admin_nationalities_corporate_branding_page.click_corporate_branding_primary_font_color()
     print("Clicked on primary color icon - will now enter a new HEX value")
     admin_nationalities_corporate_branding_page.click_corporate_branding_primary_font_color_field()
@@ -211,7 +224,7 @@ def test_CorporateBrandingUpdatePrimaryFontColor(shared_page):
     admin_nationalities_corporate_branding_page.click_corporate_branding_publish_button()
     print("Clicked on the Publish button - will verify that the toast message was displayed")
     expect(admin_nationalities_corporate_branding_page.corporate_branding_successfully_saved_message).to_be_visible(timeout=20000)
-    print("The primary color was successfully updated")
+    print("Verified that the toast message was displayed - the primary font color was successfully updated")
     print("Ended test_CorporateBrandingUpdatePrimaryFontColor transaction")
 
 def test_CorporateBrandingUpdateSecondaryFontColor(shared_page):
@@ -221,9 +234,9 @@ def test_CorporateBrandingUpdateSecondaryFontColor(shared_page):
     admin_nationalities_corporate_branding_page.click_admin_menu()
     print("Clicked on Admin menu - will now click on Corporate Branding submenu")
     admin_nationalities_corporate_branding_page.click_corporate_branding_submenu()
-    print("Clicked on Corporate Branding submenu")
+    print("Clicked on Corporate Branding submenu - will verify that the Corporate Branding header is visible")
     expect(admin_nationalities_corporate_branding_page.corporate_branding_header).to_be_visible(timeout=20000)
-    print("Will now change the Secondary Font Color")
+    print("Verified that the Corporate Branding header is visible - will now change the Secondary Font Color")
     admin_nationalities_corporate_branding_page.click_corporate_branding_secondary_font_color()
     print("Clicked on secondary color icon - will now enter a new HEX value")
     admin_nationalities_corporate_branding_page.click_corporate_branding_secondary_font_color_field()
@@ -232,7 +245,7 @@ def test_CorporateBrandingUpdateSecondaryFontColor(shared_page):
     admin_nationalities_corporate_branding_page.click_corporate_branding_publish_button()
     print("Clicked on the Publish button - will verify that the toast message was displayed")
     expect(admin_nationalities_corporate_branding_page.corporate_branding_successfully_saved_message).to_be_visible(timeout=20000)
-    print("The primary color was successfully updated")
+    print("Verified that the toast message was displayed - the secondary font color was successfully updated")
     print("Ended test_CorporateBrandingUpdateSecondaryFontColor transaction")
 
 def test_CorporateBrandingUpdatePrimaryGradientColor1(shared_page):
@@ -242,7 +255,7 @@ def test_CorporateBrandingUpdatePrimaryGradientColor1(shared_page):
     admin_nationalities_corporate_branding_page.click_admin_menu()
     print("Clicked on Admin menu - will now click on Corporate Branding submenu")
     admin_nationalities_corporate_branding_page.click_corporate_branding_submenu()
-    print("Clicked on Corporate Branding submenu")
+    print("Clicked on Corporate Branding submenu - will verify that the Corporate Branding header is visible")
     expect(admin_nationalities_corporate_branding_page.corporate_branding_header).to_be_visible(timeout=20000)
     print("Will now change the Primary Gradient Color1")
     admin_nationalities_corporate_branding_page.click_corporate_branding_primary_gradient_color1()
@@ -253,7 +266,7 @@ def test_CorporateBrandingUpdatePrimaryGradientColor1(shared_page):
     admin_nationalities_corporate_branding_page.click_corporate_branding_publish_button()
     print("Clicked on the Publish button - will verify that the toast message was displayed")
     expect(admin_nationalities_corporate_branding_page.corporate_branding_successfully_saved_message).to_be_visible(timeout=20000)
-    print("The primary color was successfully updated")
+    print("Verified that the toast message was displayed - the primary gradient color1 was successfully updated")
     print("Ended test_CorporateBrandingUpdatePrimaryGradientColor1 transaction")
 
 def test_CorporateBrandingUpdatePrimaryGradientColor2(shared_page):
@@ -263,7 +276,7 @@ def test_CorporateBrandingUpdatePrimaryGradientColor2(shared_page):
     admin_nationalities_corporate_branding_page.click_admin_menu()
     print("Clicked on Admin menu - will now click on Corporate Branding submenu")
     admin_nationalities_corporate_branding_page.click_corporate_branding_submenu()
-    print("Clicked on Corporate Branding submenu")
+    print("Clicked on Corporate Branding submenu - will verify that the Corporate Branding header is visible")
     expect(admin_nationalities_corporate_branding_page.corporate_branding_header).to_be_visible(timeout=20000)
     print("Will now change the Primary Gradient Color2")
     admin_nationalities_corporate_branding_page.click_corporate_branding_primary_gradient_color2()
@@ -274,7 +287,7 @@ def test_CorporateBrandingUpdatePrimaryGradientColor2(shared_page):
     admin_nationalities_corporate_branding_page.click_corporate_branding_publish_button()
     print("Clicked on the Publish button - will verify that the toast message was displayed")
     expect(admin_nationalities_corporate_branding_page.corporate_branding_successfully_saved_message).to_be_visible(timeout=20000)
-    print("The primary color was successfully updated")
+    print("Verified that the toast message was displayed - the primary gradient color2 was successfully updated")
     print("Ended test_CorporateBrandingUpdatePrimaryGradientColor2 transaction")
     
 def test_NationalitiesAddNationality(shared_page):
@@ -284,16 +297,20 @@ def test_NationalitiesAddNationality(shared_page):
     admin_nationalities_corporate_branding_page.click_admin_menu()
     print("Clicked on Admin menu - will click on Nationalities submenu")
     admin_nationalities_corporate_branding_page.click_nationalities_submenu()
-    print("Clicked on the Nationalities submenu - will now click on the Add button")
+    print("Clicked on the Nationalities submenu - will verify that the Nationalities header is displayed")
+    expect(admin_nationalities_corporate_branding_page.nationalities_header).to_be_visible(timeout=25000)
+    print("Verified that the Nationalities header is visible - will now click on the Add button")
     admin_nationalities_corporate_branding_page.click_nationalities_add_button()
-    print("Clicked on the Add button - will now enter the name")
+    print("Clicked on the Add button - will now verify that the Add Nationality header is displayed")
+    expect(admin_nationalities_corporate_branding_page.nationalities_add_nationality_header).to_be_visible(timeout=25000)
+    print("Verified that the Add Nationality header is visible - will click on the Name field")                                                                                                           
     admin_nationalities_corporate_branding_page.click_nationalities_add_nationality_field()
     admin_nationalities_corporate_branding_page.enter_nationalities_add_nationality_value("US Citizen")
     print("Entered the new nationality value - will click on the Save button")
     admin_nationalities_corporate_branding_page.click_nationalities_save_button()
     print("Clicked on the Save button - will verify that the toast message was displayed")
     expect(admin_nationalities_corporate_branding_page.nationalities_successfully_saved_message).to_be_visible(timeout=20000)
-    print("The new Nationality was successfully added")    
+    print("Verified that the toast message was displayed - the new Nationality was successfully added")    
     print("Ended test_NationalitiesAddNationality transaction")
 
 def test_NationalitiesDeleteNationality(shared_page):
@@ -303,7 +320,9 @@ def test_NationalitiesDeleteNationality(shared_page):
     admin_nationalities_corporate_branding_page.click_admin_menu()
     print("Clicked on Admin menu - will click on Nationalities submenu")
     admin_nationalities_corporate_branding_page.click_nationalities_submenu()
-    print("Clicked on the Nationalities submenu - will now click on the pagination to go to the very end")
+    print("Clicked on the Nationalities submenu - will verify that the Nationalities header is displayed")
+    expect(admin_nationalities_corporate_branding_page.nationalities_header).to_be_visible(timeout=25000)
+    print("Verified that the Nationalities header is visible - will now click on the pagination to go to the very end")
     admin_nationalities_corporate_branding_page.click_nationalities_pagination_button()
     print("Clicked on the pagination button - will now select the record to be deleted")
     print("Navigated to the page - will now delete the specific nationality record")
@@ -311,7 +330,7 @@ def test_NationalitiesDeleteNationality(shared_page):
     admin_nationalities_corporate_branding_page.delete_nationality_by_name(nationality_name)
     print("Clicked on the Delete confirmation button - will confirm the Successful Deletion toast message")
     expect(admin_nationalities_corporate_branding_page.nationalities_successfully_deleted_message).to_be_visible(timeout=20000)
-    print("The new Nationality was successfully deleted")    
+    print("Verified that the toast message was displayed - the new Nationality was successfully deleted")    
     print("Ended test_NationalitiesDeleteNationality transaction")
 
 def test_Logout(shared_page):
