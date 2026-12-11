@@ -1,5 +1,16 @@
 '''
-(12/8) - 9 Tests
+(12/11) - 9 Tests
+
+1 - HomePage
+2 - LoginPage
+3 - CheckAdminConfigurationModuleStatus
+4 - CheckLocalizationSetup
+5 - AdminSectionUserManagementBulkCleanup
+6 - AdminSectionJobTitlesBulkCleanup
+7 - QualificationsSkillsBulkCleanup
+8 - PIMPageEmployeeBulkCleanup
+9 - Logout
+
 Preconditions: None
 '''
 import time, re
@@ -53,32 +64,32 @@ def test_CheckAdminConfigurationModuleStatus(shared_page):
     print("Will go to https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules")
     urls_page.go_to_admin_configuration_modules_page()
     try:
-        print("Accessed the Modules page - will verify that we see the Modules Configuration header")
+        print("1st try - Accessed the Modules page - will verify that we see the Modules Configuration header")
         expect(admin_configuration_page.admin_configuration_module_configuration_header).to_be_visible(timeout=20000)
-        print("Verified that we see the Modules Configuration header - will check individual slider status and toggle if needed")
+        print("1st try - Verified that we see the Modules Configuration header - will check individual slider status and toggle if needed")
     except:
         print("2nd try - Will verify that we see the Modules Configuration header")
         expect(admin_configuration_page.admin_configuration_modules_admin_module_label).to_be_visible(timeout=20000)
         print("2nd try - Verified that we see the Admin Module label - will check individual slider status and toggle if needed")
-    print("Checking Leave Module Slider")
+    print("Checking Leave Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_leave_module_slider_status()
-    print("Checking Time Module Slider")
+    print("Checking Time Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_time_module_slider_status()
-    print("Checking Recruitment Module Slider")
+    print("Checking Recruitment Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_recruitment_module_slider_status()
-    print("Checking Performance Module Slider")
+    print("Checking Performance Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_performance_module_slider_status()
-    print("Checking Directory Module Slider")
+    print("Checking Directory Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_directory_module_slider_status()
-    print("Checking Maintenance Module Slider")
+    print("Checking Maintenance Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_maintenance_module_slider_status()
-    print("Checking Mobile Module Slider")
+    print("Checking Mobile Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_mobile_module_slider_status()
-    print("Checking Claim Module Slider")
+    print("Checking Claim Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_claim_module_slider_status()
-    print("Checking Buzz Module Slider")
+    print("Checking Buzz Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_buzz_module_slider_status()
-    print("\nStarting test_CheckAdminConfigurationModuleStatus transaction")
+    print("\nEnded test_CheckAdminConfigurationModuleStatus transaction")
 
 def test_CheckLocalizationSetup(shared_page):
     print("\nStarting test_CheckLocalizationSetup transaction")
@@ -110,10 +121,8 @@ def test_CheckLocalizationSetup(shared_page):
         print("Clicked on the Save button - will verify that the Localization header is displayed")
         expect(admin_configuration_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
         print("Localization Setup Check Completed with SUCCESS")
+    print("\nEnded test_CheckLocalizationSetup transaction")
 
-    print("\nEnding test_CheckLocalizationSetup transaction")
-
-#################################################################################################################
 ##################################################################################################################
 # END PRECONDITION SETUP - No Input Data Required
 #
@@ -125,16 +134,15 @@ def test_AdminSectionUserManagementBulkCleanup(shared_page):
     admin_user_management_page.click_admin_menu()
     print("Clicked on admin option on the menu - will verify the System Users header")
     expect(admin_user_management_page.admin_default_user_management_system_users_label).to_be_visible(timeout=20000)
-    print("Will capture the current user count")
-
+    print("Verified that the System Users header is visible - will capture the current user count")
     admin_user_management_page.user_records.wait_for(state="visible")
     user_count_text = admin_user_management_page.user_records.inner_text()
     match = re.search(r"\d+", user_count_text)
     if match:
         user_count = int(match.group())
-    print("User Count:", user_count)
-
+    print("Current user Count:", user_count)
     if int(user_count) > 1:
+        print("User count is greater than 1")
         while int(user_count) > 1:
             print("Will click on the checkbox to highlight all records")
             admin_user_management_page.click_admin_user_management_system_users_all_checkbox()
@@ -144,14 +152,12 @@ def test_AdminSectionUserManagementBulkCleanup(shared_page):
             admin_user_management_page.click_admin_user_management_system_users_delete_confirmation_button()
             print("Clicked on Yes, Delete on the confirmation window - will verify that the deletion was successful")
             expect(admin_user_management_page.admin_user_management_system_users_delete_successful_message).to_be_visible(timeout=20000)
-
             admin_user_management_page.user_records.wait_for(state="visible")
             user_count_text = admin_user_management_page.user_records.inner_text()
             match = re.search(r"\d+", user_count_text)
             if match:
                 user_count = int(match.group())
-            print("User Count:", user_count)
-
+            print("Current user Count:", user_count)
     else:
         expect(admin_user_management_page.admin_user_management_system_users_one_record_found_header).to_be_visible(timeout=20000)
         print("Only 1 record found - there's nothing to cleanup")
@@ -163,13 +169,13 @@ def test_AdminSectionJobTitlesBulkCleanup(shared_page):
     admin_job_page = AdminJobPage(shared_page)
     print("Will click on admin option on the menu")
     admin_job_page.click_admin_menu()
-    print("Will click on Job submenu under Admin menu")
+    print("Clicked on the admin option - will click on Job submenu under Admin menu")
     admin_job_page.click_job_submenu()
-    print("Clicked on Job submenu under Admin menu")
-    print("Will click on Job Titles submenu under Job submenu")
+    print("Clicked on Job submenu under Admin menu - will click on Job Titles submenu under Job submenu")
     admin_job_page.click_job_titles_submenu()
-    print("Clicked on Job Titles submenu under Job submenu")
+    print("Clicked on Job Titles submenu under Job submenu - will verify that the Job Description column header is visible")
     expect(admin_job_page.admin_job_titles_job_description_column_header).to_be_visible(timeout=20000)
+    print("Verified that the Job Description column header is visible - will verify that the Job Titles header is visible")
     expect(admin_job_page.admin_job_titles_header).to_be_visible(timeout=20000)
     try:
         print("Verified that we're on the Job Titles page - scanning for records to cleanup...")
@@ -225,13 +231,11 @@ def test_QualificationsSkillsBulkCleanup(shared_page):
     admin_qualifications_page = AdminQualificationsPage(shared_page)
     print("Will click on Admin menu")
     admin_qualifications_page.click_admin_menu()
-    print("Clicked on Admin menu")
-    print("Will click on Qualifications submenu")
+    print("Clicked on Admin menu - will click on Qualifications submenu")
     admin_qualifications_page.click_qualifications_submenu()
-    print("Clicked on Qualifications submenu")
-    print("Will click on Skills submenu")
+    print("Clicked on Qualifications submenu - will click on Skills submenu")
     admin_qualifications_page.click_skills_submenu()
-    print("Clicked on Skills submenu")
+    print("Clicked on Skills submenu - will verify that the Skills header is visible")
     expect(admin_qualifications_page.qualifications_skills_header).to_be_visible(timeout=20000)
     print("Verified that the Skills header was displayed - will proceed with scanning for records to cleanup")
     
@@ -281,16 +285,14 @@ def test_PIMPageEmployeeBulkCleanup(shared_page):
     pim_page.click_pim_menu()
     print("Clicked PIM menu option")
     expect(pim_page.pim_employee_information_header).to_be_visible(timeout=25000)
-    print("Verified Employee Information header")
-
-    print("Will capture the current user count")
+    print("Verified Employee Information header - will capture the current user count")
 
     pim_page.pim_employee_list_user_records.wait_for(state="visible")
     user_count_text = pim_page.pim_employee_list_user_records.inner_text()
     match = re.search(r"\d+", user_count_text)
     if match:
         user_count = int(match.group())
-    print("User Count:", user_count)
+    print("Current user Count:", user_count)
 
     if int(user_count) > 1:
         while int(user_count) > 1:
