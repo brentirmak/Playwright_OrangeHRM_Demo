@@ -1,7 +1,17 @@
 '''
-(12/8) - 10 Tests
+(12/10) - 10 Tests
+1 - HomePage
+2 - LoginPage
+3 - CheckAdminConfigurationModuleStatus
+4 - CheckLocalizationSetup
+5 - PIMPageEmployeeListCreateEmployee
+6 - AccessDirectorySection
+7 - SearchDirectoryByJobTitle
+8 - SearchDirectoryByEmployeeName
+9 - SearchDirectoryByLocationName
+10 - Logout
+
 Precondition: An employee (Software Engineer) needs to exist
-Precondition Check/Setup: Exists
 '''
 import re
 import time
@@ -133,8 +143,9 @@ def test_PIMPageEmployeeListCreateEmployee(shared_page):
     print("Clicked on Add button - will verify the Add Employee header")
     expect(pim_page.pim_add_employee_header).to_be_visible(timeout=25000)
     try:
-        print("1st try - Verified Add Employee header - will enter the First Name")
+        print("1st try - Verified Add Employee header - will click on the First Name field")
         pim_page.click_pim_employee_add_employee_first_name_field()
+        print("1st try - Clicked on the First name field - will enter the First Name")
     except:
         time.sleep(5)
         print("2nd try - Accessing Add Employee page directly via URL")
@@ -142,26 +153,30 @@ def test_PIMPageEmployeeListCreateEmployee(shared_page):
         expect(pim_page.pim_add_employee_header).to_be_visible(timeout=25000)
         print("2nd try - Verified Add Employee header - will enter the First Name")
         pim_page.click_pim_employee_add_employee_first_name_field()
+        print("1st try - Clicked on the First name field - will enter the First Name")
     pim_page.enter_pim_employee_add_employee_first_name_field_value("Chris")
-    print("Entered the First Name, will now enter the Last Name")
+    print("Entered the First Name, will now click on the Last Name field")
     pim_page.click_pim_employee_add_employee_last_name_field()
+    print("Clicked on the Last name field, will now enter the Last Name value")
     pim_page.enter_pim_employee_add_employee_last_name_field_value("Collins")
-    print("Entered the Last Name, will now enter the employee id")
+    print("Entered the Last Name, will now click on the employee id field")
     pim_page.click_pim_employee_add_employee_id_field()
+    print("Clicked on the employee id field - will now enter the Employee Id")
     pim_page.enter_pim_employee_add_employee_id_field_value("5000")
     print("Entered the employee id, will click on the Save button")
     try:
         pim_page.click_pim_employee_add_employee_save_button()
+        print("Clicked on the Save button - will now verify that the successfully saved message was displayed")
         expect(pim_page.pim_employee_add_employee_successfully_saved_message).to_be_visible(timeout=20000)
-        print("Verified that the employee was created - will verify that we're on the Personal Details page")
+        print("Verified that the successfully saved messed was displayed - will verify that we're on the Personal Details page")
         expect(pim_page.pim_employee_edit_employee_personal_details_header).to_be_visible(timeout=30000)
-        print("We are on the Personal Details page - will select the gender")
+        print("Verified that we are on the Personal Details page - will select the gender")
         pim_page.click_pim_employee_edit_employee_gender_male_selection()
         print("Selected male for gender - will click on the Save button")
         pim_page.click_pim_employee_edit_employee_save1_button()
-        print("Clicked on the Save button - will verify that action was successful")
+        print("Clicked on the Save button - will verify that action was successful message was displayed")
         expect(pim_page.pim_employee_edit_employee_successfully_updated_message).to_be_visible(timeout=30000)
-        print("Save action was successful - will now click on the Job link to enter further information")
+        print("Verified that the save action was successful - will now click on the Job link to enter further information")
         pim_page.click_pim_employee_edit_employee_job_tab()
         print("Clicked on the Job tab - will verify that we're on the Job Details page")
         expect(pim_page.pim_employee_edit_employee_job_details_header).to_be_visible(timeout=30000)
@@ -184,6 +199,7 @@ def test_PIMPageEmployeeListCreateEmployee(shared_page):
         pim_page.click_pim_employee_edit_employee_save2_button()
         print("Clicked on the Save button - will verify that the Employee has been successfully modified")
         expect(pim_page.pim_employee_edit_employee_successfully_updated_message).to_be_visible(timeout=30000)
+        print("Verified that the Employee has been successfully modified")
     except:
         print("The precondition is most likely already addressed - proceeding with rest of the tests")
     print("\nEnded test_PIMPageEmployeeListCreateEmployee transaction")
@@ -197,7 +213,7 @@ def test_AccessDirectorySection(shared_page):
     directory_page = DirectoryPage(shared_page)
     print("Will click on the Directory menu item")
     directory_page.click_directory_menu()
-    print("Clicked on the Directory menu item")
+    print("Clicked on the Directory menu item - will verify that the Directory header is displayed")
     expect(directory_page.directory_directory_header).to_be_visible(timeout=30000)
     print("Verified the Directory heading is visible on the Directory page")
     print("Ended test_AccessDirectorySection transaction")
@@ -207,7 +223,7 @@ def test_SearchDirectoryByJobTitle(shared_page):
     directory_page = DirectoryPage(shared_page)
     print("Will click on the Directory menu item")
     directory_page.click_directory_menu()
-    print("Clicked on the Directory menu item")
+    print("Clicked on the Directory menu item - will verify that the Directory header is displayed")
     expect(directory_page.directory_directory_header).to_be_visible(timeout=30000)
     print("Verified the Directory heading is visible on the Directory page")
 
@@ -238,7 +254,7 @@ def test_SearchDirectoryByEmployeeName(shared_page):
     directory_page = DirectoryPage(shared_page)
     print("Will click on the Directory menu item")
     directory_page.click_directory_menu()
-    print("Clicked on the Directory menu item")
+    print("Clicked on the Directory menu item - will verify that the Directory header is displayed")
     expect(directory_page.directory_directory_header).to_be_visible(timeout=30000)
     print("Verified the Directory heading is visible on the Directory page - will enter the Employee name to search")
     directory_page.click_directory_employee_name_field()
@@ -257,13 +273,14 @@ def test_SearchDirectoryByLocationName(shared_page):
     directory_page = DirectoryPage(shared_page)
     print("Will click on the Directory menu item")
     directory_page.click_directory_menu()
-    print("Clicked on the Directory menu item")
+    print("Clicked on the Directory menu item - will verify that the Directory header is visible")
     expect(directory_page.directory_directory_header).to_be_visible(timeout=30000)
     print("Verified the Directory heading is visible on the Directory page - will enter the location name to search")
     try:
+        print("Will click on the Directory location dropdown")
         directory_page.click_directory_location_dropdown()
         directory_page.click_directory_location_selection("HQ")
-        print("Entered the location name - will now click on the Search button")
+        print("Selected the location name - will now click on the Search button")
         directory_page.click_directory_search_button()
         print("Clicked on the Search button - will verify that a record was found")
         expect(directory_page.directory_records_found).to_be_visible(timeout=30000)
@@ -275,7 +292,7 @@ def test_SearchDirectoryByLocationName(shared_page):
         print("2nd try - will select New York Sales Office from the location dropdown")
         directory_page.click_directory_location_dropdown()
         directory_page.click_directory_location_selection("New York Sales Office")
-        print("2nd try - Entered the location name - will now click on the Search button")
+        print("2nd try - Selected the location name - will now click on the Search button")
         directory_page.click_directory_search_button()
         print("2nd try - Clicked on the Search button - will verify that a record was found")
         expect(directory_page.directory_records_found).to_be_visible(timeout=30000)
