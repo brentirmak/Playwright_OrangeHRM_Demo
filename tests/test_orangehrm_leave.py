@@ -1,5 +1,24 @@
 '''
-(12/8) - 19 Tests
+(12/11) - 19 Tests
+1 - HomePage
+2 - LoginPage
+3 - CheckAdminConfigurationModuleStatus
+4 - CheckLocalizationSetup
+5 - AccessLeaveSection
+6 - Leave ApplyPage
+7 - Leave MyLeavePage
+8 - EntitlementsAddEntitlementsPage
+9 - EntitlementsEmployeeEntitlementsPage
+10 - EntitlementsMyEntitlementsPage
+11 - ReportsLeaveEntitlementsAndUsageReport
+12 - ReportsMyLeaveEntitlementsAndUsageReport
+13 - ConfigureLeavePeriodPage
+14 - ConfigureLeaveTypesPage
+15 - ConfigureWorkWeekPage
+16 - ConfigureHolidaysPage
+17 - LeaveListPage
+18 - AssignLeavePage
+19 - Logout
 '''
 from playwright.sync_api import Page, expect
 
