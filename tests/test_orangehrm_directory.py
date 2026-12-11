@@ -5,10 +5,21 @@
 3 - CheckAdminConfigurationModuleStatus
 4 - CheckLocalizationSetup
 5 - PIMPageEmployeeListCreateEmployee
+    test_data_first_name = "Chris"
+    test_data_last_name = "Collins"
+    test_data_employee_id = "5000"
 6 - AccessDirectorySection
 7 - SearchDirectoryByJobTitle
 8 - SearchDirectoryByEmployeeName
+    test_data_first_name = "Chris"
+    test_data_last_name = "Collins"
+    test_data_employee_name = test_data_first_name + " " + test_data_last_name
 9 - SearchDirectoryByLocationName
+    test_data_first_name = "Chris"
+    test_data_last_name = "Collins"
+    test_data_employee_name = test_data_first_name + " " + test_data_last_name
+    test_data_primary_location_name = "HQ"
+    test_data_secondary_location_name = "New York Sales Office"
 10 - Logout
 
 Precondition: An employee (Software Engineer) needs to exist
@@ -133,6 +144,11 @@ def test_CheckLocalizationSetup(shared_page):
 
 def test_PIMPageEmployeeListCreateEmployee(shared_page):
     print("\nStarting test_PIMPageEmployeeListCreateEmployee transaction")
+
+    test_data_first_name = "Chris"
+    test_data_last_name = "Collins"
+    test_data_employee_id = "5000"
+
     pim_page = PIMPage(shared_page)
     urls_page = URLsPage(shared_page)
     pim_page.click_pim_menu()
@@ -154,16 +170,16 @@ def test_PIMPageEmployeeListCreateEmployee(shared_page):
         print("2nd try - Verified Add Employee header - will enter the First Name")
         pim_page.click_pim_employee_add_employee_first_name_field()
         print("1st try - Clicked on the First name field - will enter the First Name")
-    pim_page.enter_pim_employee_add_employee_first_name_field_value("Chris")
-    print("Entered the First Name, will now click on the Last Name field")
+    pim_page.enter_pim_employee_add_employee_first_name_field_value(test_data_first_name)
+    print(f"Entered the First Name ({test_data_first_name}), will now click on the Last Name field")
     pim_page.click_pim_employee_add_employee_last_name_field()
     print("Clicked on the Last name field, will now enter the Last Name value")
-    pim_page.enter_pim_employee_add_employee_last_name_field_value("Collins")
-    print("Entered the Last Name, will now click on the employee id field")
+    pim_page.enter_pim_employee_add_employee_last_name_field_value(test_data_last_name)
+    print(f"Entered the Last Name ({test_data_last_name}), will now click on the employee id field")
     pim_page.click_pim_employee_add_employee_id_field()
     print("Clicked on the employee id field - will now enter the Employee Id")
-    pim_page.enter_pim_employee_add_employee_id_field_value("5000")
-    print("Entered the employee id, will click on the Save button")
+    pim_page.enter_pim_employee_add_employee_id_field_value(test_data_employee_id)
+    print(f"Entered the employee id ({test_data_employee_id}), will click on the Save button")
     try:
         pim_page.click_pim_employee_add_employee_save_button()
         print("Clicked on the Save button - will now verify that the successfully saved message was displayed")
@@ -251,6 +267,11 @@ def test_SearchDirectoryByJobTitle(shared_page):
 
 def test_SearchDirectoryByEmployeeName(shared_page):
     print("\nStarting test_SearchDirectoryByEmployeeName transaction")
+
+    test_data_first_name = "Chris"
+    test_data_last_name = "Collins"
+    test_data_employee_name = test_data_first_name + " " + test_data_last_name
+
     directory_page = DirectoryPage(shared_page)
     print("Will click on the Directory menu item")
     directory_page.click_directory_menu()
@@ -258,18 +279,25 @@ def test_SearchDirectoryByEmployeeName(shared_page):
     expect(directory_page.directory_directory_header).to_be_visible(timeout=30000)
     print("Verified the Directory heading is visible on the Directory page - will enter the Employee name to search")
     directory_page.click_directory_employee_name_field()
-    directory_page.enter_directory_employee_name_value("Chris Collins")
+    directory_page.enter_directory_employee_name_value(test_data_employee_name)
     print("Entered the employee name - will now click on the Search button")
     directory_page.click_directory_search_button()
     print("Clicked on the Search button - will verify that a record was found")
     expect(directory_page.directory_record_found).to_be_visible(timeout=30000)
-    print("A record was found - will verify that the record is for Chris Collins")
+    print(f"A record was found - will verify that the record is for {test_data_employee_name}")
     expect(directory_page.directory_records_chris_collins_found).to_be_visible(timeout=30000)
-    print("Verified that the record found is Chris Collins")
+    print(f"Verified that the record found is {test_data_employee_name}")
     print("Ended test_SearchDirectoryByEmployeeName transaction")
 
 def test_SearchDirectoryByLocationName(shared_page):
     print("\nStarting test_SearchDirectoryByEmployeeName transaction")
+
+    test_data_first_name = "Chris"
+    test_data_last_name = "Collins"
+    test_data_employee_name = test_data_first_name + " " + test_data_last_name
+    test_data_primary_location_name = "HQ"
+    test_data_secondary_location_name = "New York Sales Office"
+
     directory_page = DirectoryPage(shared_page)
     print("Will click on the Directory menu item")
     directory_page.click_directory_menu()
@@ -279,19 +307,19 @@ def test_SearchDirectoryByLocationName(shared_page):
     try:
         print("Will click on the Directory location dropdown")
         directory_page.click_directory_location_dropdown()
-        directory_page.click_directory_location_selection("HQ")
+        directory_page.click_directory_location_selection(test_data_primary_location_name)
         print("Selected the location name - will now click on the Search button")
         directory_page.click_directory_search_button()
         print("Clicked on the Search button - will verify that a record was found")
         expect(directory_page.directory_records_found).to_be_visible(timeout=30000)
-        print("A record was found - will verify that the record is for Chris Collins")
+        print(f"A record was found - will verify that the record is for {test_data_employee_name}")
         expect(directory_page.directory_records_chris_collins_found).to_be_visible(timeout=30000)
-        print("Verified that the record found is Chris Collins")
+        print(f"Verified that the record found is {test_data_employee_name}")
     except Exception as e:
         print(f"First attempt failed: {e!r}")
         print("2nd try - will select New York Sales Office from the location dropdown")
         directory_page.click_directory_location_dropdown()
-        directory_page.click_directory_location_selection("New York Sales Office")
+        directory_page.click_directory_location_selection(test_data_secondary_location_name)
         print("2nd try - Selected the location name - will now click on the Search button")
         directory_page.click_directory_search_button()
         print("2nd try - Clicked on the Search button - will verify that a record was found")
