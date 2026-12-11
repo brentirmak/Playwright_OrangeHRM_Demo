@@ -150,7 +150,7 @@ def test_EntitlementsAddEntitlementsPage(shared_page):
     print("Clicked on the Entitlements submenu - will click on Add Entitlements")
     leave_page.click_leave_entitlements_add_entitlements_submenu()
     print("Clicked on Add Entitlements submenu")
-    expect(leave_page.leave_add_leave_entitlement_header).to_be_visible(timeout=25000)
+    expect(leave_page.leave_entitlements_add_entitlements_leave_entitlement_header).to_be_visible(timeout=25000)
     print("Verified that the Add Leave Entitlement header was displayed")
     print("Ended test_EntitlementsAddEntitlementsPage transaction")
 
@@ -162,7 +162,7 @@ def test_EntitlementsEmployeeEntitlementsPage(shared_page):
     print("Clicked on the Entitlements submenu - will click on Employee Entitlements")
     leave_page.click_leave_entitlements_employee_entitlements_submenu()
     print("Clicked on the Employee Entitlements submenu")
-    expect(leave_page.leave_leave_entitlements_header).to_be_visible(timeout=25000)
+    expect(leave_page.leave_entitlements_employee_entitlements_leave_entitlements_header).to_be_visible(timeout=25000)
     print("Verified that the Leave Entitlements header was displayed")
     print("Ended test_EntitlementsEmployeeEntitlementsPage transaction")
 
@@ -174,7 +174,7 @@ def test_EntitlementsMyEntitlementsPage(shared_page):
     print("Clicked on the Entitlements submenu - will click on My Entitlements")
     leave_page.click_leave_entitlements_my_entitlements_submenu()
     print("Clicked on My Entitlements submenu")
-    expect(leave_page.leave_my_leave_entitlements_header).to_be_visible(timeout=25000)
+    expect(leave_page.leave_entitlements_my_entitlements_my_leave_entitlements_header).to_be_visible(timeout=25000)
     print("Verified that the My Leave Entitlements header was displayed")
     print("Ended test_EntitlementsMyEntitlementsPage transaction")
 
@@ -222,7 +222,7 @@ def test_ConfigureLeaveTypesPage(shared_page):
     print("Clicked on the Configure submenu - clicking on Leave Types submenu")
     leave_page.click_leave_configure_leave_types_submenu()
     print("Clicked on Leave Types submenu")
-    expect(leave_page.leave_leave_types_header).to_be_visible(timeout=25000)
+    expect(leave_page.leave_configure_leave_types_header).to_be_visible(timeout=25000)
     print("Verified Leave Types header was displayed")
     print("\nEnded test_ConfigureLeaveTypesPage transaction")
 
