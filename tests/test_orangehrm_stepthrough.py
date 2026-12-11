@@ -1,5 +1,21 @@
 '''
-(12/8) - 16 Tests
+(12/10) - 16 Tests
+1 - HomePage
+2 - LoginPage
+3 - CheckAdminConfigurationModuleStatus
+4 - CheckLocalizationSetup
+5 - AdminPage
+6 - PIMPage
+7 - LeavePage
+8 - TimePage
+9 - RecruitmentPage
+10 - MyInfoPage
+11 - PerformancePage
+12 - DirectoryPage
+13 - MaintenancePage
+14 - ClaimPage
+15 - BuzzPage
+16 - Logout
 '''
 import time
 
@@ -128,7 +144,7 @@ def test_AdminPage(shared_page):
     admin_user_management_page = AdminUserManagementPage(shared_page)
     print("Will click on admin option on the menu")
     admin_user_management_page.click_admin_menu()
-    print("Clicked on admin option on the menu")
+    print("Clicked on admin option on the menu - will verify that the System Users heading is visible")
     expect(admin_user_management_page.admin_default_user_management_system_users_label).to_be_visible(timeout=25000)
     print("Verified System Users heading is visible on the admin page")
     print("Ended test_AdminPage transaction")
@@ -138,7 +154,7 @@ def test_PIMPage(shared_page):
     pim_page = PIMPage(shared_page)
     print("Will click on PIM option on the menu")
     pim_page.click_pim_menu()
-    print("Clicked on PIM option on the menu")
+    print("Clicked on PIM option on the menu - will verify that the PIM heading is visible")
     expect(pim_page.pim_page_header).to_be_visible(timeout=25000)
     print("Verified PIM heading is visible on the PIM page")
     print("Ended test_PIMPage transaction")
@@ -148,9 +164,9 @@ def test_LeavePage(shared_page):
     leave_page = LeavePage(shared_page)
     print("Will click on leave option on the menu")
     leave_page.click_leave_menu()
-    print("Clicked on leave option on the menu")
+    print("Clicked on leave option on the menu - will verify that the Leave List heading is visible")
     expect(leave_page.leave_leave_list_header).to_be_visible(timeout=25000)
-    print("Verified Leave List heading is visible on the leave page")
+    print("Verified Leave List heading is visible on the leave page - will verify that the Search button is visible on the Leave page")
     expect(leave_page.leave_leave_list_search_button).to_be_visible(timeout=25000)
     print("Verified Search button is visible on the leave page")
     print("Ended test_LeavePage transaction")
@@ -160,10 +176,10 @@ def test_TimePage(shared_page):
     time_page = TimePage(shared_page)
     print("Will click on time option on the menu")
     time_page.click_time_menu()
-    print("Clicked on time option on the menu")
+    print("Clicked on time option on the menu - will verify that the Select Employee heading is visible")
     expect(time_page.time_default_employee_timesheets_header).to_be_visible(timeout=25000)
-    print("Verified Select Employee heading is visible on the time page")
-    expect(shared_page.locator("form.oxd-form").get_by_role("button", name="View")).to_be_visible(timeout=25000)
+    print("Verified Select Employee heading is visible on the time page - will verify that the View button is visible")
+    expect(time_page.time_timesheets_employee_timesheets_view_button).to_be_visible(timeout=25000)
     print("Verified View button is visible on the time page")
     print("Ended test_TimePage transaction")
 
@@ -172,9 +188,9 @@ def test_RecruitmentPage(shared_page):
     recruitment_page = RecruitmentPage(shared_page)
     print("Will click on recruitment option on the menu")
     recruitment_page.click_recruitment_menu()
-    print("Clicked on recruitment option on the menu")
+    print("Clicked on recruitment option on the menu - will verify that the Candidates header is visible")
     expect(recruitment_page.candidates_candidates_header).to_be_visible(timeout=25000)
-    print("Verified Candidates heading is visible on the recruitment page")
+    print("Verified Candidates heading is visible on the recruitment page - will verify that the Search button is visible")
     expect(recruitment_page.candidates_search_candidate_search_button).to_be_visible(timeout=25000)
     print("Verified Search button is visible on the recruitment page")
     print("Ended test_RecruitmentPage transaction")
@@ -184,11 +200,11 @@ def test_MyInfoPage(shared_page):
     myinfo_page = MyInfoPage(shared_page)
     print("Will click on my info option on the menu")
     myinfo_page.click_myinfo_menu()
-    print("Clicked on my info option on the menu")
+    print("Clicked on my info option on the menu - will verify that the Personal Details header is visible")
     expect(myinfo_page.personal_details_personal_details_header).to_be_visible(timeout=25000)
-    print("Verified Personal Details heading is visible on the my info page")
+    print("Verified Personal Details heading is visible on the my info page - will verify that the Save button is visible")
     expect(myinfo_page.personal_details_save_button).to_be_visible(timeout=25000)
-    print("Verified Save button is visible on the my info page")
+    print("Verified Save button is visible on the My Info page")
     print("Ended test_MyInfoPage transaction")
 
 def test_PerformancePage(shared_page):
@@ -196,9 +212,9 @@ def test_PerformancePage(shared_page):
     performance_page = PerformancePage(shared_page)
     print("Will click on performance option on the menu")
     performance_page.click_performance_menu()
-    print("Clicked on performance option on the menu")
+    print("Clicked on performance option on the menu - will verify that the Employee Reviews header is visible")
     expect(performance_page.performance_manage_reviews_employee_reviews_header).to_be_visible(timeout=25000)
-    print("Verified Employee Reviews heading is visible on the performance page")
+    print("Verified Employee Reviews heading is visible on the Performance page")
     print("Ended test_PerformancePage transaction")
 
 def test_DirectoryPage(shared_page):
@@ -206,9 +222,9 @@ def test_DirectoryPage(shared_page):
     directory_page = DirectoryPage(shared_page)
     print("Will click on directory option on the menu")
     directory_page.click_directory_menu()
-    print("Clicked on directory option on the menu")
+    print("Clicked on directory option on the menu - will verify that the Search Directory header is visible")
     expect(directory_page.directory_directory_header).to_be_visible(timeout=25000)
-    print("Verified Search Directory heading is visible on the directory page")
+    print("Verified Search Directory heading is visible on the directory page - will verify that the Search button is visible")
     expect(directory_page.directory_search_button).to_be_visible(timeout=25000)
     print("Verified Search button is visible on the directory page")
     print("Ended test_DirectoryPage transaction")
@@ -218,9 +234,9 @@ def test_MaintenancePage(shared_page):
     maintenance_page = MaintenancePage(shared_page)
     print("Will click on maintenance option on the menu")
     maintenance_page.click_maintenance_menu()
-    print("Clicked on maintenance option on the menu")
+    print("Clicked on maintenance option on the menu - will verify that the Administrator Access header is visible")
     expect(maintenance_page.maintenance_administrator_access_header).to_be_visible(timeout=25000)
-    print("Verified Administrator Access heading is visible on the maintenance page")
+    print("Verified Administrator Access heading is visible on the maintenance page - will click on the Cancel button")
     maintenance_page.click_cancel_button()
     print("Clicked on cancel button on the maintenance page")
     print("Ended test_MaintenancePage transaction")
@@ -230,7 +246,7 @@ def test_ClaimPage(shared_page):
     claim_page = ClaimPage(shared_page)
     print("Will click on claim option on the menu")
     claim_page.click_claim_menu()
-    print("Clicked on claim option on the menu")
+    print("Clicked on claim option on the menu - will verify that the Employee Claims header is visible")
     expect(claim_page.claim_employee_claims_header).to_be_visible(timeout=25000)
     print("Verified Employee Claims heading is visible on the Claim page")
     print("Ended test_ClaimPage transaction")
@@ -240,7 +256,7 @@ def test_BuzzPage(shared_page):
     buzz_page = BuzzPage(shared_page)
     print("Will click on buzz option on the menu")
     buzz_page.click_buzz_menu()
-    print("Clicked on buzz option on the menu")
+    print("Clicked on buzz option on the menu - will verify that the Buzz header is visible")
     expect(buzz_page.buzz_header).to_be_visible(timeout=25000)
     print("Verified Buzz heading is visible on the Buzz page")
     print("Ended test_BuzzPage transaction")

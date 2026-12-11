@@ -31,6 +31,7 @@ class TimePage:
         self.time_timesheets_my_timesheet_header = page.locator("xpath=//h6[contains(.,'My Timesheet')]")
         # Employee Timesheets
         self.time_timesheets_employee_timesheets_header = page.locator("xpath=//h6[contains(.,'Select Employee')]")
+        self.time_timesheets_employee_timesheets_view_button = page.locator("xpath=//button[@type='submit'][contains(.,'View')]")
 
         #####################################################################################################################
         # Attendance
