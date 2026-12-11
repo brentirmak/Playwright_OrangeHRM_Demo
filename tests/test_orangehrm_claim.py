@@ -1,5 +1,20 @@
 '''
-(11/28) - 15 Tests
+(12/11) - 15 Tests
+1 - HomePage
+2 - LoginPage
+3 - CheckAdminConfigurationModuleStatus
+4 - CheckLocalizationSetup
+5 - CreateEmployeeForClaimUseCases
+6 - ClaimConfigurationEventsEventCleanup
+7 - ClaimConfigurationEventsExpenseTypeCleanup
+8 - ClaimConfigurationEventsAddEvent
+9 - ClaimConfigurationEventsAddExpenseType
+10 - ClaimAssignClaim
+11 - ClaimSubmitClaim
+12 - ClaimConfigurationEventsDeleteExpenseType
+13 - ClaimConfigurationEventsDeleteEvent
+14 - DeleteEmployeeForClaimUseCases
+15 - Logout
 '''
 from datetime import datetime, timedelta
 from playwright.sync_api import Page, expect
@@ -54,32 +69,32 @@ def test_CheckAdminConfigurationModuleStatus(shared_page):
     print("Will go to https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules")
     urls_page.go_to_admin_configuration_modules_page()
     try:
-        print("Accessed the Modules page - will verify that we see the Modules Configuration header")
+        print("1st try - Accessed the Modules page - will verify that we see the Modules Configuration header")
         expect(admin_configuration_page.admin_configuration_module_configuration_header).to_be_visible(timeout=20000)
-        print("Verified that we see the Modules Configuration header - will check individual slider status and toggle if needed")
+        print("1st try - Verified that we see the Modules Configuration header - will check individual slider status and toggle if needed")
     except:
         print("2nd try - Will verify that we see the Modules Configuration header")
         expect(admin_configuration_page.admin_configuration_modules_admin_module_label).to_be_visible(timeout=20000)
         print("2nd try - Verified that we see the Admin Module label - will check individual slider status and toggle if needed")
-    print("Checking Leave Module Slider")
+    print("Checking Leave Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_leave_module_slider_status()
-    print("Checking Time Module Slider")
+    print("Checking Time Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_time_module_slider_status()
-    print("Checking Recruitment Module Slider")
+    print("Checking Recruitment Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_recruitment_module_slider_status()
-    print("Checking Performance Module Slider")
+    print("Checking Performance Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_performance_module_slider_status()
-    print("Checking Directory Module Slider")
+    print("Checking Directory Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_directory_module_slider_status()
-    print("Checking Maintenance Module Slider")
+    print("Checking Maintenance Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_maintenance_module_slider_status()
-    print("Checking Mobile Module Slider")
+    print("Checking Mobile Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_mobile_module_slider_status()
-    print("Checking Claim Module Slider")
+    print("Checking Claim Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_claim_module_slider_status()
-    print("Checking Buzz Module Slider")
+    print("Checking Buzz Module Slider - if it is OFF, turning it ON")
     admin_configuration_page.verify_admin_configuration_modules_buzz_module_slider_status()
-    print("\nStarting test_CheckAdminConfigurationModuleStatus transaction")
+    print("\nEnded test_CheckAdminConfigurationModuleStatus transaction")
 
 def test_CheckLocalizationSetup(shared_page):
     print("\nStarting test_CheckLocalizationSetup transaction")
@@ -111,8 +126,7 @@ def test_CheckLocalizationSetup(shared_page):
         print("Clicked on the Save button - will verify that the Localization header is displayed")
         expect(admin_configuration_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
         print("Localization Setup Check Completed with SUCCESS")
-
-    print("\nEnding test_CheckLocalizationSetup transaction")
+    print("\nEnded test_CheckLocalizationSetup transaction")
 
 ##################################################################################################################
 # END PRECONDITION SETUP - No Input Data Required
@@ -144,6 +158,7 @@ def test_CreateEmployeeForClaimUseCases(shared_page):
     print("Entered the employee id, will click on the Save button")
     try:
         pim_page.click_pim_employee_add_employee_save_button()
+        print("Clicked on the Save button - will verify that thee Employee was successfully saved")
         expect(pim_page.pim_employee_add_employee_successfully_saved_message).to_be_visible(timeout=25000)
         print("User was successfully created")
     except:
@@ -170,7 +185,6 @@ def test_ClaimConfigurationEventsEventCleanup(shared_page):
         urls_page.go_to_claim_configuration_events_page()
         print("2nd try - Accessed the Events page via URL - will confirm that we're on the Events page")
         expect(claim_page.claim_configuration_events_header).to_be_visible(timeout=20000)
-
     print("Confirmed that we're on the Events page - will search for the record to be deleted")
     claim_page.click_claim_configuration_search_event_event_name_field()
     claim_page.enter_claim_configuration_search_event_event_name_field_value("Misc Convention")
@@ -355,6 +369,7 @@ def test_ClaimSubmitClaim(shared_page):
         time.sleep(5)
         print("2nd try - will go to the Employee Claims page via URL")
         urls_page.go_to_claim_employee_claims_page()
+        print("2nd try - accessed the Employee Claims page via URL - will verify that the Employee Claims header is visible")
         expect(claim_page.claim_employee_claims_header).to_be_visible(timeout=20000)
         print("2nd try - Verified that we're on the Employee Claims page - will search for the record we just created")
         print("2nd try - Searching by Employee Name")
@@ -365,7 +380,6 @@ def test_ClaimSubmitClaim(shared_page):
         print("2nd try - Clicked on the Search button - will verify that 1 record was found")
         expect(claim_page.claim_employee_claims_record_found_header).to_be_visible(timeout=30000)
         print("2nd try - Record found header was displayed - will click on the view Details button")
-
     claim_page.click_claim_employee_claims_view_details_button()
     print("Clicked on the View Details button - will verify that we're on the Assign Claim page")
     expect(claim_page.claim_employee_claims_assign_claim_header).to_be_visible(timeout=20000)
@@ -383,12 +397,14 @@ def test_ClaimSubmitClaim(shared_page):
         claim_page.click_claim_employee_claims_search_button()
         print("1st try - Clicked on the Search button - will verify that 1 record was found")
         expect(claim_page.claim_employee_claims_record_found_header).to_be_visible(timeout=20000)
+        print("Verified that the a recoed was found")
     except:
         time.sleep(10)
         print("2nd try - Entered the reference id captured from the claim that was just created - will click on the Search button")
         claim_page.click_claim_employee_claims_search_button()
         print("2nd try - Clicked on the Search button - will verify that 1 record was found")
         expect(claim_page.claim_employee_claims_record_found_header).to_be_visible(timeout=20000)
+        print("2nd try - Verified that the a recoed was found")
     status = claim_page.capture_claim_status()
     assert status == "Paid", f"Expected status Paid but got {status}"
     print("\nEnded test_ClaimSubmitClaim")
@@ -398,13 +414,14 @@ def test_ClaimConfigurationEventsDeleteExpenseType(shared_page):
     claim_page = ClaimPage(shared_page)
     urls_page = URLsPage(shared_page)
     try:
-        print("First try - Will click on the Claim menu")
+        print("1st try - Will click on the Claim menu")
         claim_page.click_claim_menu()
-        print("First try - Clicked on the Claim menu - will verify that we're on the Employee Claims page")
+        print("1st try - Clicked on the Claim menu - will verify that we're on the Employee Claims page")
         expect(claim_page.claim_employee_claims_header).to_be_visible(timeout=20000)
     except:
-        print("2nd Attempt - Navigating directly to the URL")
+        print("2nd try - Navigating directly to the URL")
         urls_page.go_to_claim_employee_claims_page()
+        print("2nd try - Clicked on the Claim menu - will verify that we're on the Employee Claims page")
         expect(claim_page.claim_employee_claims_header).to_be_visible(timeout=20000)
     print("Verified that we're on the Employee Claims page - will now click on the Configuration tab")
     claim_page.click_claim_configuration_tab()
@@ -441,13 +458,14 @@ def test_ClaimConfigurationEventsDeleteEvent(shared_page):
     claim_page = ClaimPage(shared_page)
     urls_page = URLsPage(shared_page)
     try:
-        print("First try - Will click on the Claim menu")
+        print("1st try - Will click on the Claim menu")
         claim_page.click_claim_menu()
-        print("First try - Clicked on the Claim menu - will verify that we're on the Employee Claims page")
+        print("1st try - Clicked on the Claim menu - will verify that we're on the Employee Claims page")
         expect(claim_page.claim_employee_claims_header).to_be_visible(timeout=20000)
     except:
-        print("2nd Attempt - Navigating directly to the URL")
+        print("2nd try - Navigating directly to the URL")
         urls_page.go_to_claim_employee_claims_page()
+        print("2nd try - Navigated directly to the URL - will verify that we're on the Employee Claims page")
         expect(claim_page.claim_employee_claims_header).to_be_visible(timeout=20000)
     print("Verified that we're on the Employee Claims page - will now click on the Configuration tab")
     claim_page.click_claim_configuration_tab()
@@ -459,9 +477,9 @@ def test_ClaimConfigurationEventsDeleteEvent(shared_page):
     claim_page.click_claim_configuration_search_event_event_name_field()
     claim_page.enter_claim_configuration_search_event_event_name_field_value("Misc Convention")
     try:
-        print("First try - Entered the Event name - will now click on the Search button")
+        print("1st try - Entered the Event name - will now click on the Search button")
         claim_page.click_claim_configuration_search_event_search_button()
-        print("First try - Clicked on the Search button - will confirm there's a record returned")
+        print("1st try - Clicked on the Search button - will confirm there's a record returned")
         expect(claim_page.claim_configuration_search_event_record_found).to_be_visible(timeout=20000)
     except:
         time.sleep(5)
@@ -484,22 +502,25 @@ def test_DeleteEmployeeForClaimUseCases(shared_page):
     pim_page.click_pim_menu()
     print("Clicked PIM menu option")
     expect(pim_page.pim_employee_information_header).to_be_visible(timeout=25000)
-    print("Verified Employee Information header")
+    print("Verified Employee Information header - will enter the Employee Name")
     pim_page.click_pim_employee_list_employee_name_field()
     pim_page.enter_pim_employee_list_employee_name_field_value("FN_ClaimTest LN_ClaimTest")
+    print("Entered the Employee Name - will click on it")
     employee_locator = pim_page.get_pim_employee_list_employee_option_by_name("FN_ClaimTest LN_ClaimTest")
     employee_locator.click()
+    print("Clicked on the Employee Name - will click on the Search button")
     pim_page.click_pim_employee_list_employee_search_button()
-    print("Entered Temporary User into the Employee Name field and clicked Search button")
-    expect(shared_page.get_by_text("(1) Record Found")).to_be_visible(timeout=10000)
-    print("Verified that record was found")
+    print("Clicked Search button - will verify that a result was returned")
+    #expect(shared_page.get_by_text("(1) Record Found")).to_be_visible(timeout=10000)
+    expect(pim_page.pim_employee_list_one_record_found_header).to_be_visible(timeout=25000)
+    print("Verified that record was found - will click on the checkbox for the to be deleted record")
     pim_page.click_pim_employee_list_delete_employee_checkbox_field()
     print("Clicked on the checkbox associated with the record to delete")
     pim_page.click_pim_employee_list_delete_employee_delete_selected_button()
-    print("Clicked on the delete button")
+    print("Clicked on the delete button - will verify that we're on the Delete Confirmation page")
     expect(pim_page.pim_employee_delete_employee_confirmation_prompt).to_be_visible(timeout=25000)
     pim_page.click_pim_reports_delete_report_confirm_button()
-    print("Clicked on the confirm delete button")
+    print("Verified that we're on the Delete Confirmation page - will click on the confirm delete button")
     expect(pim_page.pim_employee_delete_successfully_deleted_message).to_be_visible(timeout=25000)
     print("Verified that the Successfully Deleted toast message was displayed")
     print("\nEnded test_DeleteEmployeeForClaimUseCases transaction")
