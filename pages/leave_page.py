@@ -3,7 +3,8 @@ class LeavePage:
     def __init__(self, page):
         self.page = page
         # Navigation - menu items
-        self.leave_menu = page.get_by_role("link", name="Leave")
+        #self.leave_menu = page.get_by_role("link", name="Leave")
+        self.leave_menu = page.locator("xpath=//span[@class='oxd-text oxd-text--span oxd-main-menu-item--name'][contains(.,'Leave')]")
         self.leave_apply_submenu = page.get_by_role("link", name="Apply")
         self.leave_my_leave_submenu = page.get_by_role("link", name="My Leave")
         self.leave_entitlements_submenu = page.locator("//li[contains(.,'Entitlements')]")

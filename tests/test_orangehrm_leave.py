@@ -253,8 +253,7 @@ def test_ConfigureWorkWeekPage(shared_page):
     print("Clicked on the Configure submenu - clicking on Work Week submenu")
     leave_page.click_leave_configure_work_week_submenu()
     print("Clicked on the Work Week submenu")
-    # Wait for navigation to finish
-    shared_page.wait_for_selector("div.orangehrm-card-container", timeout=15000)
+    expect(leave_page.leave_configure_work_week_body).to_be_visible(timeout=25000)
     expect(leave_page.leave_configure_work_week_header).to_be_visible(timeout=25000)
     print("Verified Work Week header was displayed")
     print("\nEnded test_ConfigureWorkWeekPage transaction")
@@ -267,7 +266,7 @@ def test_ConfigureHolidaysPage(shared_page):
     print("Clicked on the Configure submenu - clicking on Holidays submenu")
     leave_page.click_leave_configure_holidays_submenu()
     print("Clicked on the Holidays submenu")
-    shared_page.wait_for_url("**/leave/viewHolidayList", timeout=15000)
+    expect(leave_page.leave_configure_holidays_url_postfix).to_be_visible(timeout=25000)
     expect(leave_page.leave_configure_holidays_header).to_be_visible(timeout=25000)
     print("Verified Holidays header was displayed")
     print("\nEnded test_ConfigureHolidaysPage transaction")
