@@ -6,21 +6,50 @@
 3 - CheckAdminConfigurationModuleStatus
 4 - CheckLocalizationSetup
 5 - RecruitmentPreconditionSetup
+    test_data_job_title = "Software Engineer"
+    test_data_employee_first_name = "Charles"
+    test_data_employee_last_name = "Carter"
+    test_data_employee_id = "3200"
 6 - RecruitmentPageCandidateCleanup
 7 - RecruitmentPageVacancyCleanup
 8 - RecruitmentPageCreateVacancy
+    test_data_job_vacancy_name = "Principle QA Test"
+    test_data_job_vacancy_title = "Software Engineer"
+    test_data_job_vacancy_description = "Test position for automation purposes"
+    test_data_job_vacancy_hiring_manager_snippet = "Charl"
 9 - RecruitmentPageAddCandidate
+    test_data_recruitment_candidate_first_name = "Mike"
+    test_data_recruitment_candidate_last_name = "Jones"
+    test_data_recruitment_candidate_email_address = "test@test.com"
 10 - RecruitmentPageSearchCandidatesByName
+    test_data_recruitment_candidate_first_name = "Mike"
+    test_data_recruitment_candidate_last_name = "Jones"
+    test_data_recruitment_candidate_name = test_data_recruitment_candidate_first_name + " " + test_data_recruitment_candidate_last_name
 11 - RecruitmentPageSearchCandidatesByVacancy
+    test_data_job_vacancy_name = "Principle QA Test"
 12 - RecruitmentPageSearchCandidatesByHiringManager
+    test_data_employee_first_name = "Charles"
+    test_data_employee_last_name = "Carter"
+    test_data_employee_name = test_data_employee_first_name + " " + test_data_employee_last_name
 13 - RecruitmentPageSearchCandidatesByStatus
+    test_data_application_initiated = "Application Initiated"
 14 - RecruitmentPageSearchCandidatesByKeywords
+    test_data_recruitment_candidate_email_address = "test@test.com"
 15 - RecruitmentPageVacanciesSearchByJobTitle
+    test_data_recruitment_vacancy_job_title = "Software Engineer"
 16 - RecruitmentPageVacanciesSearchByVacancy
+    test_data_recruitment_vacancy_vacancy_title = "Principle QA Test"
 17 - RecruitmentPageVacanciesSearchByHiringManager
+    test_data_employee_first_name = "Charles"
+    test_data_employee_last_name = "Carter"
+    test_data_employee_name = test_data_employee_first_name + " " + test_data_employee_last_name
 18 - RecruitmentPageVacanciesSearchByStatus
 19 - RecruitmentPageDeleteVacancy
+    test_data_recruitment_vacancy_job_title = "Software Engineer"
 20 - RecruitmentPageDeleteCandidate
+    test_data_recruitment_candidate_first_name = "Mike"
+    test_data_recruitment_candidate_last_name = "Jones"
+    test_data_recruitment_candidate_name = test_data_recruitment_candidate_first_name + " " + test_data_recruitment_candidate_last_name
 21 - Logout
 
 Preconditions:
@@ -149,6 +178,12 @@ def test_CheckLocalizationSetup(shared_page):
 ##############################################################################################################
 def test_RecruitmentPreconditionSetup(shared_page):
     print("\nStarting test_RecruitmentPreconditionSetup transaction")
+
+    test_data_job_title = "Software Engineer"
+    test_data_employee_first_name = "Charles"
+    test_data_employee_last_name = "Carter"
+    test_data_employee_id = "3200"
+
     pim_page = PIMPage(shared_page)
     admin_job_page = AdminJobPage(shared_page)
     urls_page = URLsPage(shared_page)
@@ -156,15 +191,15 @@ def test_RecruitmentPreconditionSetup(shared_page):
         print("Navigating to Admin->Job->Job Titles")
         urls_page.go_to_admin_job_titles_page()
         expect(shared_page.locator(".oxd-table-body .oxd-table-card").first).to_be_visible(timeout=20000)
-        print("Will check for a Software Engineer entry")
+        print(f"Will check for a {test_data_job_title} entry")
         row = shared_page.get_by_role("row").filter(has=shared_page.get_by_text("Software Engineer", exact=True))
-        print("Software Engineer match count: ", row.count())
+        print(f"{test_data_job_title} match count: ", row.count())
 
         if row.count() > 0:
-            print("We already have a Software Engineer entry - no further action is needed")
-            print("Software Engineer entry Check Completed with SUCCESS")
+            print(f"We already have a {test_data_job_title} entry - no further action is needed")
+            print(f"{test_data_job_title} entry Check Completed with SUCCESS")
         else:
-            print("We do NOT have a Software Engineer entry - we will need to create one")
+            print(f"We do NOT have a {test_data_job_title} entry - we will need to create one")
 
             print("We need to click on the Job Title Add button")
             admin_job_page.click_admin_job_titles_add_button()
@@ -172,8 +207,8 @@ def test_RecruitmentPreconditionSetup(shared_page):
             expect(admin_job_page.admin_job_titles_add_job_title_header).to_be_visible(timeout=20000)
             print("We are on the Add Job Title page - will now enter the job Title")
             admin_job_page.click_admin_job_titles_add_job_title_field()
-            admin_job_page.enter_admin_job_titles_add_job_title_field_value("Software Engineer")
-            print("Entered the Software Engineer title - will click on the Save button")
+            admin_job_page.enter_admin_job_titles_add_job_title_field_value(test_data_job_title)
+            print(f"Entered the {test_data_job_title} title - will click on the Save button")
             admin_job_page.click_admin_job_titles_add_job_title_save_button()
             print("Clicked on the Save button - will verify that the record was saved")
             expect(admin_job_page.admin_job_titles_add_job_title_successfully_saved_message).to_be_visible(timeout=20000)
@@ -186,27 +221,27 @@ def test_RecruitmentPreconditionSetup(shared_page):
         print("Navigating to PIM->Add Employee")
         urls_page.go_to_pim_employee_information_page()
         expect(shared_page.locator(".oxd-table-body .oxd-table-card").first).to_be_visible(timeout=20000)
-        print("Will check for the Carter entry")
+        print(f"Will check for the {test_data_employee_last_name} entry")
         row = shared_page.get_by_role("row").filter(has=shared_page.get_by_text("Carter", exact=True))
-        print("Carter match count: ", row.count())
+        print(f"{test_data_employee_last_name} match count: ", row.count())
         if row.count() > 0:
-            print("We already have a Charles Carter entry - no further action is needed")
+            print(f"We already have a {test_data_employee_first_name} {test_data_employee_last_name} entry - no further action is needed")
         else:
-            print("We do NOT have a Charles Carter entry - we will need to create one")
+            print(f"We do NOT have a {test_data_employee_first_name} {test_data_employee_last_name} entry - we will need to create one")
             print("Will click on the Add Employee button")
             pim_page.click_pim_employee_list_add_employee_button()
             print("Clicked on the Add Employee button - will check for the Add Employee header")
             expect(pim_page.pim_add_employee_header).to_be_visible(timeout=25000)
             print("Verified that the Add Employee header is visible - will now enter the First Name")
             pim_page.click_pim_employee_add_employee_first_name_field()
-            pim_page.enter_pim_employee_add_employee_first_name_field_value("Charles")
-            print("Entered the First Name, will now enter the Last Name")
+            pim_page.enter_pim_employee_add_employee_first_name_field_value(test_data_employee_first_name)
+            print(f"Entered the First Name ({test_data_employee_first_name}), will now enter the Last Name")
             pim_page.click_pim_employee_add_employee_last_name_field()
-            pim_page.enter_pim_employee_add_employee_last_name_field_value("Carter")
-            print("Entered the Last Name, will now enter the employee id")
+            pim_page.enter_pim_employee_add_employee_last_name_field_value(test_data_employee_last_name)
+            print(f"Entered the Last Name ({test_data_employee_last_name}), will now enter the employee id")
             pim_page.click_pim_employee_add_employee_id_field()
-            pim_page.enter_pim_employee_add_employee_id_field_value("3200")
-            print("Entered the Last Name, will click on the Save button")
+            pim_page.enter_pim_employee_add_employee_id_field_value(test_data_employee_id)
+            print(f"Entered the employee id({test_data_employee_id}), will click on the Save button")
             pim_page.click_pim_employee_add_employee_save_button()
             print("Clicked on the Save button - will verify that the employee was successfully added")
             expect(pim_page.pim_employee_add_employee_successfully_saved_message).to_be_visible(timeout=20000)
@@ -273,6 +308,12 @@ def test_RecruitmentPageVacancyCleanup(shared_page):
 #
 def test_RecruitmentPageCreateVacancy(shared_page):
     print("\nStarting test_RecruitmentPageCreateVacancy transaction")
+
+    test_data_job_vacancy_name = "Principle QA Test"
+    test_data_job_vacancy_title = "Software Engineer"
+    test_data_job_vacancy_description = "Test position for automation purposes"
+    test_data_job_vacancy_hiring_manager_snippet = "Charl"
+    
     recruitment_page = RecruitmentPage(shared_page)
     print("Will click on Recruitment menu")
     recruitment_page.click_recruitment_menu()
@@ -284,16 +325,16 @@ def test_RecruitmentPageCreateVacancy(shared_page):
     expect(recruitment_page.recruitment_vacancies_add_vacancy_header).to_be_visible(timeout=30000)
     print("Will add vacancy - first enter the Vacancy Name")
     recruitment_page.click_recruitment_vacancies_add_vacancy_name_field()
-    recruitment_page.enter_recruitment_vacancies_add_vacancy_name_field_value("Principle QA Test")
-    print("Entered 'Principle QA Test' as the vacancy name - will now select Job Title")
+    recruitment_page.enter_recruitment_vacancies_add_vacancy_name_field_value(test_data_job_vacancy_name)
+    print(f"Entered {test_data_job_vacancy_name} as the vacancy name - will now select Job Title")
     recruitment_page.click_recruitment_vacancies_add_vacancy_job_title_dropdown()
-    recruitment_page.select_recruitment_vacancies_add_vacancy_job_title_dropdown_option("Software Engineer")
-    print("Selected the 'Software Engineer' option - will now enter a description")
+    recruitment_page.select_recruitment_vacancies_add_vacancy_job_title_dropdown_option(test_data_job_vacancy_title)
+    print(f"Selected the {test_data_job_vacancy_title}' option - will now enter a description")
     recruitment_page.click_recruitment_vacancies_add_vacancy_description_field()
-    recruitment_page.enter_recruitment_vacancies_add_vacancy_description_field_value("Test position for automation purposes")
-    print("Entered a description for the vacancy - will now select the hiring manager")
+    recruitment_page.enter_recruitment_vacancies_add_vacancy_description_field_value(test_data_job_vacancy_description)
+    print(f"Entered a description ({test_data_job_vacancy_description}) for the vacancy - will now select the hiring manager")
     recruitment_page.click_recruitment_vacancies_add_vacancy_hiring_manager_field()
-    recruitment_page.enter_recruitment_vacancies_hiring_manager("Charl")
+    recruitment_page.enter_recruitment_vacancies_hiring_manager(test_data_job_vacancy_hiring_manager_snippet)
     print("Entered hiring manager - will now click on the Save button")
     recruitment_page.click_recruitment_vacancies_add_vacancy_save_button()
     expect(recruitment_page.recruitment_vacancies_edit_vacancy_edit_vacancy_title).to_be_visible(timeout=30000)
@@ -302,6 +343,11 @@ def test_RecruitmentPageCreateVacancy(shared_page):
 
 def test_RecruitmentPageAddCandidate(shared_page):
     print("\nStarting test_RecruitmentPageAddCandidate transaction")
+
+    test_data_recruitment_candidate_first_name = "Mike"
+    test_data_recruitment_candidate_last_name = "Jones"
+    test_data_recruitment_candidate_email_address = "test@test.com"
+
     recruitment_page = RecruitmentPage(shared_page)
     print("Will click on Recruitment menu")
     recruitment_page.click_recruitment_menu()
@@ -312,25 +358,30 @@ def test_RecruitmentPageAddCandidate(shared_page):
     print("Clicked on the Add button - will check for 'Add Candidate' header")
     print("Add Candidate header found - will now enter the First Name")
     recruitment_page.click_recruitment_candidates_add_candidate_first_name_field()
-    recruitment_page.enter_recruitment_candidates_add_candidate_first_name_field("Mike")
-    print("Entered First Name - will now enter the Last Name")
+    recruitment_page.enter_recruitment_candidates_add_candidate_first_name_field(test_data_recruitment_candidate_first_name)
+    print(f"Entered First Name ({test_data_recruitment_candidate_first_name}) - will now enter the Last Name")
     recruitment_page.click_recruitment_candidates_add_candidate_last_name_field()
-    recruitment_page.enter_recruitment_candidates_add_candidate_last_name_field("Jones")
-    print("Entered Last Name - will now enter the Email Address")
+    recruitment_page.enter_recruitment_candidates_add_candidate_last_name_field(test_data_recruitment_candidate_last_name)
+    print(f"Entered Last Name({test_data_recruitment_candidate_last_name}) - will now enter the Email Address")
     recruitment_page.click_recruitment_candidates_add_candidate_email_address_field()
-    recruitment_page.enter_recruitment_candidates_add_candidate_email_address_field("test@test.com")
-    print("Entered the Email Address - will now select the Vacancy from the dropdown")
+    recruitment_page.enter_recruitment_candidates_add_candidate_email_address_field(test_data_recruitment_candidate_email_address)
+    print(f"Entered the Email Address({test_data_recruitment_candidate_email_address}) - will now select the Vacancy from the dropdown")
     recruitment_page.click_recruitment_candidates_add_candidate_vacancy_dropdown()
     recruitment_page.select_recruitment_candidates_add_candidate_select_principle_qa_test_option()
     print("Selected Principle QA Test option - will now click on the Save button")
     recruitment_page.click_recruitment_candidates_add_candidate_save_button()
-    print("Clicked on the Save button - will now verify that the new record has been crated")
+    print("Clicked on the Save button - will now verify that the new record has been created")
     expect(recruitment_page.recruitment_candidates_add_candidate_new_record_saved).to_be_visible(timeout=30000)
     print("New record has been created message has been displayed")
     print("\nEnded test_RecruitmentPageAddCandidate transaction")
 
 def test_RecruitmentPageSearchCandidatesByName(shared_page):
     print("\nStarting test_RecruitmentPageSearchCandidatesByName transaction")
+
+    test_data_recruitment_candidate_first_name = "Mike"
+    test_data_recruitment_candidate_last_name = "Jones"
+    test_data_recruitment_candidate_name = test_data_recruitment_candidate_first_name + " " + test_data_recruitment_candidate_last_name
+
     recruitment_page = RecruitmentPage(shared_page)
     print("Will click on Recruitment menu")
     recruitment_page.click_recruitment_menu()
@@ -340,8 +391,8 @@ def test_RecruitmentPageSearchCandidatesByName(shared_page):
     print("Verified that we're on the Candidates page - Will click on Name dropdown")
     recruitment_page.click_recruitment_candidates_search_candidate_candidate_name_field()
     print("Will select Mike Jones option from the dropdown")
-    recruitment_page.enter_recruitment_candidates_search_candidate_candidate_name_field_value("Mike Jones")
-    print("Selected candidate name, will click on will click on Search button")
+    recruitment_page.enter_recruitment_candidates_search_candidate_candidate_name_field_value(test_data_recruitment_candidate_name)
+    print(f"Selected candidate name ({test_data_recruitment_candidate_first_name} {test_data_recruitment_candidate_last_name}), will click on will click on Search button")
     recruitment_page.click_recruitment_candidates_search_candidate_search_button()
     print("Clicked on Search button - will verify a result was returned")
     expect(recruitment_page.recruitment_candidates_search_candidate_records_found_header).to_be_visible(timeout=25000)
@@ -350,6 +401,9 @@ def test_RecruitmentPageSearchCandidatesByName(shared_page):
 
 def test_RecruitmentPageSearchCandidatesByVacancy(shared_page):
     print("\nStarting test_RecruitmentPageSearchByVacancy transaction")
+
+    test_data_job_vacancy_name = "Principle QA Test"
+
     recruitment_page = RecruitmentPage(shared_page)
     print("Will click on Recruitment menu")
     recruitment_page.click_recruitment_menu()
@@ -359,7 +413,7 @@ def test_RecruitmentPageSearchCandidatesByVacancy(shared_page):
     print("Verified that we're on the Candidates page - Will click on Vacacy dropdown")
     recruitment_page.click_recruitment_candidates_search_candidate_vacancy_dropdown()
     print("Clicked on Vacancy dropdown - Will select the vacancy option from the vacancy dropdown")
-    recruitment_page.select_recruitment_candidates_search_vacancy_vacancy_dropdown_option("Principle QA Test")
+    recruitment_page.select_recruitment_candidates_search_vacancy_vacancy_dropdown_option(test_data_job_vacancy_name)
     print("Selected the vacancy option from the dropdown - will click on the Search button")
     recruitment_page.click_recruitment_candidates_search_candidate_search_button()
     print("Clicked on Search button - will verify a result was returned")
@@ -369,6 +423,11 @@ def test_RecruitmentPageSearchCandidatesByVacancy(shared_page):
 
 def test_RecruitmentPageSearchCandidatesByHiringManager(shared_page):
     print("\nStarting test_RecruitmentPageSearchCandidatesByHiringManager transaction")
+
+    test_data_employee_first_name = "Charles"
+    test_data_employee_last_name = "Carter"
+    test_data_employee_name = test_data_employee_first_name + " " + test_data_employee_last_name
+
     recruitment_page = RecruitmentPage(shared_page)
     print("Will click on Recruitment menu")
     recruitment_page.click_recruitment_menu()
@@ -378,8 +437,8 @@ def test_RecruitmentPageSearchCandidatesByHiringManager(shared_page):
     print("Verified that we're on the Candidates page - Will click on Hiring Manager dropdown")
     recruitment_page.click_recruitment_candidates_search_vacancy_hiring_manager_dropdown()
     print("Clicked on Hiring Manager dropdown - will select option from the dropdown")
-    recruitment_page.select_recruitment_candidates_search_vacancy_hiring_manager_dropdown_option("Charles Carter")
-    print("Selected option from the dropdown - will click on Search button")
+    recruitment_page.select_recruitment_candidates_search_vacancy_hiring_manager_dropdown_option(test_data_employee_name)
+    print(f"Selected option ({test_data_employee_first_name} {test_data_employee_last_name}) from the dropdown - will click on Search button")
     recruitment_page.click_recruitment_candidates_search_candidate_search_button()
     print("Clicked on Search button - will verify a result was returned")
     expect(recruitment_page.recruitment_candidates_search_candidate_records_found_header).to_be_visible(timeout=25000)
@@ -388,6 +447,9 @@ def test_RecruitmentPageSearchCandidatesByHiringManager(shared_page):
 
 def test_RecruitmentPageSearchCandidatesByStatus(shared_page):
     print("\nStarting test_RecruitmentPageSearchCandidatesByStatus transaction")
+
+    test_data_application_initiated = "Application Initiated"
+
     recruitment_page = RecruitmentPage(shared_page)
     print("Will click on Recruitment menu")
     recruitment_page.click_recruitment_menu()
@@ -397,7 +459,7 @@ def test_RecruitmentPageSearchCandidatesByStatus(shared_page):
     print("Verified that we're on the Candidates page - Will click on Status dropdown")
     recruitment_page.click_recruitment_candidates_search_candidate_status_dropdown()
     print("Clicked on Status dropdown")
-    recruitment_page.select_recruitment_candidates_search_candidate_status_application_initiated_option("Application Initiated")
+    recruitment_page.select_recruitment_candidates_search_candidate_status_application_initiated_option(test_data_application_initiated)
     print("Selected Application Initiated option from the dropdown")
     print("Will click on Search button")
     recruitment_page.click_recruitment_candidates_search_candidate_search_button()
@@ -408,6 +470,9 @@ def test_RecruitmentPageSearchCandidatesByStatus(shared_page):
 
 def test_RecruitmentPageSearchCandidatesByKeywords(shared_page):
     print("\nStarting test_RecruitmentPageSearchCandidatesByKeywords transaction")
+
+    test_data_recruitment_candidate_email_address = "test@test.com"
+
     recruitment_page = RecruitmentPage(shared_page)
     print("Will click on Recruitment menu")
     recruitment_page.click_recruitment_menu()
@@ -418,8 +483,8 @@ def test_RecruitmentPageSearchCandidatesByKeywords(shared_page):
     print("Verified that we're on the Candidates page - Will click on Keywords textbox")
     recruitment_page.click_recruitment_candidates_search_candidate_keywords_field()
     print("Clicked on Keywords textbox - will enter keywords in the textbox")
-    recruitment_page.enter_recruitment_candidates_search_candidate_keywords_field_value("test@test.com")
-    print("Entered keywords in the textbox - will click on Search button")
+    recruitment_page.enter_recruitment_candidates_search_candidate_keywords_field_value(test_data_recruitment_candidate_email_address)
+    print(f"Entered keywords ({test_data_recruitment_candidate_email_address}) in the textbox - will click on Search button")
     recruitment_page.click_recruitment_candidates_search_candidate_search_button()
     print("Clicked on Search button - will verify that records were found")
     expect(recruitment_page.recruitment_candidates_search_candidate_records_found_header).to_be_visible(timeout=25000)
@@ -436,6 +501,9 @@ def test_RecruitmentPageSearchCandidatesByKeywords(shared_page):
 
 def test_RecruitmentPageVacanciesSearchByJobTitle(shared_page):
     print("\nStarting test_RecruitmentPageVacanciesSearchByJobTitle transaction")
+
+    test_data_recruitment_vacancy_job_title = "Software Engineer"
+
     recruitment_page = RecruitmentPage(shared_page)
     print("Will click on Recruitment menu")
     recruitment_page.click_recruitment_menu()
@@ -446,8 +514,8 @@ def test_RecruitmentPageVacanciesSearchByJobTitle(shared_page):
     print("Verified that we're on the Vacancies page - will click on Job Title dropdown")
     recruitment_page.click_recruitment_vacancies_search_vacancy_job_title_dropdown()
     print("Clicked on Job Title dropdown - will select Software Engineer option from the dropdown")
-    recruitment_page.select_recruitment_vacancies_search_vacancy_job_title_dropdown_option("Software Engineer")
-    print("Selected Software Engineer option from the dropdown - will click on Search button")
+    recruitment_page.select_recruitment_vacancies_search_vacancy_job_title_dropdown_option(test_data_recruitment_vacancy_job_title)
+    print(f"Selected {test_data_recruitment_vacancy_job_title} option from the dropdown - will click on Search button")
     recruitment_page.click_recruitment_vacancies_search_vacancy_search_button()
     print("Clicked on Search button - will verify that records were found")
     expect(recruitment_page.recruitment_vacancies_search_vacancy_records_found_header).to_be_visible(timeout=25000)
@@ -456,6 +524,9 @@ def test_RecruitmentPageVacanciesSearchByJobTitle(shared_page):
 
 def test_RecruitmentPageVacanciesSearchByVacancy(shared_page):
     print("\nStarting test_RecruitmentPageVacanciesSearchByVacancy transaction")
+
+    test_data_recruitment_vacancy_vacancy_title = "Principle QA Test"
+
     recruitment_page = RecruitmentPage(shared_page)
     print("Will click on Recruitment menu")
     recruitment_page.click_recruitment_menu()
@@ -466,8 +537,8 @@ def test_RecruitmentPageVacanciesSearchByVacancy(shared_page):
     print("Verified that we're on the Vacancies page - will click on the Vacancy dropdown")
     recruitment_page.click_recruitment_vacancies_search_vacancy_vacancy_dropdown()
     print("Clicked on the Vacancy dropdown - will select Principle QA Test option from the dropdown")
-    recruitment_page.select_recruitment_vacancies_search_vacancy_job_title_principle_qa_test_dropdown_option("Principle QA Test")
-    print("Selected Principle QA Test option from the dropdown - will click on Search button")
+    recruitment_page.select_recruitment_vacancies_search_vacancy_job_title_principle_qa_test_dropdown_option(test_data_recruitment_vacancy_vacancy_title)
+    print(f"Selected {test_data_recruitment_vacancy_vacancy_title} option from the dropdown - will click on Search button")
     recruitment_page.click_recruitment_vacancies_search_vacancy_search_button()
     print("Clicked on Search button - will verify that records were found")
     expect(recruitment_page.recruitment_vacancies_search_vacancy_records_found_header).to_be_visible(timeout=25000)
@@ -476,6 +547,11 @@ def test_RecruitmentPageVacanciesSearchByVacancy(shared_page):
 
 def test_RecruitmentPageVacanciesSearchByHiringManager(shared_page):
     print("\nStarting test_RecruitmentPageVacanciesSearchByHiringManager transaction")
+
+    test_data_employee_first_name = "Charles"
+    test_data_employee_last_name = "Carter"
+    test_data_employee_name = test_data_employee_first_name + " " + test_data_employee_last_name
+
     recruitment_page = RecruitmentPage(shared_page)
     print("Will click on Recruitment menu")
     recruitment_page.click_recruitment_menu()
@@ -486,8 +562,8 @@ def test_RecruitmentPageVacanciesSearchByHiringManager(shared_page):
     print("Verified that we're on the Vacancies page - will click on the Hiring Manager dropdown")
     recruitment_page.click_recruitment_vacancies_search_vacancy_hiring_manager_dropdown()
     print("Clicked on the Hiring Manager dropdown - will select Charles Carter option from the dropdown")
-    recruitment_page.select_recruitment_vacancies_search_vacancy_charles_carter_dropdown_option("Charles Carter")
-    print("Selected Charles Carter option from the dropdown - will click on Search button")
+    recruitment_page.select_recruitment_vacancies_search_vacancy_charles_carter_dropdown_option(test_data_employee_name)
+    print(f"Selected {test_data_employee_name} option from the dropdown - will click on Search button")
     recruitment_page.click_recruitment_vacancies_search_vacancy_search_button()
     print("Clicked on Search button - will verify that records were found")
     expect(recruitment_page.recruitment_vacancies_search_vacancy_records_found_header).to_be_visible(timeout=25000)
@@ -542,6 +618,9 @@ def test_RecruitmentPageVacanciesSearchByStatus(shared_page):
 
 def test_RecruitmentPageDeleteVacancy(shared_page):
     print("\nStarting test_RecruitmentPageDeleteVacancy transaction")
+
+    test_data_recruitment_vacancy_job_title = "Software Engineer"
+
     recruitment_page = RecruitmentPage(shared_page)
     print("Will click on Recruitment menu")
     recruitment_page.click_recruitment_menu()
@@ -551,8 +630,8 @@ def test_RecruitmentPageDeleteVacancy(shared_page):
     expect(recruitment_page.recruitment_vacancies_vacancies_header).to_be_visible(timeout=10000)
     print("Verified that we're on the Vacancies page - will now search for the test record that was created")
     recruitment_page.click_recruitment_vacancies_search_vacancy_job_title_dropdown()
-    recruitment_page.select_recruitment_vacancies_search_vacancy_job_title_dropdown_option("Software Engineer")
-    print("Entered the search criteria - will click on the Search button")
+    recruitment_page.select_recruitment_vacancies_search_vacancy_job_title_dropdown_option(test_data_recruitment_vacancy_job_title)
+    print(f"Entered the search criteria ({test_data_recruitment_vacancy_job_title}) - will click on the Search button")
     recruitment_page.click_recruitment_vacancies_search_vacancy_search_button()
     print("Clicked on the Search button - will verify that a record was found")
     expect(recruitment_page.recruitment_vacancies_search_vacancy_record_found_header).to_be_visible(timeout=10000)
@@ -569,6 +648,11 @@ print("\nEnded test_RecruitmentPageDeleteVacancy transaction")
 
 def test_RecruitmentPageDeleteCandidate(shared_page):
     print("\nStarting test_RecruitmentPageDeleteCandidate transaction")
+
+    test_data_recruitment_candidate_first_name = "Mike"
+    test_data_recruitment_candidate_last_name = "Jones"
+    test_data_recruitment_candidate_name = test_data_recruitment_candidate_first_name + " " + test_data_recruitment_candidate_last_name
+
     recruitment_page = RecruitmentPage(shared_page)
     print("Will click on Recruitment menu")
     recruitment_page.click_recruitment_menu()
@@ -578,8 +662,8 @@ def test_RecruitmentPageDeleteCandidate(shared_page):
     expect(recruitment_page.recruitment_candidates_candidates_header).to_be_visible(timeout=10000)
     print("Verified that we're on the Candidates page - will now search for the test record that was created")
     recruitment_page.click_recruitment_candidates_search_candidate_candidate_name_field()
-    recruitment_page.enter_recruitment_candidates_search_candidate_candidate_name_field_value("Mike Jones")
-    print("Entered the search criteria - will now click on the Search button")
+    recruitment_page.enter_recruitment_candidates_search_candidate_candidate_name_field_value(test_data_recruitment_candidate_name)
+    print(f"Entered the search criteria ({test_data_recruitment_candidate_name}) - will now click on the Search button")
     recruitment_page.click_recruitment_candidates_search_candidate_search_button()
     print("Clicked on the Search button - will verify that the record is found")
     expect(recruitment_page.recruitment_candidates_search_candidate_record_found_header).to_be_visible(timeout=10000)
