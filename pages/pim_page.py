@@ -6,18 +6,18 @@ class PIMPage:
         self.page = page
         self.pim_menu = page.locator("xpath=//span[@class='oxd-text oxd-text--span oxd-main-menu-item--name'][contains(.,'PIM')]")
         self.pim_page_header = page.locator("xpath=//h6[contains(.,'PIM')]")
-        
-        # Employee List / Add Employee
-        self.pim_add_employee_header = page.locator("xpath=//h6[contains(.,'Add Employee')]")
-        self.pim_employee_list_add_button = page.locator("xpath=//button[@type='button'][contains(.,'Add')]")
-        self.pim_employee_add_employee_first_name_field = page.locator("xpath=//input[@placeholder='First Name']")
-        self.pim_employee_add_employee_middle_name_field = page.locator("xpath=//input[@placeholder='Middle Name']")
-        self.pim_employee_add_employee_last_name_field = page.locator("xpath=//input[@placeholder='Last Name']")
-        self.pim_employee_add_employee_id_field = page.get_by_role("textbox").nth(4)
-        self.pim_employee_add_employee_save_button = page.locator("xpath=//button[contains(.,'Save')]")
-        self.pim_employee_add_employee_successfully_saved_message = page.locator("xpath=//p[contains(.,'Successfully Saved')]")
 
-        # Employee List / Edit Employee
+        # PIM - Employee List - Search Employee
+        self.pim_employee_information_header = page.locator("xpath=//h5[contains(.,'Employee Information')]")        
+        self.pim_employee_list_employee_name_field = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div[1]/div[2]/form/div[1]/div/div[1]/div/div[2]/div/div/input")
+        self.pim_employee_list_employment_status_dropdown = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div[1]/div[2]/form/div[1]/div/div[3]/div/div[2]/div/div[1]/div[1]").first
+        self.pim_employee_list_employment_full_time_permanent_option = page.locator("xpath=//span[contains(.,'Full-Time Permanent')]")
+        self.pim_employee_list_employment_full_time_permanent_result = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div[2]/div[3]/div/div[2]/div[1]/div/div[6]/div")
+        self.pim_employee_list_user_records = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div[2]/div[2]/div/span")
+        self.pim_employee_list_employee_search_button = page.get_by_role("button", name="Search")
+        self.pim_employee_list_reset_button = page.get_by_role("button", name="Reset")
+
+        # PIM - Employee List - Edit Employee
         self.pim_employee_edit_employee_personal_details_header = page.locator("xpath=//h6[contains(.,'Personal Details')]")
         self.pim_employee_edit_employee_gender_male_selection = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div/div/div[2]/div[1]/form/div[3]/div[2]/div[2]/div/div[2]/div[1]/div[2]/div/label/span")
         self.pim_employee_edit_employee_gender_female_selection = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div/div/div[2]/div[1]/form/div[3]/div[2]/div[2]/div/div[2]/div[2]/div[2]/div/label/span")
@@ -37,33 +37,45 @@ class PIMPage:
         self.pim_employee_edit_employee_save2_button = page.locator("xpath=//button[contains(.,'Save')]")
         self.pim_employee_edit_employee_successfully_updated_message = page.locator("xpath=//p[contains(.,'Successfully Updated')]")
         self.pim_employee_edit_employee_successfully_saved_message = page.locator("xpath=//p[contains(.,'Successfully Saved')]")
+       
+        # PIM - Employee List - Add Employee
+        self.pim_add_employee_header = page.locator("xpath=//h6[contains(.,'Add Employee')]")
+        self.pim_employee_list_add_button = page.locator("xpath=//button[@type='button'][contains(.,'Add')]")
+        self.pim_employee_add_employee_first_name_field = page.locator("xpath=//input[@placeholder='First Name']")
+        self.pim_employee_add_employee_middle_name_field = page.locator("xpath=//input[@placeholder='Middle Name']")
+        self.pim_employee_add_employee_last_name_field = page.locator("xpath=//input[@placeholder='Last Name']")
+        self.pim_employee_add_employee_id_field = page.get_by_role("textbox").nth(4)
+        self.pim_employee_add_employee_save_button = page.locator("xpath=//button[contains(.,'Save')]")
+        self.pim_employee_add_employee_successfully_saved_message = page.locator("xpath=//p[contains(.,'Successfully Saved')]")
 
-        # Employee List / Search Employee
-        self.pim_employee_information_header = page.locator("xpath=//h5[contains(.,'Employee Information')]")        
-        self.pim_employee_list_employee_name_field = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div[1]/div[2]/form/div[1]/div/div[1]/div/div[2]/div/div/input")
-        self.pim_employee_list_employment_status_dropdown = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div[1]/div[2]/form/div[1]/div/div[3]/div/div[2]/div/div[1]/div[1]").first
-        self.pim_employee_list_employment_full_time_permanent_option = page.locator("xpath=//span[contains(.,'Full-Time Permanent')]")
-        self.pim_employee_list_employment_full_time_permanent_result = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div[2]/div[3]/div/div[2]/div[1]/div/div[6]/div")
-        self.pim_employee_list_user_records = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div[2]/div[2]/div/span")
-
-        self.pim_employee_list_employee_search_button = page.get_by_role("button", name="Search")
-        self.pim_employee_list_reset_button = page.get_by_role("button", name="Reset")
-
-        # Employee List / Delete Employee
-        self.pim_employee_list_delete_employee_checkbox_field = page.locator(".oxd-table-card-cell-checkbox > .oxd-checkbox-wrapper > label > .oxd-checkbox-input > .oxd-icon")
+        # PIM - Employee List - Delete Employee
+        self.pim_employee_list_delete_employee_checkbox_field = page.locator("xpath=(//i[@class='oxd-icon bi-check oxd-checkbox-input-icon'])[2]")
         self.pim_employee_list_delete_employee_delete_selected_button = page.locator("xpath=//button[contains(.,'Delete Selected')]")
         self.pim_employee_delete_employee_confirmation_prompt = page.get_by_text("Are you Sure?")
         self.pim_employee_list_delete_employee_confirm_button = page.locator("xpath=//button[@type='button'][contains(.,'Yes, Delete')]")
         self.pim_employee_delete_successfully_deleted_message = page.locator("xpath=//p[contains(.,'Successfully Deleted')]")
+        self.pim_employee_list_records_found_header = page.locator("xpath=//span[contains(., 'Record Found') or contains(., 'Records Found')]")
+        self.pim_employee_list_delete_employee_successfully_deleted_message = page.locator("xpath=//p[contains(.,'Successfully deleted')]")
 
-        # Bulk Delete
+        # PIM - Employee List - Bulk Delete Employee
         self.pim_employee_list_bulk_delete_checkbox = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div[2]/div[3]/div/div[1]/div/div[1]/div/label/span/i")
         self.pim_employee_list_bulk_delete_delete_selected_button = page.locator("xpath=//button[contains(.,'Delete Selected')]")
         self.pim_employee_list_bulk_delete_delete_confirmation_button = page.locator("xpath=//button[@type='button'][contains(.,'Yes, Delete')]")
         self.pim_employee_list_bulk_delete_successfully_deleted_message = page.locator("xpath=//p[contains(.,'Successfully Deleted')]")
         self.pim_employee_list_one_record_found_header = page.locator("xpath=//span[contains(.,'(1) Record Found')]")
 
-        # Reports / Add Reports
+        ##########################################################################################################################################
+        # PIM - Reports - Search Reports
+        self.pim_reports_employee_reports_header = page.locator("xpath=//h5[contains(.,'Employee Reports')]")
+        self.pim_reports_search_report_report_name_field = page.get_by_role("textbox", name="Type for hints...")
+        self.pim_reports_search_report_report_name_field_option = page.get_by_role("option").get_by_text("Temporary Test Report")
+        self.pim_reports_search_report_search_button = page.locator("xpath=//button[contains(.,'Search')]")
+        self.pim_reports_search_report_records_found = page.locator("xpath=//span[contains(., 'Record Found') or contains(., 'Records Found')]")
+        self.pim_reports_search_report_test_report_icon = page.get_by_role("button").filter(has_text=re.compile(r"^$")).nth(5)
+        self.pim_reports_search_report_temporary_test_report_header = page.get_by_role("heading", name="Temporary Test Report")
+        self.pim_reports_search_report_employee_id_column_header = page.get_by_text("Employee Id")
+
+        # PIM - Reports  - Add Reports
         self.pim_reports_tab = page.get_by_role("listitem").filter(has_text="Reports")
         self.pim_reports_employee_reports_add_button = page.locator("xpath=//button[@type='button'][contains(.,'Add')]")
         self.pim_reports_add_report_header = page.locator("xpath=//h6[contains(.,'Add Report')]")
@@ -80,16 +92,7 @@ class PIMPage:
         self.pim_reports_add_report_save_button = page.locator("xpath=//button[contains(.,'Save')]")
         self.pim_reprots_add_report_successfully_saved_message = page.locator("xpath=//p[contains(.,'Successfully Saved')]")
 
-        # Reports / Search Reports
-        self.pim_reports_employee_reports_header = page.locator("xpath=//h5[contains(.,'Employee Reports')]")
-        self.pim_reports_search_report_report_name_field = page.get_by_role("textbox", name="Type for hints...")
-        self.pim_reports_search_report_report_name_field_option = page.get_by_role("option").get_by_text("Temporary Test Report")
-        self.pim_reports_search_report_search_button = page.locator("xpath=//button[contains(.,'Search')]")
-        self.pim_reports_search_report_test_report_icon = page.get_by_role("button").filter(has_text=re.compile(r"^$")).nth(5)
-        self.pim_reports_search_report_temporary_test_report_header = page.get_by_role("heading", name="Temporary Test Report")
-        self.pim_reports_search_report_employee_id_column_header = page.get_by_text("Employee Id")
-
-        # Reports / Delete Reports
+        # PIM - Reports - Delete Reports
         self.delete_report_confirmation_prompt = page.get_by_text("Are you Sure?")
         self.delete_button = page.get_by_role("button", name=" Delete Selected")
         self.pim_delete_report_confirm_button = page.get_by_role("button", name=" Yes, Delete")
