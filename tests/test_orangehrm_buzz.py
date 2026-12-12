@@ -1,5 +1,5 @@
 '''
-12/8/26
+12/11/26
 1 - HomePage
 2 - LoginPage
 3 - CheckAdminConfigurationModuleStatus
@@ -9,9 +9,14 @@
 7 - BuzzPageAccessMostLikedPosts
 8 - BuzzPageAccessMostCommentedPosts
 9 - BuzzPageAddPost
+    test_data_buzz_post_message = "This is a test buzz post"
 10 - BuzzPageLikePost
+    test_data_buzz_post_message = "test buzz post"
 11 - BuzzPageModifyPost
+    test_data_buzz_post_message = "test buzz post"
+    test_data_buzz_post_new_message = "Hello World! buzz post"
 12 - BuzzPageDeletePost
+    test_data_buzz_post_keyword = "buzz post"
 13 - Logout
 '''
 
@@ -208,19 +213,21 @@ def test_BuzzPageAccessMostCommentedPosts(shared_page):
 
 def test_BuzzPageAddPost(shared_page):
     print("\nStarting test_BuzzPageAddPost transaction")
+    
+    test_data_buzz_post_message = "This is a test buzz post"
+
     buzz_page = BuzzPage(shared_page)
     urls_page = URLsPage(shared_page)
     print("Will access the Buzz page")
     buzz_page.click_buzz_menu()
     print("Clicked on the Buzz menu - will verify that we're on the Buzz Newsfeed page")
     expect(buzz_page.buzz_newsfeed_header).to_be_visible(timeout=30000)
-    buzz_post_message = "This is a test buzz post"
     try:
         print("1st try - Verified that we're on the Buzz Newsfeed page - will click on the Buzz field")
         buzz_page.click_buzz_post_field()
-        print(f"1st try - Clicked on the Buzz field - will enter {buzz_post_message}")
-        buzz_page.enter_buzz_post_field_value(buzz_post_message)
-        print(f"1st try - Entered {buzz_post_message} as a buzz post - will now click on a Post button")
+        print(f"1st try - Clicked on the Buzz field - will enter {test_data_buzz_post_message}")
+        buzz_page.enter_buzz_post_field_value(test_data_buzz_post_message)
+        print(f"1st try - Entered {test_data_buzz_post_message} as a buzz post - will now click on a Post button")
         buzz_page.click_buzz_post_button()
         print("1st try - Clicked on the Post button - will verify that the post was successfully saved")
         expect(buzz_page.buzz_post_successfully_saved_message).to_be_visible(timeout=30000)
@@ -232,9 +239,9 @@ def test_BuzzPageAddPost(shared_page):
         expect(buzz_page.buzz_newsfeed_header).to_be_visible(timeout=30000)
         print("2nd try - Verified that we're on the Buzz Newsfeed page - will click on the Buzz field")
         buzz_page.click_buzz_post_field()
-        print(f"2nd try - Clicked on the Buzz field - will enter {buzz_post_message}")
-        buzz_page.enter_buzz_post_field_value(buzz_post_message)
-        print(f"2nd try - Entered {buzz_post_message} as a buzz post - will now click on a Post button")
+        print(f"2nd try - Clicked on the Buzz field - will enter {test_data_buzz_post_message}")
+        buzz_page.enter_buzz_post_field_value(test_data_buzz_post_message)
+        print(f"2nd try - Entered {test_data_buzz_post_message} as a buzz post - will now click on a Post button")
         buzz_page.click_buzz_post_button()
         print("2nd try - Clicked on the Post button - will verify that the post was successfully saved")
         expect(buzz_page.buzz_post_successfully_saved_message).to_be_visible(timeout=30000)
@@ -243,32 +250,39 @@ def test_BuzzPageAddPost(shared_page):
 
 def test_BuzzPageLikePost(shared_page):
     print("\nStarting test_BuzzPageLikePost transaction")
+
+    test_data_buzz_post_message = "test buzz post"
+
     buzz_page = BuzzPage(shared_page)
     print("Will access the Buzz page")
     buzz_page.click_buzz_menu()
     print("Clicked on the Buzz menu - will verify that we're on the Buzz Newsfeed page")
     expect(buzz_page.buzz_newsfeed_header).to_be_visible(timeout=30000)
-    print("Verified that we're on the Buzz Newsfeed page - will now click on the like button for the specified buzz entry")
-    buzz_page.like_buzz_post("test buzz post")
+    print(f"Verified that we're on the Buzz Newsfeed page - will now click on the like button for {test_data_buzz_post_message}")
+    buzz_page.like_buzz_post(test_data_buzz_post_message)
     expect(buzz_page.buzz_post_liked_message).to_be_visible(timeout=30000)
     print("Verified that the post was successfully liked")
     print("\nEnded test_BuzzPageLikePost transaction")
 
 def test_BuzzPageModifyPost(shared_page):
     print("\nStarting test_BuzzPageModifyPost transaction")
+
+    test_data_buzz_post_message = "test buzz post"
+    test_data_buzz_post_new_message = "Hello World! buzz post"
+
     buzz_page = BuzzPage(shared_page)
     print("Will access the Buzz page")
     buzz_page.click_buzz_menu()
     print("Clicked on the Buzz menu - will verify that we're on the Buzz Newsfeed page")
     expect(buzz_page.buzz_newsfeed_header).to_be_visible(timeout=30000)
     print("Verified that we're on the buzz Newsfeed page - will select the Buzz entry to modify")
-    buzz_page.modify_buzz_post("test buzz post")
+    buzz_page.modify_buzz_post(test_data_buzz_post_message)
     print("Clicked on the edit post option for the Buzz Entry - will verify that we're on the Edit Post page")
     expect(buzz_page.buzz_post_edit_post_header).to_be_visible(timeout=30000)
     print("Verified that we're on the Edit Post page - will enter revised post")
     buzz_page.click_buzz_post_edit_post_field()
-    buzz_page.enter_buzz_post_edit_post_field_value("Hello World! buzz post")
-    print("Entered the revised post message - will click on the Post button")
+    buzz_page.enter_buzz_post_edit_post_field_value(test_data_buzz_post_new_message)
+    print(f"Entered the revised post message: {test_data_buzz_post_new_message} - will click on the Post button")
     buzz_page.click_buzz_post_edit_post_post_button()
     print("Clicked on the Post button - will verify that the update was successful message is displayed")
     expect(buzz_page.buzz_post_successfully_updated_message).to_be_visible(timeout=30000)
@@ -277,13 +291,16 @@ def test_BuzzPageModifyPost(shared_page):
 
 def test_BuzzPageDeletePost(shared_page):
     print("\nStarting test_BuzzPageDeletePost transaction")
+
+    test_data_buzz_post_keyword = "buzz post"
+
     buzz_page = BuzzPage(shared_page)
     print("Will access the Buzz page")
     buzz_page.click_buzz_menu()
     print("Clicked on the Buzz menu - will verify that we're on the Buzz Newsfeed page")
     expect(buzz_page.buzz_newsfeed_header).to_be_visible(timeout=30000)
     print("Verified that we're on the Buzz Newsfeed page - will delete the Test Buzz Post that we just created")
-    buzz_page.delete_buzz_post("buzz post")
+    buzz_page.delete_buzz_post(test_data_buzz_post_keyword)
     expect(buzz_page.buzz_post_successfully_deleted_message).to_be_visible(timeout=30000)
     print("Verified that the buzz entry was cleaned up")
     print("\nEnded test_BuzzPageDeletePost transaction")
