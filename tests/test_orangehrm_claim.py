@@ -5,15 +5,36 @@
 3 - CheckAdminConfigurationModuleStatus
 4 - CheckLocalizationSetup
 5 - CreateEmployeeForClaimUseCases
+    test_data_employee_first_name = "FN_ClaimTest"
+    test_data_employee_last_name = "LN_ClaimTest"
+    test_data_employee_id = "3000"
 6 - ClaimConfigurationEventsEventCleanup
+    test_data_event_name = "Misc Convention"
 7 - ClaimConfigurationEventsExpenseTypeCleanup
+    test_data_expense_type_name = "Team Building"
 8 - ClaimConfigurationEventsAddEvent
+    test_data_event_name = "Misc Convention"
+    test_data_event_description = "This is a test event"
 9 - ClaimConfigurationEventsAddExpenseType
+    test_data_expense_type_name = "Team Building"
+    test_data_expense_type_description = "This is a test expense"
 10 - ClaimAssignClaim
+    test_data_employee_first_name = "FN_ClaimTest"
+    test_data_employee_last_name = "LN_ClaimTest"
+    test_data_employee_name = test_data_employee_first_name + " " + test_data_employee_last_name
+    test_data_claim_remarks = "This is a test claim"
 11 - ClaimSubmitClaim
+    test_data_employee_first_name = "FN_ClaimTest"
+    test_data_employee_last_name = "LN_ClaimTest"
+    test_data_employee_name = test_data_employee_first_name + " " + test_data_employee_last_name
 12 - ClaimConfigurationEventsDeleteExpenseType
+    test_data_expense_type_name = "Team Building"
 13 - ClaimConfigurationEventsDeleteEvent
+    test_data_event_name = "Misc Convention"
 14 - DeleteEmployeeForClaimUseCases
+    test_data_employee_first_name = "FN_ClaimTest"
+    test_data_employee_last_name = "LN_ClaimTest"
+    test_data_employee_name = test_data_employee_first_name + " " + test_data_employee_last_name
 15 - Logout
 '''
 from datetime import datetime, timedelta
@@ -138,6 +159,11 @@ def test_CheckLocalizationSetup(shared_page):
 
 def test_CreateEmployeeForClaimUseCases(shared_page):
     print("\nStarting test_CreateEmployeeForClaimUseCases transaction")
+
+    test_data_employee_first_name = "FN_ClaimTest"
+    test_data_employee_last_name = "LN_ClaimTest"
+    test_data_employee_id = "3000"
+
     pim_page = PIMPage(shared_page)
     pim_page.click_pim_menu()
     print("Clicked PIM menu option")
@@ -148,14 +174,14 @@ def test_CreateEmployeeForClaimUseCases(shared_page):
     expect(pim_page.pim_add_employee_header).to_be_visible(timeout=25000)
     print("Verified Add Employee header - will enter the First Name")
     pim_page.click_pim_employee_add_employee_first_name_field()
-    pim_page.enter_pim_employee_add_employee_first_name_field_value("FN_ClaimTest")
-    print("Entered the First Name, will now enter the Last Name")
+    pim_page.enter_pim_employee_add_employee_first_name_field_value(test_data_employee_first_name)
+    print(f"Entered the First Name ({test_data_employee_first_name}), will now enter the Last Name")
     pim_page.click_pim_employee_add_employee_last_name_field()
-    pim_page.enter_pim_employee_add_employee_last_name_field_value("LN_ClaimTest")
-    print("Entered the Last Name, will now enter the employee id")
+    pim_page.enter_pim_employee_add_employee_last_name_field_value(test_data_employee_last_name)
+    print(f"Entered the Last Name ({test_data_employee_last_name}), will now enter the employee id")
     pim_page.click_pim_employee_add_employee_id_field()
-    pim_page.enter_pim_employee_add_employee_id_field_value("3000")
-    print("Entered the employee id, will click on the Save button")
+    pim_page.enter_pim_employee_add_employee_id_field_value(test_data_employee_id)
+    print(f"Entered the employee id({test_data_employee_id}), will click on the Save button")
     try:
         pim_page.click_pim_employee_add_employee_save_button()
         print("Clicked on the Save button - will verify that thee Employee was successfully saved")
@@ -167,6 +193,9 @@ def test_CreateEmployeeForClaimUseCases(shared_page):
 
 def test_ClaimConfigurationEventsEventCleanup(shared_page):
     print("\nStarting test_ClaimConfigurationEventsEventCleanup")
+
+    test_data_event_name = "Misc Convention"
+
     claim_page = ClaimPage(shared_page)
     urls_page = URLsPage(shared_page)
     try:
@@ -187,8 +216,8 @@ def test_ClaimConfigurationEventsEventCleanup(shared_page):
         expect(claim_page.claim_configuration_events_header).to_be_visible(timeout=20000)
     print("Confirmed that we're on the Events page - will search for the record to be deleted")
     claim_page.click_claim_configuration_search_event_event_name_field()
-    claim_page.enter_claim_configuration_search_event_event_name_field_value("Misc Convention")
-    print("Entered the Event name - will now click on the Search button")
+    claim_page.enter_claim_configuration_search_event_event_name_field_value(test_data_event_name)
+    print(f"Entered the Event name ({test_data_event_name}) - will now click on the Search button")
     claim_page.click_claim_configuration_search_event_search_button()
     print("Clicked on the Search button - will confirm there's a record returned")
     try:
@@ -206,6 +235,9 @@ def test_ClaimConfigurationEventsEventCleanup(shared_page):
 
 def test_ClaimConfigurationEventsExpenseTypeCleanup(shared_page):
     print("\nStarting test_ClaimConfigurationEventsExpenseTypeCleanup")
+
+    test_data_expense_type_name = "Team Building"
+
     claim_page = ClaimPage(shared_page)
     print("Will click on the Claim menu")
     claim_page.click_claim_menu()
@@ -220,8 +252,8 @@ def test_ClaimConfigurationEventsExpenseTypeCleanup(shared_page):
         expect(claim_page.claim_configuration_expense_types_header).to_be_visible(timeout=20000)
         print("Confirmed that we're on the Expense Types page - will now search for the Expense Type that was created")
         claim_page.click_claim_configuration_search_expense_type_expense_type_name_field()
-        claim_page.enter_claim_configuration_search_expense_type_expense_type_name_field_value("Team Building")
-        print("Entered the Expense type - will now click on the Search button")
+        claim_page.enter_claim_configuration_search_expense_type_expense_type_name_field_value(test_data_expense_type_name)
+        print(f"Entered the Expense type ({test_data_expense_type_name}) - will now click on the Search button")
         claim_page.click_claim_configuration_search_expense_type_search_button()
         print("Clicked on the Search button - will verify that there's a search result")
         expect(claim_page.claim_configuration_search_expense_type_record_found).to_be_visible(timeout=20000)
@@ -243,6 +275,10 @@ def test_ClaimConfigurationEventsExpenseTypeCleanup(shared_page):
 
 def test_ClaimConfigurationEventsAddEvent(shared_page):
     print("\nStarting test_ClaimConfigurationEventsAddEvent")
+
+    test_data_event_name = "Misc Convention"
+    test_data_event_description = "This is a test event"
+
     claim_page = ClaimPage(shared_page)
     print("Will click on the Claim menu")
     claim_page.click_claim_menu()
@@ -260,11 +296,11 @@ def test_ClaimConfigurationEventsAddEvent(shared_page):
     expect(claim_page.claim_configuration_add_event_header).to_be_visible(timeout=20000)
     print("Verified that we're on the Add Event screen - will enter the Event name")
     claim_page.click_claim_configuration_add_event_name_field()
-    claim_page.enter_claim_configuration_add_event_name_field_value("Misc Convention")
-    print("Entered the event name, will now enter the description")
+    claim_page.enter_claim_configuration_add_event_name_field_value(test_data_event_name)
+    print(f"Entered the event name ({test_data_event_name}), will now enter the description")
     claim_page.click_claim_configuration_add_event_description_field()
-    claim_page.enter_claim_configuration_add_event_description_field_value("This is a test event")
-    print("Entered the event description - will click on the Save button")
+    claim_page.enter_claim_configuration_add_event_description_field_value(test_data_event_description)
+    print(f"Entered the event description ({test_data_event_description}) - will click on the Save button")
     claim_page.click_claim_configuration_add_event_save_button()
     print("Clicked on the Save button - will confirm that the save was successful")
     expect(claim_page.claim_configuration_add_event_successful_message).to_be_visible(timeout=20000)
@@ -272,6 +308,10 @@ def test_ClaimConfigurationEventsAddEvent(shared_page):
 
 def test_ClaimConfigurationEventsAddExpenseType(shared_page):
     print("\nStarting test_ClaimConfigurationEventsAddExpenseType")
+
+    test_data_expense_type_name = "Team Building"
+    test_data_expense_type_description = "This is a test expense"
+
     claim_page = ClaimPage(shared_page)
     urls_page = URLsPage(shared_page)
     try:
@@ -297,11 +337,11 @@ def test_ClaimConfigurationEventsAddExpenseType(shared_page):
     expect(claim_page.claim_configuration_expense_types_add_expense_type_header).to_be_visible(timeout=20000)
     print("Verified that we're on the Add Expense Type page - will now enter the Name")
     claim_page.click_claim_configuration_expense_types_add_expense_type_name_field()
-    claim_page.enter_claim_configuration_expense_types_add_expense_type_name_field_value("Team Building")
-    print("Entered the Expense Name - will now enter the Expense Description")
+    claim_page.enter_claim_configuration_expense_types_add_expense_type_name_field_value(test_data_expense_type_name)
+    print(f"Entered the Expense Name ({test_data_expense_type_name}) - will now enter the Expense Description")
     claim_page.click_claim_configuration_expense_types_add_expense_type_description_field()
-    claim_page.enter_claim_configuration_expense_types_add_expense_type_description_field_value("This is a test expense")
-    print("Entered the Expense Description - will click on the Save button")
+    claim_page.enter_claim_configuration_expense_types_add_expense_type_description_field_value(test_data_expense_type_description)
+    print(f"Entered the Expense Description ({test_data_expense_type_description}) - will click on the Save button")
     claim_page.click_claim_configuration_expense_types_save_button()
     print("Clicked on the Save button - will now click verify that we successfully created the Expense Type")
     expect(claim_page.claim_configuration_expense_types_add_expense_type_successful_message).to_be_visible(timeout=30000)
@@ -310,6 +350,12 @@ def test_ClaimConfigurationEventsAddExpenseType(shared_page):
 
 def test_ClaimAssignClaim(shared_page):
     print("\nStarting test_ClaimAssignClaim")
+
+    test_data_employee_first_name = "FN_ClaimTest"
+    test_data_employee_last_name = "LN_ClaimTest"
+    test_data_employee_name = test_data_employee_first_name + " " + test_data_employee_last_name
+    test_data_claim_remarks = "This is a test claim"
+
     claim_page = ClaimPage(shared_page)
     urls_page = URLsPage(shared_page)
     try:
@@ -327,8 +373,8 @@ def test_ClaimAssignClaim(shared_page):
     expect(claim_page.claim_assign_claim_create_claim_request_header).to_be_visible(timeout=20000)
     print("Verified that we're on the Create Claim Request page - will enter the Employee Name")
     claim_page.click_claim_assign_claim_create_claim_employee_name_field()
-    claim_page.enter_claim_assign_claim_create_claim_employee_name_field_value("FN_ClaimTest LN_ClaimTest")
-    print("Entered the employee name - will now select the Event from the Event dropdown")
+    claim_page.enter_claim_assign_claim_create_claim_employee_name_field_value(test_data_employee_name)
+    print(f"Entered the employee name ({test_data_employee_name}) - will now select the Event from the Event dropdown")
     claim_page.click_claim_assign_claim_create_claim_event_dropdown()
     claim_page.click_claim_assign_claim_create_claim_event_option()
     print("Selected the Event - will now select the Currency from the Currency dropdown")
@@ -336,8 +382,8 @@ def test_ClaimAssignClaim(shared_page):
     claim_page.select_claim_assign_claim_create_claim_currency_option()
     print("Selected the Currency - will now enter the Remarks value")
     claim_page.click_claim_assign_claim_create_claim_remarks_field()
-    claim_page.enter_claim_assign_claim_create_claim_remarks_field_value("This is a test claim")
-    print("Entered the remarks - will now click on the Create button")
+    claim_page.enter_claim_assign_claim_create_claim_remarks_field_value(test_data_claim_remarks)
+    print(f"Entered the remarks ({test_data_claim_remarks}) - will now click on the Create button")
     claim_page.click_claim_assign_claim_create_claim_create_button()
     print("Clicked on the Create button - will verify that the Claim has been assigned")
     expect(claim_page.claim_assign_claim_create_claim_successful_message).to_be_visible(timeout=20000)
@@ -349,6 +395,11 @@ def test_ClaimAssignClaim(shared_page):
 
 def test_ClaimSubmitClaim(shared_page):
     print("\nStarting test_ClaimSubmitClaim")
+
+    test_data_employee_first_name = "FN_ClaimTest"
+    test_data_employee_last_name = "LN_ClaimTest"
+    test_data_employee_name = test_data_employee_first_name + " " + test_data_employee_last_name
+
     claim_page = ClaimPage(shared_page)
     urls_page = URLsPage(shared_page)
     print("Will click on the Claim menu")
@@ -374,8 +425,8 @@ def test_ClaimSubmitClaim(shared_page):
         print("2nd try - Verified that we're on the Employee Claims page - will search for the record we just created")
         print("2nd try - Searching by Employee Name")
         claim_page.click_claim_employee_claims_employee_name_field()
-        claim_page.enter_claim_employee_claims_employee_name_value("FN_ClaimTest LN_ClaimTest")
-        print("2nd try - Entered the employee name for the claim that was just created - will click on the Search button")
+        claim_page.enter_claim_employee_claims_employee_name_value(test_data_employee_name)
+        print(f"2nd try - Entered the employee name ({test_data_employee_name}) for the claim that was just created - will click on the Search button")
         claim_page.click_claim_employee_claims_search_button()
         print("2nd try - Clicked on the Search button - will verify that 1 record was found")
         expect(claim_page.claim_employee_claims_record_found_header).to_be_visible(timeout=30000)
@@ -411,6 +462,9 @@ def test_ClaimSubmitClaim(shared_page):
 
 def test_ClaimConfigurationEventsDeleteExpenseType(shared_page):
     print("\nStarting test_ClaimConfigurationEventsDeleteExpenseType")
+
+    test_data_expense_type_name = "Team Building"
+
     claim_page = ClaimPage(shared_page)
     urls_page = URLsPage(shared_page)
     try:
@@ -431,9 +485,9 @@ def test_ClaimConfigurationEventsDeleteExpenseType(shared_page):
     expect(claim_page.claim_configuration_expense_types_header).to_be_visible(timeout=20000)
     print("Confirmed that we're on the Expense Types page - will now search for the Expense Type that was created")
     claim_page.click_claim_configuration_search_expense_type_expense_type_name_field()
-    claim_page.enter_claim_configuration_search_expense_type_expense_type_name_field_value("Team Building")
+    claim_page.enter_claim_configuration_search_expense_type_expense_type_name_field_value(test_data_expense_type_name)
     try:
-        print("1st try - Entered the Expense type - will now click on the Search button")
+        print(f"1st try - Entered the Expense type ({test_data_expense_type_name}) - will now click on the Search button")
         claim_page.click_claim_configuration_search_expense_type_search_button()
         print("1st try - Clicked on the Search button - will verify that there's a search result")
         expect(claim_page.claim_configuration_search_expense_type_record_found).to_be_visible(timeout=20000)
@@ -455,8 +509,12 @@ def test_ClaimConfigurationEventsDeleteExpenseType(shared_page):
 
 def test_ClaimConfigurationEventsDeleteEvent(shared_page):
     print("\nStarting test_ClaimConfigurationEventsDeleteEvent")
+
+    test_data_event_name = "Misc Convention"
+
     claim_page = ClaimPage(shared_page)
     urls_page = URLsPage(shared_page)
+
     try:
         print("1st try - Will click on the Claim menu")
         claim_page.click_claim_menu()
@@ -475,15 +533,15 @@ def test_ClaimConfigurationEventsDeleteEvent(shared_page):
     expect(claim_page.claim_configuration_events_header).to_be_visible(timeout=20000)
     print("Confirmed that we're on the Events page - will search for the record to be deleted")
     claim_page.click_claim_configuration_search_event_event_name_field()
-    claim_page.enter_claim_configuration_search_event_event_name_field_value("Misc Convention")
+    claim_page.enter_claim_configuration_search_event_event_name_field_value(test_data_event_name)
     try:
-        print("1st try - Entered the Event name - will now click on the Search button")
+        print(f"1st try - Entered the Event name ({test_data_event_name}) - will now click on the Search button")
         claim_page.click_claim_configuration_search_event_search_button()
         print("1st try - Clicked on the Search button - will confirm there's a record returned")
         expect(claim_page.claim_configuration_search_event_record_found).to_be_visible(timeout=20000)
     except:
         time.sleep(5)
-        print("2nd try - Entered the Event name - will now click on the Search button")
+        print(f"2nd try - Entered the Event name ({test_data_event_name}) - will now click on the Search button")
         claim_page.click_claim_configuration_search_event_search_button()
         print("2nd try - Clicked on the Search button - will confirm there's a record returned")
         expect(claim_page.claim_configuration_search_event_record_found).to_be_visible(timeout=20000)
@@ -498,6 +556,11 @@ def test_ClaimConfigurationEventsDeleteEvent(shared_page):
 
 def test_DeleteEmployeeForClaimUseCases(shared_page):
     print("\nStarting test_DeleteEmployeeForClaimUseCases transaction")
+
+    test_data_employee_first_name = "FN_ClaimTest"
+    test_data_employee_last_name = "LN_ClaimTest"
+    test_data_employee_name = test_data_employee_first_name + " " + test_data_employee_last_name
+
     pim_page = PIMPage(shared_page)
     pim_page.click_pim_menu()
     print("Clicked PIM menu option")
@@ -506,12 +569,11 @@ def test_DeleteEmployeeForClaimUseCases(shared_page):
     pim_page.click_pim_employee_list_employee_name_field()
     pim_page.enter_pim_employee_list_employee_name_field_value("FN_ClaimTest LN_ClaimTest")
     print("Entered the Employee Name - will click on it")
-    employee_locator = pim_page.get_pim_employee_list_employee_option_by_name("FN_ClaimTest LN_ClaimTest")
+    employee_locator = pim_page.get_pim_employee_list_employee_option_by_name(test_data_employee_name)
     employee_locator.click()
-    print("Clicked on the Employee Name - will click on the Search button")
+    print(f"Clicked on the Employee Name ({test_data_employee_name}) - will click on the Search button")
     pim_page.click_pim_employee_list_employee_search_button()
     print("Clicked Search button - will verify that a result was returned")
-    #expect(shared_page.get_by_text("(1) Record Found")).to_be_visible(timeout=10000)
     expect(pim_page.pim_employee_list_one_record_found_header).to_be_visible(timeout=25000)
     print("Verified that record was found - will click on the checkbox for the to be deleted record")
     pim_page.click_pim_employee_list_delete_employee_checkbox_field()
