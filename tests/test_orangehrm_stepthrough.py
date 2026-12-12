@@ -189,9 +189,9 @@ def test_RecruitmentPage(shared_page):
     print("Will click on recruitment option on the menu")
     recruitment_page.click_recruitment_menu()
     print("Clicked on recruitment option on the menu - will verify that the Candidates header is visible")
-    expect(recruitment_page.candidates_candidates_header).to_be_visible(timeout=25000)
+    expect(recruitment_page.recruitment_candidates_candidates_header).to_be_visible(timeout=25000)
     print("Verified Candidates heading is visible on the recruitment page - will verify that the Search button is visible")
-    expect(recruitment_page.candidates_search_candidate_search_button).to_be_visible(timeout=25000)
+    expect(recruitment_page.recruitment_candidates_search_candidate_search_button).to_be_visible(timeout=25000)
     print("Verified Search button is visible on the recruitment page")
     print("Ended test_RecruitmentPage transaction")
 
