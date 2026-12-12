@@ -1,5 +1,55 @@
 '''
 12/8/26 - 23 tests
+
+1 - HomePage
+2 - LoginPage
+3 - CheckAdminConfigurationModuleStatus
+4 - CheckLocalizationSetup
+5 - AccessPerformanceSection
+6 - PIMPagePreReqCreateCharlesCarterEmployee
+    test_data_employee_first_name = "Charles"
+    test_data_employee_last_name = "Carter"
+7 - PIMPagePreReqCreatePeterMacAndersonEmployee
+    test_data_employee2_first_name = "Peter"
+    test_data_employee2_middle_name = "Mac"
+    test_data_employee2_last_name = "Anderson"
+8 - PIMPagePreReqCreateSoftwareEngineer
+    test_data_job_title = "Software Engineer"
+9 - PerformanceConfigureKPIsCleanupKPI
+    test_data_kpi_title = "Teamwork_Test"
+10 - PerformanceTrackersPerformanceTrackerCleanup
+    test_data_employee_first_name = "Charles"
+    test_data_employee_last_name = "Carter"
+    test_data_employee_name = test_data_employee_first_name + " " + test_data_employee_last_name
+    test_data_kpi_title = "Teamwork_Test"
+11 - AccessPerformanceConfigureKPIsSubmenu
+12 - PerformanceConfigureKPIsCreateKPI
+    test_data_kpi_title = "Teamwork_Test"
+13 - KPISearchByJobTitle
+14 - AccessPerformanceTrackersSubmenu
+15 - PerformanceTrackersAddPerformanceTracker
+    test_data_kpi_performance_tracker_name = "TrackerTest"
+    test_data_employee_first_name = "Charles"
+    test_data_employee_last_name = "Carter"
+    test_data_employee_name = test_data_employee_first_name + " " + test_data_employee_last_name
+    test_data_employee2_first_name = "Peter"
+    test_data_employee2_middle_name = "Mac"
+    test_data_employee2_last_name = "Anderson"
+    test_data_employee2_name = test_data_employee2_first_name + " " + test_data_employee2_middle_name + " " + test_data_employee2_last_name
+16 - AccessPerformanceManageReviewsSubmenu
+17 - AccessPerformanceMyReviewsSubmenu
+18 - AccessPerformanceEmployeeReviewsSubmenu
+19 - AccessPerformanceMyTrackersSubmenu
+20 - AccessPerformanceEmployeeTrackersSubmenu
+21 - PerformanceTrackersDeletePerformanceTracker
+    test_data_kpi_performance_tracker_name = "TrackerTest"
+    test_data_employee_first_name = "Charles"
+    test_data_employee_last_name = "Carter"
+    test_data_employee_name = test_data_employee_first_name + " " + test_data_employee_last_name
+22 - PerformanceConfigureKPIsDeleteKPI
+    test_data_kpi_title = "Teamwork_Test"
+23 - Logout
+
 Preconditions: 
 Charles Carter - EmployeeId: 3200
 Peter Mac Anderson - EmployeeId: 0007, Job Title: Chief Financial Officer, Job Category: Officials and Managers, Sub Unit: Administration, Location: New York Sales Office
@@ -126,7 +176,7 @@ def test_AccessPerformanceSection(shared_page):
     performance_page = PerformancePage(shared_page)
     print("Will access the Performance section/page")
     performance_page.click_performance_menu()
-    print("Clicked on the Performance menu item")
+    print("Clicked on the Performance menu item - will verify that the Employee Reviews header is displayed")
     expect(shared_page.locator("div").filter(has_text=re.compile(r"^PerformanceManage Reviews$"))).to_be_visible(timeout=30000)
     expect(performance_page.performance_manage_reviews_employee_reviews_header).to_be_visible(timeout=25000)
     print("Verified that the Employee Reviews header was displayed")
@@ -137,9 +187,15 @@ def test_AccessPerformanceSection(shared_page):
 #
 def test_PIMPagePreReqCreateCharlesCarterEmployee(shared_page):
     print("\nStarting test_PIMPagePreReqCreateCharlesCarterEmployee transaction")
+
+    test_data_employee_first_name = "Charles"
+    test_data_employee_last_name = "Carter"
+    test_date_employee_id = "3200"
+
     pim_page = PIMPage(shared_page)
+    print("Will click on the PIM menu option")
     pim_page.click_pim_menu()
-    print("Clicked PIM menu option")
+    print("Clicked on the PIM menu option - will verify that the Employee Information header is displayed")
     expect(pim_page.pim_employee_information_header).to_be_visible(timeout=25000)
     print("Verified Employee Information header - will now click on the Add button")
     pim_page.click_pim_employee_list_add_employee_button()
@@ -147,36 +203,44 @@ def test_PIMPagePreReqCreateCharlesCarterEmployee(shared_page):
     expect(pim_page.pim_add_employee_header).to_be_visible(timeout=25000)
     print("Verified Add Employee header - will enter the First Name")
     pim_page.click_pim_employee_add_employee_first_name_field()
-    pim_page.enter_pim_employee_add_employee_first_name_field_value("Charles")
-    print("Entered the First Name, will now enter the Last Name")
+    pim_page.enter_pim_employee_add_employee_first_name_field_value(test_data_employee_first_name)
+    print(f"Entered the First Name ({test_data_employee_first_name}), will now enter the Last Name")
     pim_page.click_pim_employee_add_employee_last_name_field()
-    pim_page.enter_pim_employee_add_employee_last_name_field_value("Carter")
-    print("Entered the Last Name, will now enter the employee id")
+    pim_page.enter_pim_employee_add_employee_last_name_field_value(test_data_employee_last_name)
+    print(f"Entered the Last Name ({test_data_employee_last_name}), will now enter the employee id")
     pim_page.click_pim_employee_add_employee_id_field()
-    pim_page.enter_pim_employee_add_employee_id_field_value("3200")
+    pim_page.enter_pim_employee_add_employee_id_field_value(test_date_employee_id)
     try:
-        print("Entered the employee id, will click on the Save button")
+        print(f"Entered the employee id ({test_date_employee_id}), will click on the Save button")
         pim_page.click_pim_employee_add_employee_save_button()
+        print("Clicked on the Save button - will verify that the employee was successfully created")
         expect(pim_page.pim_employee_add_employee_successfully_saved_message).to_be_visible(timeout=25000)
-        print("Successfully created the Charles Carter employee")
+        print(f"Successfully created the {test_data_employee_first_name} {test_data_employee_last_name} employee")
     except:
-        print("Was not able to create the Charles Carter employee - most likely it already exists")
+        print(f"Was not able to create the {test_data_employee_first_name} {test_data_employee_last_name} employee - most likely it already exists")
     print("\nEnded test_PIMPagePreReqCreateCharlesCarterEmployee transaction")
 
 def test_PIMPagePreReqCreatePeterMacAndersonEmployee(shared_page):
     print("\nStarting test_PIMPagePreReqCreatePeterMacAndersonEmployee transaction")
+
+    test_data_employee2_first_name = "Peter"
+    test_data_employee2_middle_name = "Mac"
+    test_data_employee2_last_name = "Anderson"
+    test_date_employee2_id = "0007"
+
     pim_page = PIMPage(shared_page)
     urls_page = URLsPage(shared_page)
     try:
-        print("1st attempt - will click on PIM menu")
+        print("1st try - will click on PIM menu")
         pim_page.click_pim_menu()
-        print("1st attempt - Clicked PIM menu option - will verify Employee information header")
+        print("1st try - Clicked PIM menu option - will verify Employee information header")
         expect(pim_page.pim_employee_information_header).to_be_visible(timeout=25000)
+        print("1st try - Verified that the Employee information header was displayed")
     except Exception as e:
         print(f"First attempt failed: {e!r}")
-        print("2nd attempt - will go directly to PIM landing page via URL")
+        print("2nd try - will go directly to PIM landing page via URL")
         urls_page.go_to_pim_employee_information_page()
-        print("2nd attempt - Accessed PIM landing page - will verify Employee information header")
+        print("2nd try - Accessed PIM landing page - will verify Employee information header")
         expect(pim_page.pim_employee_information_header).to_be_visible(timeout=25000)
     print("Verified Employee Information header - will now click on the Add button")
     pim_page.click_pim_employee_list_add_employee_button()
@@ -184,44 +248,48 @@ def test_PIMPagePreReqCreatePeterMacAndersonEmployee(shared_page):
     expect(pim_page.pim_add_employee_header).to_be_visible(timeout=25000)
     print("Verified Add Employee header - will enter the First Name")
     pim_page.click_pim_employee_add_employee_first_name_field()
-    pim_page.enter_pim_employee_add_employee_first_name_field_value("Peter")
-    print("Entered the First Name, will now enter the Middle Name")
-
+    pim_page.enter_pim_employee_add_employee_first_name_field_value(test_data_employee2_first_name)
+    print(f"Entered the First Name ({test_data_employee2_first_name}), will now enter the Middle Name")
     pim_page.click_pim_employee_add_employee_middle_name_field()
-    pim_page.enter_pim_employee_add_employee_middle_name_field_value("Mac")
-    print("Entered the Middle Name, will now enter the Last Name")
+    pim_page.enter_pim_employee_add_employee_middle_name_field_value(test_data_employee2_middle_name)
+    print(f"Entered the Middle Name ({test_data_employee2_middle_name}), will now enter the Last Name")
     pim_page.click_pim_employee_add_employee_last_name_field()
-    pim_page.enter_pim_employee_add_employee_last_name_field_value("Anderson")
-    print("Entered the Last Name, will now enter the employee id")
+    pim_page.enter_pim_employee_add_employee_last_name_field_value(test_data_employee2_last_name)
+    print(f"Entered the Last Name ({test_data_employee2_last_name}), will now enter the employee id")
     pim_page.click_pim_employee_add_employee_id_field()
-    pim_page.enter_pim_employee_add_employee_id_field_value("0007")
+    pim_page.enter_pim_employee_add_employee_id_field_value(test_date_employee2_id)
     try:
-        print("Entered the employee id, will click on the Save button")
+        print(f"Entered the employee id ({test_date_employee2_id}), will click on the Save button")
         pim_page.click_pim_employee_add_employee_save_button()
+        print("Clicked on the Save button - will verify that the employee was successfully added")
         expect(pim_page.pim_employee_add_employee_successfully_saved_message).to_be_visible(timeout=25000)
-        print("Successfully created the Peter Mac Anderson employee")
+        print(f"Successfully created the {test_data_employee2_first_name} {test_data_employee2_middle_name} {test_data_employee2_last_name} employee")
     except:
-        print("Was not able to create the Charles Carter employee - most likely it already exists")
+        print(f"Was not able to create the {test_data_employee2_first_name} {test_data_employee2_middle_name} {test_data_employee2_last_name} employee - most likely it already exists")
     print("\nEnded test_PIMPagePreReqCreatePeterMacAndersonEmployee transaction")
 
 def test_PIMPagePreReqCreateSoftwareEngineer(shared_page):
     print("\nStarting test_PIMPagePreReqCreateSoftwareEngineer transaction")
+
+    test_data_job_title = "Software Engineer"
+
     urls_page = URLsPage(shared_page)
     admin_job_page = AdminJobPage(shared_page)
     try:
         print("Will go to https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveJobTitle")
         urls_page.go_to_admin_add_job_title_page()
+        print("Accessed the Add Job Title page - will verify the Add Job Title header")
         expect(admin_job_page.admin_job_titles_add_job_title_header).to_be_visible(timeout=20000)
-        print("We are on the Add Job Title page - will now enter the job Title")
+        print("We are on the Add Job Title page - will now enter the Job Title")
         admin_job_page.click_admin_job_titles_add_job_title_field()
-        admin_job_page.enter_admin_job_titles_add_job_title_field_value("Software Engineer")
-        print("Entered the CloudOps Engineer title - will click on the Save button")
+        admin_job_page.enter_admin_job_titles_add_job_title_field_value(test_data_job_title)
+        print(f"Entered the {test_data_job_title} title - will click on the Save button")
         admin_job_page.click_admin_job_titles_add_job_title_save_button()
         print("Clicked on the Save button - will verify that the record was saved")
         expect(admin_job_page.admin_job_titles_add_job_title_successfully_saved_message).to_be_visible(timeout=30000)
         print("Verified Software Engineer title is visible on the Job Titles page")
     except:
-        print("Was not able to create the Software Engineer option - most likely it already exists")
+        print(f"Was not able to create the {test_data_job_title} option - most likely it already exists")
     print("Ended test_PIMPagePreReqCreateSoftwareEngineer transaction")
 
 ###############################################################################################################################
@@ -234,6 +302,9 @@ def test_PIMPagePreReqCreateSoftwareEngineer(shared_page):
 
 def test_PerformanceConfigureKPIsCleanupKPI(shared_page):
     print("\nStarting test_PerformanceConfigureKPIsCleanupKPI transaction")
+
+    test_data_kpi_title = "Teamwork_Test"
+
     performance_page = PerformancePage(shared_page)
     print("Will access the Performance section/page")
     performance_page.click_performance_menu()
@@ -241,10 +312,9 @@ def test_PerformanceConfigureKPIsCleanupKPI(shared_page):
     expect(performance_page.performance_manage_reviews_employee_reviews_header).to_be_visible(timeout=20000)
     print("Verified that we're on the Employee Reviews page - will click on the Configure submenu under Performance section/page")
     performance_page.click_performance_configure_submenu()
-    print("Clicked on the Configure submenu item")
-    print("Will click on the KPIs submenu under Configure submenu")
+    print("Clicked on the Configure submenu item - will click on the KPIs submenu under Configure submenu")
     performance_page.click_performance_configure_kpis_submenu()
-    print("Clicked on the KPIs submenu item")
+    print("Clicked on the KPIs submenu item - will verify that we're on the KPI page")
     expect(performance_page.performance_configure_kpis_key_performance_indicators_for_job_title_header).to_be_visible(timeout=25000)
     print("Verified that we're on the KPI page - will select the Job Title to be searched")
     performance_page.click_performance_configure_kpis_job_title_dropdown()
@@ -255,8 +325,8 @@ def test_PerformanceConfigureKPIsCleanupKPI(shared_page):
     try:
         expect(performance_page.performance_configure_kpis_job_title_record_found_header).to_be_visible(timeout=30000)
         print("Verified that a result was returned - will proceed with the deletion")
-        performance_page.click_kpi_trashbin_of_tobedeleted_item("Teamwork_Test")
-        print("Clicked on the trashbin of the to be deleted item - will click on the Confirm button")
+        performance_page.click_kpi_trashbin_of_tobedeleted_item(test_data_kpi_title)
+        print(f"Clicked on the trashbin of the to be deleted item ({test_data_kpi_title}) - will click on the Confirm button")
         performance_page.click_kpi_delete_kpi_confirm_button()
         print("Clicked on the Confirm button on the confirmation window - will verify that a deletion was successful message is returned")
         expect(performance_page.performance_configure_kpis_delete_kpi_successfully_deleted_message).to_be_visible(timeout=30000)
@@ -267,6 +337,12 @@ def test_PerformanceConfigureKPIsCleanupKPI(shared_page):
 
 def test_PerformanceTrackersPerformanceTrackerCleanup(shared_page):
     print("\nStarting test_PerformanceTrackersPerformanceTrackerCleanup transaction")
+
+    test_data_employee_first_name = "Charles"
+    test_data_employee_last_name = "Carter"
+    test_data_employee_name = test_data_employee_first_name + " " + test_data_employee_last_name
+    test_data_kpi_title = "Teamwork_Test"
+
     performance_page = PerformancePage(shared_page)
     print("Will access the Performance section/page")
     performance_page.click_performance_menu()
@@ -274,22 +350,21 @@ def test_PerformanceTrackersPerformanceTrackerCleanup(shared_page):
     expect(performance_page.performance_manage_reviews_employee_reviews_header).to_be_visible(timeout=30000)
     print("Verified that we're on the Employee Reviews page - will click on the Configure submenu under Performance section/page")
     performance_page.click_performance_configure_submenu()
-    print("Clicked on the Configure submenu item")
-    print("Will click on the Trackers submenu under Configure submenu")
+    print("Clicked on the Configure submenu item - will click on the Trackers submenu under Configure submenu")
     performance_page.click_performance_configure_trackers_submenu()
-    print("Clicked on the Trackers submenu item")
+    print("Clicked on the Trackers submenu item - will verify that the Performance Trackers header is displayed")
     expect(performance_page.performance_configure_trackers_performance_header).to_be_visible(timeout=25000)
     print("Verified that the Performance Trackers header was displayed - will search for the record to be deleted")
     performance_page.click_performance_configure_trackers_performance_tracker_employee_name_field()
-    performance_page.enter_performance_configure_trackers_performance_tracker_employee_name_field_value("Charles Carter")
-    print("Entered the employee name associated with the tracker to be deleted - will click on the Search button")
+    performance_page.enter_performance_configure_trackers_performance_tracker_employee_name_field_value(test_data_employee_name)
+    print(f"Entered the employee name ({test_data_employee_name}) associated with the tracker to be deleted - will click on the Search button")
     performance_page.click_performance_configure_trackers_performance_tracker_search_button()
     print("Clicked on the Search button - will verify that a record was returned")
     try:
         expect(performance_page.performance_configure_trackers_performance_tracker_record_found_header).to_be_visible(timeout=20000)
         print("Confirmed that a record was returned - will proceed with the deletion of the tracker")
-        performance_page.click_performance_tracker_trashbin_of_tobedeleted_item("TrackerTest")
-        print("Entered the tracker name - will click on the delete tracker confirmation button")
+        performance_page.click_performance_tracker_trashbin_of_tobedeleted_item(test_data_kpi_title)
+        print(f"Entered the tracker name ({test_data_kpi_title}) - will click on the delete tracker confirmation button")
         performance_page.click_performance_tracker_delete_tracker_confirm_button()
         print("Clicked on the Delete Tracker confirmation button - will verify that a successfully deleted message is displayed")
         expect(performance_page.performance_configure_trackers_delete_performance_tracker_successfully_deleted_message).to_be_visible(timeout=20000)
@@ -304,6 +379,7 @@ def test_PerformanceTrackersPerformanceTrackerCleanup(shared_page):
 
 def test_AccessPerformanceConfigureKPIsSubmenu(shared_page):
     print("\nStarting test_AccessPerformanceConfigureKPIsSubmenu transaction")
+
     performance_page = PerformancePage(shared_page)
     print("Will access the Performance section/page")
     performance_page.click_performance_menu()
@@ -311,16 +387,18 @@ def test_AccessPerformanceConfigureKPIsSubmenu(shared_page):
     expect(performance_page.performance_manage_reviews_employee_reviews_header).to_be_visible(timeout=30000)
     print("Verified that we're on the Employee Reviews page - will click on the Configure submenu under Performance section/page")
     performance_page.click_performance_configure_submenu()
-    print("Clicked on the Configure submenu item")
-    print("Will click on the KPIs submenu under Configure submenu")
+    print("Clicked on the Configure submenu item - will click on the KPIs submenu under Configure submenu")
     performance_page.click_performance_configure_kpis_submenu()
-    print("Clicked on the KPIs submenu item")
-    expect(shared_page.get_by_role("heading", name="Key Performance Indicators")).to_be_visible(timeout=30000)
+    print("Clicked on the KPIs submenu item - will verify that the Key Performance Indicators header is displayed")
+    expect(performance_page.performance_configure_kpis_key_performance_indicators_header).to_be_visible(timeout=30000)
     print("Verified that the Key Performance Indicators header was displayed")
     print("\nEnded test_AccessPerformanceConfigureKPIsSubmenu transaction")
 
 def test_PerformanceConfigureKPIsCreateKPI(shared_page):
     print("\nStarting test_PerformanceConfigureKPIsCreateKPI transaction")
+    
+    test_data_kpi_title = "Teamwork_Test"
+    
     performance_page = PerformancePage(shared_page)
     print("Will access the Performance section/page")
     performance_page.click_performance_menu()
@@ -328,10 +406,9 @@ def test_PerformanceConfigureKPIsCreateKPI(shared_page):
     expect(performance_page.performance_manage_reviews_employee_reviews_header).to_be_visible(timeout=30000)
     print("Verified that we're on the Employee Reviews page - will click on the Configure submenu under Performance section/page")
     performance_page.click_performance_configure_submenu()
-    print("Clicked on the Configure submenu item")
-    print("Will click on the KPIs submenu under Configure submenu")
+    print("Clicked on the Configure submenu item - will click on the KPIs submenu under Configure submenu")
     performance_page.click_performance_configure_kpis_submenu()
-    print("Clicked on the KPIs submenu item")
+    print("Clicked on the KPIs submenu item - will verify that we're on the KPI page")
     expect(performance_page.performance_configure_kpis_key_performance_indicators_for_job_title_header).to_be_visible(timeout=25000)
     print("Verified that we're on the KPI page - will click on the Add button")
     performance_page.click_performance_configure_kpis_add_button()
@@ -339,8 +416,8 @@ def test_PerformanceConfigureKPIsCreateKPI(shared_page):
     expect(performance_page.performance_configure_kpis_add_kpi_header).to_be_visible(timeout=30000)
     print("Verified that we're on the Add KPI page - will enter the KPI Name")
     performance_page.click_performance_configure_kpis_add_kpi_name_field()
-    performance_page.enter_performance_configure_kpis_add_kpi_name_field_value("Teamwork_Test")
-    print("Entered the KPI name - will now select the Job Title")
+    performance_page.enter_performance_configure_kpis_add_kpi_name_field_value(test_data_kpi_title)
+    print(f"Entered the KPI name ({test_data_kpi_title}) - will now select the Job Title")
     performance_page.click_performance_configure_kpis_add_kpi_job_title_dropdown()
     performance_page.select_performance_configure_kpis_add_kpi_job_title_value()
     print("Selected the Job Title - will now click on the Save button")
@@ -364,26 +441,21 @@ def test_KPISearchByJobTitle(shared_page):
         urls_page.go_to_performance_page()
         print("2nd try - Accessed Performance section/page via URL - will verify that we're on the Employee Reviews (default) page")
         expect(performance_page.performance_manage_reviews_employee_reviews_header).to_be_visible(timeout=30000)
-        
     print("Verified that we're on the Employee Reviews page - will click on the Configure submenu under Performance section/page")
     performance_page.click_performance_configure_submenu()
-    print("Clicked on the Configure submenu item")
-    print("Will click on the KPIs submenu under Configure submenu")
+    print("Clicked on the Configure submenu item - will click on the KPIs submenu under Configure submenu")
     performance_page.click_performance_configure_kpis_submenu()
-    print("Clicked on the KPIs submenu item")
-    print("Will click on the Job Title dropdown")
+    print("Clicked on the KPIs submenu item - will click on the Job Title dropdown")
     performance_page.click_performance_configure_kpis_job_title_dropdown()
-    print("Clicked on the Job Title dropdown")
-    print("Will select Software Engineer option from the Job Title dropdown")
+    print("Clicked on the Job Title dropdown - will select Software Engineer option from the Job Title dropdown")
     performance_page.click_performance_configure_kpis_job_title_software_engineer_option()
-    print("Selected QA Lead option from the Job Title dropdown")
-    print("Will click on the Search button")
+    print("Selected QA Lead option from the Job Title dropdown - will click on the Search button")
     performance_page.click_performance_configure_kpis_job_title_search_button()
-    print("Clicked on the Search button")
-    expect(shared_page.locator("span", has_text=re.compile(r"Records? Found"))).to_be_visible(timeout=30000)
-    print("Verified that Record(s) Found was displayed after searching by Job Title Software Engineer")
-    expect(shared_page.get_by_text("Software Engineer").nth(1)).to_be_visible(timeout=30000)
-    print("Verified that QA Lead was displayed after searching by Job Title QA Lead")
+    print("Clicked on the Search button - will verify that the Records were found")
+    expect(performance_page.performance_configure_kpis_job_title_record_found_header).to_be_visible(timeout=30000)
+    print("Verified that Record(s) Found was displayed - will verify that Software Engineer is one of results returned")
+    expect(performance_page.performance_configure_kpis_job_title_software_engineer_result).to_be_visible(timeout=30000)
+    print("Verified that Software Engineer was displayed")
     print("\nEnded test_KPISearchByJobTitle transaction")
 
 def test_AccessPerformanceTrackersSubmenu(shared_page):
@@ -395,16 +467,25 @@ def test_AccessPerformanceTrackersSubmenu(shared_page):
     expect(performance_page.performance_manage_reviews_employee_reviews_header).to_be_visible(timeout=30000)
     print("Verified that we're on the Employee Reviews page - will click on the Configure submenu under Performance section/page")
     performance_page.click_performance_configure_submenu()
-    print("Clicked on the Configure submenu item")
-    print("Will click on the Trackers submenu under Configure submenu")
+    print("Clicked on the Configure submenu item - will click on the Trackers submenu under Configure submenu")
     performance_page.click_performance_configure_trackers_submenu()
-    print("Clicked on the Trackers submenu item")
+    print("Clicked on the Trackers submenu item - will verify that the Performance Trackers header is displayed")
     expect(performance_page.performance_configure_trackers_performance_header).to_be_visible(timeout=30000)
     print("Verified that the Performance Trackers header was displayed")
     print("\nEnded test_AccessPerformanceTrackersSubmenu transaction")
 
 def test_PerformanceTrackersAddPerformanceTracker(shared_page):
     print("\nStarting test_PerformanceTrackersAddPerformanceTracker transaction")
+
+    test_data_kpi_performance_tracker_name = "TrackerTest"
+    test_data_employee_first_name = "Charles"
+    test_data_employee_last_name = "Carter"
+    test_data_employee_name = test_data_employee_first_name + " " + test_data_employee_last_name
+    test_data_employee2_first_name = "Peter"
+    test_data_employee2_middle_name = "Mac"
+    test_data_employee2_last_name = "Anderson"
+    test_data_employee2_name = test_data_employee2_first_name + " " + test_data_employee2_middle_name + " " + test_data_employee2_last_name
+    
     performance_page = PerformancePage(shared_page)
     print("Will access the Performance section/page")
     performance_page.click_performance_menu()
@@ -412,10 +493,9 @@ def test_PerformanceTrackersAddPerformanceTracker(shared_page):
     expect(performance_page.performance_manage_reviews_employee_reviews_header).to_be_visible(timeout=30000)
     print("Verified that we're on the Employee Reviews page - will click on the Configure submenu under Performance section/page")
     performance_page.click_performance_configure_submenu()
-    print("Clicked on the Configure submenu item")
-    print("Will click on the Trackers submenu under Configure submenu")
+    print("Clicked on the Configure submenu item - will click on the Trackers submenu under Configure submenu")
     performance_page.click_performance_configure_trackers_submenu()
-    print("Clicked on the Trackers submenu item")
+    print("Clicked on the Trackers submenu item - will verify that the Performance Trackers header is displayed")
     expect(performance_page.performance_configure_trackers_performance_header).to_be_visible(timeout=30000)
     print("Verified that the Performance Trackers header was displayed - will click on the Add button")
     performance_page.click_performance_configure_trackers_performance_tracker_add_button()
@@ -423,13 +503,13 @@ def test_PerformanceTrackersAddPerformanceTracker(shared_page):
     expect(performance_page.performance_configure_trackers_add_performance_tracker_header).to_be_visible(timeout=30000)
     print("Verified that we're on the Add Performance Tracker page - will now emter the Name")
     performance_page.click_performance_configure_trackers_add_performance_tracker_name_field()
-    performance_page.enter_performance_configure_trackers_add_performance_tracker_name_value("TrackerTest")
-    print("Entered the Performance Tracker name - will now select the Employee")
+    performance_page.enter_performance_configure_trackers_add_performance_tracker_name_value(test_data_kpi_performance_tracker_name)
+    print(f"Entered the Performance Tracker name ({test_data_kpi_performance_tracker_name}) - will now select the Employee")
     performance_page.click_performance_configure_trackers_add_performance_tracker_employee_name_field()
-    performance_page.select_performance_configure_trackers_add_performance_tracker_employee_name_field_value("Charles Carter")
+    performance_page.select_performance_configure_trackers_add_performance_tracker_employee_name_field_value(test_data_employee_name)
     print("Selected the Employee Name - will now select the Reviewer(s)")
     performance_page.click_performance_configure_trackers_add_performance_tracker_reviewers_field()
-    performance_page.select_performance_configure_trackers_add_performance_tracker_reviewers_field_value("Peter Mac Anderson")
+    performance_page.select_performance_configure_trackers_add_performance_tracker_reviewers_field_value(test_data_employee2_name)
     print("Selected the reviewer(s) - will now click on the Save button")
     performance_page.click_performance_configure_trackers_add_performance_tracker_save_button()
     print("Clicked on the Save button - will confirm that the record was successfully saved")
@@ -441,9 +521,9 @@ def test_AccessPerformanceManageReviewsSubmenu(shared_page):
     performance_page = PerformancePage(shared_page)
     urls_page = URLsPage(shared_page)
     try:
-        print("First try - Will access the Performance section/page")
+        print("1st try - Will access the Performance section/page")
         performance_page.click_performance_menu()
-        print("First try - Clicked on the Performance menu item - will verify that we're on the Employee Reviews (default) page")
+        print("1st try - Clicked on the Performance menu item - will verify that we're on the Employee Reviews (default) page")
         expect(performance_page.performance_manage_reviews_employee_reviews_header).to_be_visible(timeout=30000)
     except:
         print("2nd try - Will access the Performance section/page via URL")
@@ -452,9 +532,9 @@ def test_AccessPerformanceManageReviewsSubmenu(shared_page):
         expect(performance_page.performance_manage_reviews_employee_reviews_header).to_be_visible(timeout=30000)
     print("Verified that we're on the Employee Reviews page - will click on the Manage Reviews submenu under Performance section/page")
     performance_page.click_performance_manage_reviews_submenu()
-    print("Clicked on the Manage Reviews submenu item")
+    print("Clicked on the Manage Reviews submenu item - will click on the Manage Reviews submenu")
     performance_page.click_performance_manage_reviews_manage_reviews_submenu()
-    print("Clicked on the Manage Reviews submenu item under Manage Reviews")
+    print("Clicked on the Manage Reviews submenu item under Manage Reviews - will verify that the Manage Performance Reviews header is displayed")
     expect(performance_page.performance_manage_reviews_manage_reviews_header).to_be_visible(timeout=25000)
     print("Verified that the Manage Performance Reviews header was displayed")
     print("\nEnded test_AccessPerformanceManageReviewsSubmenu transaction")
@@ -468,10 +548,9 @@ def test_AccessPerformanceMyReviewsSubmenu(shared_page):
     expect(performance_page.performance_manage_reviews_employee_reviews_header).to_be_visible(timeout=30000)
     print("Verified that we're on the Employee Reviews page - will click on the Manage Reviews submenu under Performance section/page")
     performance_page.click_performance_manage_reviews_submenu()
-    print("Clicked on the Manage Reviews submenu item")
-    print("Will click on the My Reviews submenu under Performance section/page")
+    print("Clicked on the Manage Reviews submenu item - will click on the My Reviews submenu under Performance section/page")
     performance_page.click_performance_manage_reviews_myreviews_submenu()
-    print("Clicked on the My Reviews submenu item")
+    print("Clicked on the My Reviews submenu item - will verify that the My Reviews header is displayed")
     expect(performance_page.performance_manage_reviews_my_reviews_header).to_be_visible(timeout=25000)
     print("Verified that the My Reviews header was displayed")
     print("\nEnded test_AccessPerformanceMyReviewsSubmenu transaction")
@@ -485,9 +564,9 @@ def test_AccessPerformanceEmployeeReviewsSubmenu(shared_page):
     expect(performance_page.performance_manage_reviews_employee_reviews_header).to_be_visible(timeout=30000)
     print("Verified that we're on the Employee Reviews page - will click on the Manage Reviews submenu under Performance section/page")
     performance_page.click_performance_manage_reviews_submenu()
-    print("Will click on the Employee Reviews submenu under Performance section/page")
+    print("Clicked on the Manage Reviews menu item - will click on the Employee Reviews submenu under Performance section/page")
     performance_page.click_performance_manage_reviews_employee_reviews_submenu()
-    print("Clicked on the Employee Reviews submenu item")
+    print("Clicked on the Employee Reviews submenu item - will verify that the Employee Performance Reviews header is displayed")
     expect(performance_page.performance_manage_reviews_employee_reviews_header).to_be_visible(timeout=25000)
     print("Verified that the Employee Performance Reviews header was displayed")
     print("\nEnded test_AccessPerformanceEmployeeReviewsSubmenu transaction")
@@ -501,7 +580,7 @@ def test_AccessPerformanceMyTrackersSubmenu(shared_page):
     expect(performance_page.performance_manage_reviews_employee_reviews_header).to_be_visible(timeout=30000)
     print("Verified that we're on the Employee Reviews page - will click on the My Trackers submenu under Performance section/page")
     performance_page.click_performance_my_trackers_submenu()
-    print("Clicked on the My Trackers submenu item")
+    print("Clicked on the My Trackers submenu item - will verify that the My Trackers header is displayed")
     expect(performance_page.performance_my_trackers_my_performance_trackers_header).to_be_visible(timeout=30000)
     print("Verified that the My Trackers header was displayed")
     print("\nEnded test_AccessPerformanceMyTrackersSubmenu transaction")
@@ -515,16 +594,21 @@ def test_AccessPerformanceEmployeeTrackersSubmenu(shared_page):
     expect(performance_page.performance_manage_reviews_employee_reviews_header).to_be_visible(timeout=20000)
     print("Verified that we're on the Employee Reviews page - will click on the Employee Trackers submenu under Performance section/page")
     performance_page.click_performance_employee_trackers_submenu()
-    print("Clicked on the Employee Trackers submenu item")
-    shared_page.get_by_role("link", name="Employee Trackers").click()
-    shared_page.wait_for_url("**/performance/viewEmployeePerformanceTrackerList", timeout=30000)
-    shared_page.wait_for_selector("div.orangehrm-paper-container", timeout=30000)
-    expect(shared_page.get_by_role("heading", name="Employee Performance Trackers")).to_be_visible(timeout=30000)
+    print("Clicked on the Employee Trackers submenu item - will click on the Employee Trackers link")
+    performance_page.click_performance_configure_trackers_employee_trackers_link()
+    print("Clicked on the Employee Trackers links - will verify that the Employee Performance Trackers header is displayed")
+    expect(performance_page.performance_configure_trackers_performance_employee_performance_trackers_header).to_be_visible(timeout=25000)
     print("Verified that the Employee Trackers header was displayed")
     print("\nEnded test_AccessPerformanceEmployeeTrackersSubmenu transaction")
 
 def test_PerformanceTrackersDeletePerformanceTracker(shared_page):
     print("\nStarting test_PerformanceTrackersDeletePerformanceTracker transaction")
+
+    test_data_kpi_performance_tracker_name = "TrackerTest"
+    test_data_employee_first_name = "Charles"
+    test_data_employee_last_name = "Carter"
+    test_data_employee_name = test_data_employee_first_name + " " + test_data_employee_last_name
+        
     performance_page = PerformancePage(shared_page)
     print("Will access the Performance section/page")
     performance_page.click_performance_menu()
@@ -532,21 +616,20 @@ def test_PerformanceTrackersDeletePerformanceTracker(shared_page):
     expect(performance_page.performance_manage_reviews_employee_reviews_header).to_be_visible(timeout=30000)
     print("Verified that we're on the Employee Reviews page - will click on the Configure submenu under Performance section/page")
     performance_page.click_performance_configure_submenu()
-    print("Clicked on the Configure submenu item")
-    print("Will click on the Trackers submenu under Configure submenu")
+    print("Clicked on the Configure submenu item - will click on the Trackers submenu under Configure submenu")
     performance_page.click_performance_configure_trackers_submenu()
-    print("Clicked on the Trackers submenu item")
+    print("Clicked on the Trackers submenu item - will verify that the Performance Trackers header is displayed")
     expect(performance_page.performance_configure_trackers_performance_header).to_be_visible(timeout=30000)
     print("Verified that the Performance Trackers header was displayed - will search for the record to be deleted")
     performance_page.click_performance_configure_trackers_performance_tracker_employee_name_field()
-    performance_page.enter_performance_configure_trackers_performance_tracker_employee_name_field_value("Charles Carter")
-    print("Entered the employee name associated with the tracker to be deleted - will click on the Search button")
+    performance_page.enter_performance_configure_trackers_performance_tracker_employee_name_field_value(test_data_employee_name)
+    print(f"Entered the employee name ({test_data_employee_name}) associated with the tracker to be deleted - will click on the Search button")
     performance_page.click_performance_configure_trackers_performance_tracker_search_button()
     print("Clicked on the Search button - will verify that a record was returned")
     expect(performance_page.performance_configure_trackers_performance_tracker_record_found_header).to_be_visible(timeout=20000)
     print("Confirmed that a record was returned - will proceed with the deletion of the tracker")
-    performance_page.click_performance_tracker_trashbin_of_tobedeleted_item("TrackerTest")
-    print("Entered the tracker name - will click on the delete tracker confirmation button")
+    performance_page.click_performance_tracker_trashbin_of_tobedeleted_item(test_data_kpi_performance_tracker_name)
+    print(f"Entered the tracker name ({test_data_kpi_performance_tracker_name}) - will click on the delete tracker confirmation button")
     performance_page.click_performance_tracker_delete_tracker_confirm_button()
     print("Clicked on the Delete Tracker confirmation button - will verify that a successfully deleted message is displayed")
     expect(performance_page.performance_configure_trackers_delete_performance_tracker_successfully_deleted_message).to_be_visible(timeout=20000)
@@ -555,6 +638,9 @@ def test_PerformanceTrackersDeletePerformanceTracker(shared_page):
 
 def test_PerformanceConfigureKPIsDeleteKPI(shared_page):
     print("\nStarting test_PerformanceConfigureKPIsDeleteKPI transaction")
+
+    test_data_kpi_title = "Teamwork_Test"
+
     performance_page = PerformancePage(shared_page)
     print("Will access the Performance section/page")
     performance_page.click_performance_menu()
@@ -562,10 +648,9 @@ def test_PerformanceConfigureKPIsDeleteKPI(shared_page):
     expect(performance_page.performance_manage_reviews_employee_reviews_header).to_be_visible(timeout=30000)
     print("Verified that we're on the Employee Reviews page - will click on the Configure submenu under Performance section/page")
     performance_page.click_performance_configure_submenu()
-    print("Clicked on the Configure submenu item")
-    print("Will click on the KPIs submenu under Configure submenu")
+    print("Clicked on the Configure submenu item - will click on the KPIs submenu under Configure submenu")
     performance_page.click_performance_configure_kpis_submenu()
-    print("Clicked on the KPIs submenu item")
+    print("Clicked on the KPIs submenu item - will verify that we're on the KPI page")
     expect(performance_page.performance_configure_kpis_key_performance_indicators_for_job_title_header).to_be_visible(timeout=25000)
     print("Verified that we're on the KPI page - will select the Job Title to be searched")
     performance_page.click_performance_configure_kpis_job_title_dropdown()
@@ -575,8 +660,8 @@ def test_PerformanceConfigureKPIsDeleteKPI(shared_page):
     print("Clicked on the Search button - will confirm that there's a result returned")
     expect(performance_page.performance_configure_kpis_job_title_record_found_header).to_be_visible(timeout=30000)
     print("Verified that a result was returned - will proceed with the deletion")
-    performance_page.click_kpi_trashbin_of_tobedeleted_item("Teamwork_Test")
-    print("Clicked on the trashbin of the to be deleted item - will click on the Confirm button")
+    performance_page.click_kpi_trashbin_of_tobedeleted_item(test_data_kpi_title)
+    print(f"Clicked on the trashbin of {test_data_kpi_title} - will click on the Confirm button")
     performance_page.click_kpi_delete_kpi_confirm_button()
     print("Clicked on the Confirm button on the confirmation window - will verify that a deletion was successful message is returned")
     expect(performance_page.performance_configure_kpis_delete_kpi_successfully_deleted_message).to_be_visible(timeout=30000)
