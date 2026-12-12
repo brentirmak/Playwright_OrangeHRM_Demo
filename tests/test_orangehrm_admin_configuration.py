@@ -1,5 +1,25 @@
 '''
-(12/8) - 16 Tests
+(12/12) - 16 Tests
+
+1 - HomePage
+2 - LoginPage
+3 - CheckAdminConfigurationModuleStatus
+4 - CheckLocalizationSetup
+5 - AdminConfigurationEmailSubscriptionsRecipientsCleanup
+6 - AdminConfigurationEmailConfiguration
+7 - AdminConfigurationEmailSubscriptions
+8 - AdminConfigurationEmailSubscriptionsAddRecipients
+    test_data_subscriber_name = "TestUserTest"
+    test_data_subscriber_email = "test@test.com"
+9 - AdminConfigurationEmailSubscriptionsDeleteRecipients
+10 - AdminConfigurationLocalization
+11 - AdminConfigurationLanguagePackages
+12 - AdminConfigurationModules
+13 - AdminConfigurationSocialMediaAuthentication
+14 - AdminConfigurationRegisterOAuthClient
+15 - AdminConfigurationLDAPConfiguration
+16 - Logout
+
 '''
 from playwright.sync_api import Page, expect
 
@@ -116,13 +136,13 @@ def test_AdminConfigurationEmailSubscriptionsRecipientsCleanup(shared_page):
     admin_configuration_page = AdminConfigurationPage(shared_page)
     print("Will click on admin option on the menu")
     admin_configuration_page.click_admin_menu()
-    print("Clicked on admin option on the menu")
+    print("Clicked on admin option on the menu - will click on the configuration submenu")
     admin_configuration_page.click_configuration_submenu()
-    print("Clicked on configuration submenu")
+    print("Clicked on configuration submenu - will click on the Email Subscription submenu")
     admin_configuration_page.click_email_subscription_submenu()
-    print("Clicked on email subscription submenu")
+    print("Clicked on email subscription submenu - will verify that the Email Subscriptions header is visible")
     expect(admin_configuration_page.admin_configuration_email_subscriptions_header).to_be_visible(timeout=25000)
-    print("Will click on the Leave Applications icon")
+    print("Verified that the Email Subscriptions header is visible - will click on the Leave Applications icon")
     admin_configuration_page.click_admin_configuration_email_subscriptions_leave_applications_subscriber_icon()
     print("Clicked on the Leave Applications icon - will verify that we're on the Subscribers: Leave Applications page")
     expect(admin_configuration_page.admin_configuration_email_subscriptions_leave_applications_header).to_be_visible(timeout=25000)
@@ -149,7 +169,7 @@ def test_AdminConfigurationEmailConfiguration(shared_page):
     urls_page = URLsPage(shared_page)
     print("Will click on admin option on the menu")
     admin_configuration_page.click_admin_menu()
-    print("Clicked on admin option on the menu")
+    print("Clicked on admin option on the menu - will verify that the System Users label is visible")
     expect(admin_configuration_page.admin_default_user_management_system_users_label).to_be_visible(timeout=25000)
     try:
         print("First try - will click on the Configuration submenu")
@@ -172,27 +192,31 @@ def test_AdminConfigurationEmailSubscriptions(shared_page):
     admin_configuration_page = AdminConfigurationPage(shared_page)
     print("Will click on admin option on the menu")
     admin_configuration_page.click_admin_menu()
-    print("Clicked on admin option on the menu")
+    print("Clicked on admin option on the menu  - will click on the Configuration submenu")
     admin_configuration_page.click_configuration_submenu()
-    print("Clicked on configuration submenu")
+    print("Clicked on configuration submenu - will click on the Email Subscription submenu")
     admin_configuration_page.click_email_subscription_submenu()
-    print("Clicked on email subscription submenu")
+    print("Clicked on email subscription submenu - will verify that the Email Subscriptions header is visible")
     expect(admin_configuration_page.admin_configuration_email_subscriptions_header).to_be_visible(timeout=25000)
     print("Verified Email Subscriptions heading is visible on the admin page")
     print("Ended test_AdminConfigurationEmailSubscriptions transaction")
 
 def test_AdminConfigurationEmailSubscriptionsAddRecipients(shared_page):
     print("\nStarting test_AdminConfigurationEmailSubscriptionsAddRecipients transaction")
+
+    test_data_subscriber_name = "TestUserTest"
+    test_data_subscriber_email = "test@test.com"
+
     admin_configuration_page = AdminConfigurationPage(shared_page)
     print("Will click on admin option on the menu")
     admin_configuration_page.click_admin_menu()
-    print("Clicked on admin option on the menu")
+    print("Clicked on admin option on the menu - will click on the Configuration submenu")
     admin_configuration_page.click_configuration_submenu()
-    print("Clicked on configuration submenu")
+    print("Clicked on configuration submenu - will click on the Email Subsciption submenu")
     admin_configuration_page.click_email_subscription_submenu()
-    print("Clicked on email subscription submenu")
+    print("Clicked on email subscription submenu - will verify that the Email Subscriptions header is displayed")
     expect(admin_configuration_page.admin_configuration_email_subscriptions_header).to_be_visible(timeout=25000)
-    print("Will click on the Leave Applications icon")
+    print("Verified that the Email Subscriptions header is displayed - will click on the Leave Applications icon")
     admin_configuration_page.click_admin_configuration_email_subscriptions_leave_applications_subscriber_icon()
     print("Clicked on the Leave Applications icon - will verify that we're on the Subscribers: Leave Applications page")
     expect(admin_configuration_page.admin_configuration_email_subscriptions_leave_applications_header).to_be_visible(timeout=25000)
@@ -203,12 +227,12 @@ def test_AdminConfigurationEmailSubscriptionsAddRecipients(shared_page):
     print("Verified that we're on the Add Subscriber window/popup - will click on the Name field")
     admin_configuration_page.click_admin_configuration_email_subscriptions_add_subscriber_name_field()
     print("Clicked on the Name field - will enter the Name value")
-    admin_configuration_page.enter_admin_configuration_email_subscriptions_add_subscriber_name_field_value("TestUserTest")
-    print("Entered the Name value - will click on the Email field")
+    admin_configuration_page.enter_admin_configuration_email_subscriptions_add_subscriber_name_field_value(test_data_subscriber_name)
+    print(f"Entered the Name value ({test_data_subscriber_name}) - will click on the Email field")
     admin_configuration_page.click_admin_configuration_email_subscriptions_add_subscriber_email_field()
     print("Clicked on the Email field - will enter the Email value")
-    admin_configuration_page.enter_admin_configuration_email_subscriptions_add_subscriber_email_field_value("test@test.com")
-    print("Entered the Email value - will click on the Save button")
+    admin_configuration_page.enter_admin_configuration_email_subscriptions_add_subscriber_email_field_value(test_data_subscriber_email)
+    print(f"Entered the Email value ({test_data_subscriber_email}) - will click on the Save button")
     admin_configuration_page.click_admin_configuration_email_subscriptions_add_subscriber_save_button()
     print("Clicked on the Save button - will verify that the successfully saved toast message is displayed")
     expect(admin_configuration_page.admin_configuration_email_subscriptions_add_subscriber_successfully_saved_message).to_be_visible(timeout=25000)
@@ -220,13 +244,13 @@ def test_AdminConfigurationEmailSubscriptionsDeleteRecipients(shared_page):
     admin_configuration_page = AdminConfigurationPage(shared_page)
     print("Will click on admin option on the menu")
     admin_configuration_page.click_admin_menu()
-    print("Clicked on admin option on the menu")
+    print("Clicked on admin option on the menu - will click on the Configuration submenu")
     admin_configuration_page.click_configuration_submenu()
-    print("Clicked on configuration submenu")
+    print("Clicked on configuration submenu - will click on the Email Subscription submenu")
     admin_configuration_page.click_email_subscription_submenu()
-    print("Clicked on email subscription submenu")
+    print("Clicked on email subscription submenu - will verify that the Email Subscriptions header is visible")
     expect(admin_configuration_page.admin_configuration_email_subscriptions_header).to_be_visible(timeout=25000)
-    print("Will click on the Leave Applications icon")
+    print("Verified that the Email Subscriptions header is visible - will click on the Leave Applications icon")
     admin_configuration_page.click_admin_configuration_email_subscriptions_leave_applications_subscriber_icon()
     print("Clicked on the Leave Applications icon - will verify that we're on the Subscribers: Leave Applications page")
     expect(admin_configuration_page.admin_configuration_email_subscriptions_leave_applications_header).to_be_visible(timeout=25000)
@@ -246,10 +270,12 @@ def test_AdminConfigurationLocalization(shared_page):
     print("\nStarting test_AdminConfigurationLocalization transaction")
     admin_configuration_page = AdminConfigurationPage(shared_page)
     print("Will click on admin option on the menu")
+    admin_configuration_page.click_admin_menu()
+    print("Clicked on admin option on the menu - will click on the Configuration submenu")
     admin_configuration_page.click_configuration_submenu()
-    print("Clicked on configuration submenu")
+    print("Clicked on configuration submenu - will click on the Localization submenu")
     admin_configuration_page.click_localization_submenu()
-    print("Clicked on localization submenu")
+    print("Clicked on localization submenu - will verify that the Localization header is visible")
     expect(admin_configuration_page.admin_configuration_localization_localization_header).to_be_visible(timeout=25000)
     print("Verified Localization heading is visible on the admin page")
     print("Ended test_AdminConfigurationLocalization transaction")
@@ -258,10 +284,12 @@ def test_AdminConfigurationLanguagePackages(shared_page):
     print("\nStarting test_AdminConfigurationLanguagePackages transaction")
     admin_configuration_page = AdminConfigurationPage(shared_page)
     print("Will click on admin option on the menu")
+    admin_configuration_page.click_admin_menu()
+    print("Clicked on admin option on the menu - will click on the Configuration submenu")
     admin_configuration_page.click_configuration_submenu()
-    print("Clicked on configuration submenu")
+    print("Clicked on configuration submenu - will click on the Language Packages submenu")
     admin_configuration_page.click_language_packages_submenu()
-    print("Clicked on language packages submenu")
+    print("Clicked on language packages submenu - will verify that the Language Packages header is visible")
     expect(admin_configuration_page.admin_configuration_language_packages_header).to_be_visible(timeout=25000)
     print("Verified Language Packages heading is visible on the admin page")
     print("Ended test_AdminConfigurationLanguagePackages transaction")
@@ -269,10 +297,13 @@ def test_AdminConfigurationLanguagePackages(shared_page):
 def test_AdminConfigurationModules(shared_page):
     print("\nStarting test_AdminConfigurationModules transaction")
     admin_configuration_page = AdminConfigurationPage(shared_page)
+    print("Will click on admin option on the menu")
+    admin_configuration_page.click_admin_menu()
+    print("Clicked on admin option on the menu - will click on the Configuration submenu")
     admin_configuration_page.click_configuration_submenu()
-    print("Clicked on configuration submenu")
+    print("Clicked on configuration submenu - will click on the Modules submenu")
     admin_configuration_page.click_modules_submenu()
-    print("Clicked on modules submenu")
+    print("Clicked on Modules submenu - will verify that the Module Configuration header is visible")
     expect(admin_configuration_page.admin_configuration_module_configuration_header).to_be_visible(timeout=25000)
     print("Verified Modules heading is visible on the admin page")
     print("Ended test_AdminConfigurationModules transaction")
@@ -280,10 +311,13 @@ def test_AdminConfigurationModules(shared_page):
 def test_AdminConfigurationSocialMediaAuthentication(shared_page):
     print("\nStarting test_AdminConfigurationSocialMediaAuthentication transaction")
     admin_configuration_page = AdminConfigurationPage(shared_page)
+    print("Will click on admin option on the menu")
+    admin_configuration_page.click_admin_menu()
+    print("Clicked on admin option on the menu - will click on the Configuration submenu")
     admin_configuration_page.click_configuration_submenu()
-    print("Clicked on configuration submenu")
+    print("Clicked on configuration submenu - will click on the Social Media Authentication submenu")
     admin_configuration_page.click_social_media_authentication_submenu()
-    print("Clicked on social media authentication submenu")
+    print("Clicked on social media authentication submenu - will verify that we're ont he Social Media Authentication page")
     expect(admin_configuration_page.admin_configuration_social_media_authentication_header).to_be_visible(timeout=25000)
     print("Verified Register OAuth Client heading is visible on the admin page")
     print("Ended test_AdminConfigurationSocialMediaAuthentication transaction")
@@ -291,10 +325,13 @@ def test_AdminConfigurationSocialMediaAuthentication(shared_page):
 def test_AdminConfigurationRegisterOAuthClient(shared_page):
     print("\nStarting test_AdminConfigurationRegisterOAuthClient transaction")
     admin_configuration_page = AdminConfigurationPage(shared_page)
+    print("Will click on admin option on the menu")
+    admin_configuration_page.click_admin_menu()
+    print("Clicked on admin option on the menu - will click on the Configuration submenu")
     admin_configuration_page.click_configuration_submenu()
-    print("Clicked on configuration submenu")
+    print("Clicked on configuration submenu - will click on the Register Oauth Client submenu")
     admin_configuration_page.click_register_oauth_client_submenu()
-    print("Clicked on oauth client submenu")
+    print("Clicked on oauth client submenu - will verify that we're on the Register Oauth Client page")
     expect(admin_configuration_page.admin_configuration_register_oauth_client_header).to_be_visible(timeout=25000)
     print("Verified OAuth Client List heading is visible on the admin page")
     print("Ended test_AdminConfigurationRegisterOAuthClient transaction")
@@ -302,10 +339,13 @@ def test_AdminConfigurationRegisterOAuthClient(shared_page):
 def test_AdminConfigurationLDAPConfiguration(shared_page):
     print("\nStarting test_AdminConfigurationLDAPConfiguration transaction")
     admin_configuration_page = AdminConfigurationPage(shared_page)
+    print("Will click on admin option on the menu")
+    admin_configuration_page.click_admin_menu()
+    print("Clicked on admin option on the menu - will click on the Configuration submenu")
     admin_configuration_page.click_configuration_submenu()
-    print("Clicked on configuration submenu")
+    print("Clicked on configuration submenu - will click on the Ldap Configuration submenu")
     admin_configuration_page.click_ldap_configuration_submenu()
-    print("Clicked on ldap configuration submenu")
+    print("Clicked on ldap configuration submenu - will verify that the LDap Configruation header is displayed")
     expect(admin_configuration_page.admin_configuration_ldap_configuration_header).to_be_visible(timeout=25000)
     print("Verified LDAP Configuration heading is visible on the admin page")
     print("Ended test_AdminConfigurationLDAPConfiguration transaction")
