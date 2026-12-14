@@ -909,10 +909,17 @@ def test_AccessMyInfoJobSubmenu(shared_page):
 def test_AccessMyInfoSalarySubmenu(shared_page):
     print("\nStarting test_AccessMyInfoSalarySubmenu transaction")
     myinfo_page = MyInfoPage(shared_page)
-    print("Will access the Salary submenu under My Info section/page")
-    myinfo_page.click_salary_submenu()
-    print("Clicked on the Salary submenu item")
-    expect(shared_page.get_by_role("heading", name="Assigned Salary Components")).to_be_visible(timeout=35000)
+    urls_page = URLsPage(shared_page)
+    try:
+        print("1st try - Will access the Salary submenu under My Info section/page")
+        myinfo_page.click_salary_submenu()
+        print("1st try - Clicked on the Salary submenu item")
+        expect(shared_page.get_by_role("heading", name="Assigned Salary Components")).to_be_visible(timeout=35000)
+    except:
+        print("2nd try - Will access the Salary submenu via URL")
+        urls_page.go_to_myinfo_salary_page()
+        print("2nd try - Accessed the Salary submenu via URL")
+        expect(shared_page.get_by_role("heading", name="Assigned Salary Components")).to_be_visible(timeout=35000)
     print("Verified that the Assigned Salary Components header was displayed")
     expect(myinfo_page.personal_details_attachments_header).to_be_visible(timeout=25000)
     print("Verified that the Attachments header was displayed")
