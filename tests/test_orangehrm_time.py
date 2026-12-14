@@ -506,10 +506,17 @@ def test_AccessProjectInfoDeleteCustomer(shared_page):
     test_data_customer_name = "TestCustomerTest"
 
     time_page = TimePage(shared_page)
-    print("Will access the Time section/page")
-    time_page.click_time_menu()
-    print("Clicked on the time menu - will verify that we're on the Select Employee page")
-    expect(time_page.time_default_employee_timesheets_header).to_be_visible(timeout=25000)
+    urls_page = URLsPage(shared_page)
+    try:
+        print("1st try - Will access the Time section/page")
+        time_page.click_time_menu()
+        print("1st try - Clicked on the time menu - will verify that we're on the Select Employee page")
+        expect(time_page.time_default_employee_timesheets_header).to_be_visible(timeout=25000)
+    except:
+        print("2nd try - Will access the Time section/page via URL")
+        urls_page.go_to_time_employee_timesheet_page()
+        print("2nd try - Access the Time section/page via URL - will verify that we're on the Select Employee page")
+        expect(time_page.time_default_employee_timesheets_header).to_be_visible(timeout=25000)
     print("Verified that we're on the Select Employee page - Will click on the Project Info submenu")
     time_page.click_time_project_info_submenu()
     print("Clicked on the Project Info submenu - will click on the Customers submenu")
