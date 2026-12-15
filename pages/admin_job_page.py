@@ -27,6 +27,8 @@ class AdminJobPage:
 
         # Add Job Title identifiers
         self.admin_job_titles_header = page.locator("xpath=//h6[contains(.,'Job Titles')]")
+        self.admin_job_titles_automation_tester_entry = page.get_by_text("Automaton Tester", exact=True)
+        self.admin_job_titles_qa_engineer_entry = page.get_by_text("QA Engineer", exact=True)
         self.admin_job_titles_job_description_column_header = page.locator("xpath=//div[@class='oxd-table-header-cell oxd-padding-cell oxd-table-th'][contains(.,'Job Description')]")
         self.admin_job_titles_add_button = page.locator("xpath=//button[@type='button'][contains(.,'Add')]")
         self.admin_job_titles_add_job_title_header = page.locator("xpath=//h6[@class='oxd-text oxd-text--h6 orangehrm-main-title'][contains(.,'Add Job Title')]")
@@ -72,6 +74,7 @@ class AdminJobPage:
         # Add Job Categories identifiers
         self.admin_job_categories_header = page.locator("xpath=//h6[contains(.,'Job Categories')]")
         self.admin_job_categories_job_category_column_header = page.locator("xpath=//div[@class='oxd-table-header-cell oxd-padding-cell oxd-table-th'][contains(.,'Job Category')]")
+        self.officials_and_managers_job_category = page.locator("xpath=//div[@class='oxd-table-cell oxd-padding-cell'][contains(.,'Officials and Managers')]")
         self.admin_job_categories_add_button = page.locator("xpath=//button[contains(.,'Add')]")
         self.admin_job_categories_add_job_category_header = page.locator("xpath=//h6[contains(.,'Add Job Category')]")
         self.admin_job_categories_add_job_category_field = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div/form/div[1]/div/div[2]/input")
@@ -79,6 +82,7 @@ class AdminJobPage:
         self.admin_job_categories_add_job_category_successfully_saved_message = page.locator("xpath=//p[contains(.,'Successfully Saved')]")
 
         # Delete Job Categories identifiers
+        self.admin_job_categories_delete_category_trash_icon = page.locator("(//i[@class='oxd-icon bi-trash'])[1]")
         self.admin_job_categories_delete_category_delete_selected_button = page.locator("xpath=//button[contains(.,'Delete Selected')]")
         self.admin_job_categories_delete_category_delete_confirmation_button = page.locator("xpath=//button[contains(.,'Yes, Delete')]")
         self.admin_job_categories_delete_category_successfully_deleted_message = page.locator("xpath=//p[contains(.,'Successfully Deleted')]")

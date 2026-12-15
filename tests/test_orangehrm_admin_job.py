@@ -1,5 +1,47 @@
 '''
-(12/8) - 26 Tests
+(12/14) - 26 Tests
+
+1 - HomePage
+2 - LoginPage
+3 - CheckAdminConfigurationModuleStatus
+4 - CheckLocalizationSetup
+5 - AdminSectionJobTitlesCleanup
+    test_data_job_title_name = "CloudOps Engineer"
+6 - AdminSectionJobEmploymentStatusCleanup
+    test_data_employment_status = "Full-Time Contract-To-Hire"
+7 - AdminSectionJobPayGradeCleanup
+    test_data_paygrade_name = "Grade10"
+8 - AdminSectionJobCategoriesCleanup
+    test_data_job_category_name = "Engineering"
+9 - AdminSectionJobWorkShiftCleanup
+    test_data_work_shift_name_name = "Default Shift"
+10 - AccessAdminSection
+11 - AdminSectionJobTitlesSubmenu
+12 - AdminSectionJobTitlesAddJobTitles
+    test_data_job_title_name = "CloudOps Engineer"
+13 - AdminSectionPayGradesSubmenu
+14 - AdminSectionJobAddPayGrade
+    test_data_paygrade_name = "Grade10"
+15 - AdminSectionEmploymentStatusSubmenu
+16 - AdminSectionJobAddEmploymentStatus
+    test_data_employment_status = "Full-Time Contract-To-Hire"
+17 - AdminSectionJobCategoriesSubmenu
+18 - AdminSectionJobAddJobCategories
+    test_data_job_category_name = "Engineering"
+19 - AdminSectionWorkShiftsSubmenu
+20 - AdminSectionJobAddWorkShift
+    test_data_work_shift_name_name = "Default Shift"
+21 - AdminSectionJobDeleteWorkShift
+    test_data_work_shift_name_name = "Default Shift"
+22 - AdminSectionJobDeleteJobCategories
+    test_data_job_category_name = "Engineering"
+23 - AdminSectionJobDeleteEmploymentStatus
+    test_data_employment_status = "Full-Time Contract-To-Hire"
+24 - AdminSectionJobDeletePayGrade
+    test_data_paygrade_name = "Grade10"
+25 - AdminSectionJobTitlesDeleteJobTitles
+    test_data_job_title_name = "CloudOps Engineer"
+26 - Logout
 '''
 import re
 from playwright.sync_api import Page, expect
@@ -118,21 +160,24 @@ def test_CheckLocalizationSetup(shared_page):
 
 def test_AdminSectionJobTitlesCleanup(shared_page):
     print("\nStarting test_AdminSectionJobTitlesCleanup transaction")
+
+    test_data_job_title_name = "CloudOps Engineer"
+
     admin_job_page = AdminJobPage(shared_page)
     print("Will click on admin option on the menu")
     admin_job_page.click_admin_menu()
-    print("Will click on Job submenu under Admin menu")
+    print("Clicked ont he admin menu - will click on Job submenu under Admin menu")
     admin_job_page.click_job_submenu()
-    print("Clicked on Job submenu under Admin menu")
-    print("Will click on Job Titles submenu under Job submenu")
+    print("Clicked on Job submenu under Admin menu - will click on Job Titles submenu under Job submenu")
     admin_job_page.click_job_titles_submenu()
-    print("Clicked on Job Titles submenu under Job submenu")
+    print("Clicked on Job Titles submenu under Job submenu - will verify that the Job Decription column is visible")
     expect(admin_job_page.admin_job_titles_job_description_column_header).to_be_visible(timeout=20000)
+    print("Verified that the Job Decription column is visible - will verify that the Job Title header is visible")
     expect(admin_job_page.admin_job_titles_header).to_be_visible(timeout=20000)
     try:
         print("Verified that we're on the Job Titles page - will proceed with the test record deletion")
-        admin_job_page.click_admin_job_titles_click_checkbox_by_jobtitle("CloudOps Engineer")
-        print("Clicked on the checkbox associated with CloudOps Engineer")
+        admin_job_page.click_admin_job_titles_click_checkbox_by_jobtitle(test_data_job_title_name)
+        print(f"Clicked on the checkbox associated with {test_data_job_title_name} - will click on the Delete Selected button")
         admin_job_page.click_admin_job_titles_delete_job_title_delete_selected_button()
         print("Clicked on the Delete Selected button - will now click on the Yes, Delete button on the confirmation window")
         admin_job_page.click_admin_job_titles_delete_job_title_delete_confirmation_button()
@@ -145,18 +190,20 @@ def test_AdminSectionJobTitlesCleanup(shared_page):
 
 def test_AdminSectionJobEmploymentStatusCleanup(shared_page):
     print("\nStarting test_AdminSectionJobEmploymentStatusCleanup transaction")
+
+    test_data_employment_status = "Full-Time Contract-To-Hire"
+
     admin_job_page = AdminJobPage(shared_page)
     print("Will click on Job submenu under Admin menu")
     admin_job_page.click_job_submenu()
-    print("Clicked on Job submenu under Admin menu")
-    print("Will click on Employment Status submenu under Job submenu")
+    print("Clicked on Job submenu under Admin menu - will click on Employment Status submenu under Job submenu")
     admin_job_page.click_employment_status_submenu()
     print("Clicked on Employment Status submenu- will verify that we're on the Employment Status page")
     expect(admin_job_page.admin_job_employment_status_column_header).to_be_visible(timeout=20000)
     try:
         print("Verified that we are on the Employment Status page - will click on the checkbox of the to be deleted item")
-        admin_job_page.click_admin_job_employment_status_click_checkbox_by_status("Full-Time Contract-To-Hire")
-        print("Clicked on the checkbox for the to be deleted item -- will click on the Delete Selected button")
+        admin_job_page.click_admin_job_employment_status_click_checkbox_by_status(test_data_employment_status)
+        print(f"Clicked on the checkbox for the to be deleted item ({test_data_employment_status}) -- will click on the Delete Selected button")
         admin_job_page.click_admin_job_employment_status_delete_status_delete_selected_button()
         print("Clicked on the Deleted Selected button - will click on the Delete Confirmation button")
         admin_job_page.click_admin_job_employment_status_delete_status_delete_confirmation_button()
@@ -169,13 +216,15 @@ def test_AdminSectionJobEmploymentStatusCleanup(shared_page):
 
 def test_AdminSectionJobPayGradeCleanup(shared_page):
     print("\nStarting test_AdminSectionJobPayGradeCleanup transaction")
+
+    test_data_paygrade_name = "Grade10"
+
     admin_job_page = AdminJobPage(shared_page)
     urls_page = URLsPage(shared_page)
     try:
         print("1st try - Will click on Job submenu under Admin menu")
         admin_job_page.click_job_submenu()
-        print("1st try - Clicked on Job submenu under Admin menu")
-        print("1st try - Will click on Pay Grades submenu under Job submenu")
+        print("1st try - Clicked on Job submenu under Admin menu - will click on Pay Grades submenu under Job submenu")
         admin_job_page.click_pay_grades_submenu()
         print("1st try - Clicked on Pay Grades submenu under Job submenu - will confirm that we're on the Pay Grades page")
         expect(admin_job_page.admin_job_pay_grades_header).to_be_visible(timeout=20000)
@@ -186,8 +235,8 @@ def test_AdminSectionJobPayGradeCleanup(shared_page):
         expect(admin_job_page.admin_job_pay_grades_header).to_be_visible(timeout=20000)
     try:
         print("The Pay Grades header has been verified - will click on the checkbox for the to be deleted item")
-        admin_job_page.click_admin_job_pay_grades_click_checkbox_by_paygrade("Grade10")
-        print("Clicked on the checkbox for the to be deleted item -- will click on the Delete Selected button")
+        admin_job_page.click_admin_job_pay_grades_click_checkbox_by_paygrade(test_data_paygrade_name)
+        print(f"Clicked on the checkbox for the to be deleted item ({test_data_paygrade_name}) -- will click on the Delete Selected button")
         admin_job_page.click_admin_job_pay_grades_delete_pay_grade_delete_selected_button()
         print("Clicked on the Deleted Selected button - will click on the Delete Confirmation button")
         admin_job_page.click_admin_job_pay_grades_delete_pay_grade_delete_confirmation_button()
@@ -200,18 +249,20 @@ def test_AdminSectionJobPayGradeCleanup(shared_page):
 
 def test_AdminSectionJobCategoriesCleanup(shared_page):
     print("\nStarting test_AdminSectionJobCategoriesCleanup transaction")
+
+    test_data_job_category_name = "Engineering"
+
     admin_job_page = AdminJobPage(shared_page)
     print("Will click on Job submenu under Admin menu")
     admin_job_page.click_job_submenu()
-    print("Clicked on Job submenu under Admin menu")
-    print("Will click on Job Categories submenu under Job submenu")
+    print("Clicked on Job submenu under Admin menu - will click on Job Categories submenu under Job submenu")
     admin_job_page.click_job_categories_submenu()
-    print("Clicked on Job Categories submenu under Job submenu")
+    print("Clicked on Job Categories submenu under Job submenu - will verify that we're ont he Job Categories page")
     expect(admin_job_page.admin_job_categories_job_category_column_header).to_be_visible(timeout=20000)
     try:
         print("Verified that we're on the Job Categories page - will click on the checkbox of the to be deleted item")
-        admin_job_page.click_admin_job_categories_click_checkbox_by_category("Engineering")
-        print("Clicked on the checkbox for the to be deleted item - will click on the Delete Selected button")
+        admin_job_page.click_admin_job_categories_click_checkbox_by_category(test_data_job_category_name)
+        print(f"Clicked on the checkbox for the to be deleted item ({test_data_job_category_name}) - will click on the Delete Selected button")
         admin_job_page.click_admin_job_categories_delete_category_delete_selected_button()
         print("Clicked on the Deleted Selected button - will click on the Delete Confirmation button")
         admin_job_page.click_admin_job_categories_delete_category_delete_confirmation_button()
@@ -224,18 +275,20 @@ def test_AdminSectionJobCategoriesCleanup(shared_page):
 
 def test_AdminSectionJobWorkShiftCleanup(shared_page):
     print("\nStarting test_AdminSectionJobWorkShiftCleanup transaction")
+
+    test_data_work_shift_name_name = "Default Shift"
+
     admin_job_page = AdminJobPage(shared_page)
     print("Will click on Job submenu under Admin menu")
     admin_job_page.click_job_submenu()
-    print("Clicked on Job submenu under Admin menu")
-    print("Will click on Work Shifts submenu under Job submenu")
+    print("Clicked on Job submenu under Admin menu - will click on Work Shifts submenu under Job submenu")
     admin_job_page.click_work_shifts_submenu()
-    print("Clicked on Work Shifts submenu under Job submenu")
+    print("Clicked on Work Shifts submenu under Job submenu - will verify that the Hours per Day column is visible")
     expect(admin_job_page.admin_job_work_shifts_hours_per_day_column_header).to_be_visible(timeout=20000)
     try:
         print("Verified that we're on the Work Shifts page - will click on the checkbox of the to be deleted item")
-        admin_job_page.click_admin_job_work_shifts_click_checkbox_by_shift("Default Shift")
-        print("Clicked on the checkbox for the to be deleted item - will click on the Delete Selected button")
+        admin_job_page.click_admin_job_work_shifts_click_checkbox_by_shift(test_data_work_shift_name_name)
+        print(f"Clicked on the checkbox for the to be deleted item ({test_data_work_shift_name_name}) - will click on the Delete Selected button")
         admin_job_page.click_admin_job_work_shifts_delete_work_shift_delete_selected_button()
         print("Clicked on the Deleted Selected button - will click on the Delete Confirmation button")
         admin_job_page.click_admin_job_work_shifts_delete_work_shift_delete_confirmation_button()
@@ -254,7 +307,7 @@ def test_AccessAdminSection(shared_page):
     admin_job_page = AdminJobPage(shared_page)
     print("Will click on admin option on the menu")
     admin_job_page.click_admin_menu()
-    print("Clicked on admin option on the menu")
+    print("Clicked on admin option on the menu - will verify that the System Users header is visible")
     expect(admin_job_page.admin_user_management_system_users_label).to_be_visible(timeout=20000)
     print("Verified System Users heading is visible on the admin page")
     print("Ended test_AccessAdminSection transaction")
@@ -264,29 +317,32 @@ def test_AdminSectionJobTitlesSubmenu(shared_page):
     admin_job_page = AdminJobPage(shared_page)
     print("Will click on Job submenu under Admin menu")
     admin_job_page.click_job_submenu()
-    print("Clicked on Job submenu under Admin menu")
-    print("Will click on Job Titles submenu under Job submenu")
+    print("Clicked on Job submenu under Admin menu - will click on Job Titles submenu under Job submenu")
     admin_job_page.click_job_titles_submenu()
-    print("Clicked on Job Titles submenu under Job submenu")
+    print("Clicked on Job Titles submenu under Job submenu - will verify that the Job Description column is visible")
     expect(admin_job_page.admin_job_titles_job_description_column_header).to_be_visible(timeout=20000)
     print("Verified Job Description column header is visible on the Job Titles submenu page")
-    if shared_page.get_by_text("Automaton Tester").count() > 0:
-        expect(shared_page.get_by_text("Automaton Tester", exact=True)).to_be_visible(timeout=20000)
+    if admin_job_page.admin_job_titles_automation_tester_entry.count() > 0:
+        expect(admin_job_page.admin_job_titles_automation_tester_entry).to_be_visible(timeout=20000)
+        print("Verified Automaton Tester job title is visible on the Job Titles submenu page")
     else:
-        expect(shared_page.get_by_text("QA Engineer", exact=True)).to_be_visible(timeout=20000)
-    print("Verified Automaton Tester job title is visible on the Job Titles submenu page")
+        expect(admin_job_page.admin_job_titles_qa_engineer_entry).to_be_visible(timeout=20000)
+        print("Verified QA Engineer job title is visible on the Job Titles submenu page")
     print("Ended test_AdminSectionJobTitlesSubmenu transaction")
 
 def test_AdminSectionJobTitlesAddJobTitles(shared_page):
     print("\nStarting test_AdminSectionJobTitlesAddJobTitles transaction")
+
+    test_data_job_title_name = "CloudOps Engineer"
+
     admin_job_page = AdminJobPage(shared_page)
     print("Will click on Job submenu under Admin menu")
     admin_job_page.click_job_submenu()
-    print("Clicked on Job submenu under Admin menu")
-    print("Will click on Job Titles submenu under Job submenu")
+    print("Clicked on Job submenu under Admin menu - will click on Job Titles submenu under Job submenu")
     admin_job_page.click_job_titles_submenu()
-    print("Clicked on Job Titles submenu under Job submenu")
+    print("Clicked on Job Titles submenu under Job submenu - will verify that the Job Description column header is visible")
     expect(admin_job_page.admin_job_titles_job_description_column_header).to_be_visible(timeout=20000)
+    print("Verified that the Job Description column header is visible - will verify that the Job Titles header is visible")
     expect(admin_job_page.admin_job_titles_header).to_be_visible(timeout=20000)
     print("Verified that we're on the Job Titles page - will click on the Add button")
     admin_job_page.click_admin_job_titles_add_button()
@@ -294,8 +350,8 @@ def test_AdminSectionJobTitlesAddJobTitles(shared_page):
     expect(admin_job_page.admin_job_titles_add_job_title_header).to_be_visible(timeout=20000)
     print("We are on the Add Job Title page - will now enter the job Title")
     admin_job_page.click_admin_job_titles_add_job_title_field()
-    admin_job_page.enter_admin_job_titles_add_job_title_field_value("CloudOps Engineer")
-    print("Entered the CloudOps Engineer title - will click on the Save button")
+    admin_job_page.enter_admin_job_titles_add_job_title_field_value(test_data_job_title_name)
+    print(f"Entered the {test_data_job_title_name} title - will click on the Save button")
     admin_job_page.click_admin_job_titles_add_job_title_save_button()
     print("Clicked on the Save button - will verify that the record was saved")
     expect(admin_job_page.admin_job_titles_add_job_title_successfully_saved_message).to_be_visible(timeout=30000)
@@ -307,14 +363,13 @@ def test_AdminSectionPayGradesSubmenu(shared_page):
     admin_job_page = AdminJobPage(shared_page)
     urls_page = URLsPage(shared_page)
     try:
-        print("First try - Will click on Job submenu under Admin menu")
+        print("1st try - Will click on Job submenu under Admin menu")
         admin_job_page.click_job_submenu()
-        print("First try - Clicked on Job submenu under Admin menu")
-        print("First try - Will click on Pay Grades submenu under Job submenu")
+        print("1st try - Clicked on Job submenu under Admin menu - will click on Pay Grades submenu under Job submenu")
         admin_job_page.click_pay_grades_submenu()
-        print("First try - Clicked on Pay Grades submenu under Job submenu")
-        expect(shared_page.get_by_role("columnheader", name="Currency")).to_be_visible(timeout=20000)
-        print("First try - Verified Currency column header is visible on the Pay Grades submenu page")
+        print("1st try - Clicked on Pay Grades submenu under Job submenu - will verify that the Currency column header is visible")
+        expect(admin_job_page.admin_job_pay_grades_currency_column_header).to_be_visible(timeout=20000)
+        print("1st try - Verified Currency column header is visible on the Pay Grades submenu page")
     except:
         print("2nd try - Will directly go to https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewPayGrades")
         urls_page.go_to_admin_configuration_pay_grades_page()
@@ -325,11 +380,13 @@ def test_AdminSectionPayGradesSubmenu(shared_page):
 
 def test_AdminSectionJobAddPayGrade(shared_page):
     print("\nStarting test_AdminSectionJobAddPayGrade transaction")
+
+    test_data_paygrade_name = "Grade10"
+
     admin_job_page = AdminJobPage(shared_page)
     print("Will click on Job submenu under Admin menu")
     admin_job_page.click_job_submenu()
-    print("Clicked on Job submenu under Admin menu")
-    print("Will click on Pay Grades submenu under Job submenu")
+    print("Clicked on Job submenu under Admin menu - will click on Pay Grades submenu under Job submenu")
     admin_job_page.click_pay_grades_submenu()
     print("Clicked on Pay Grades submenu under Job submenu - will confirm that we're on the Pay Grades page")
     expect(admin_job_page.admin_job_pay_grades_header).to_be_visible(timeout=20000)
@@ -339,8 +396,8 @@ def test_AdminSectionJobAddPayGrade(shared_page):
     expect(admin_job_page.admin_job_pay_grades_add_pay_grade_header).to_be_visible(timeout=20000)
     print("Verified that we're on the Add Pay Grade page - will enter the new Pay Grade name")
     admin_job_page.click_admin_job_pay_grades_add_pay_grade_field()
-    admin_job_page.enter_admin_job_pay_grades_add_pay_grade_field_value("Grade10")
-    print("Entered the to be added Pay Grade name, will click on the Save button")
+    admin_job_page.enter_admin_job_pay_grades_add_pay_grade_field_value(test_data_paygrade_name)
+    print(f"Entered the to be added Pay Grade name ({test_data_paygrade_name}), will click on the Save button")
     admin_job_page.click_admin_job_pay_grades_add_pay_grade_save_button()
     print("Clicked on the Save button - will confirm that the record has been created")
     expect(admin_job_page.admin_job_pay_grades_edit_pay_grade_header).to_be_visible(timeout=20000)
@@ -352,10 +409,9 @@ def test_AdminSectionEmploymentStatusSubmenu(shared_page):
     admin_job_page = AdminJobPage(shared_page)
     print("Will click on Job submenu under Admin menu")
     admin_job_page.click_job_submenu()
-    print("Clicked on Job submenu under Admin menu")
-    print("Will click on Employment Status submenu under Job submenu")
+    print("Clicked on Job submenu under Admin menu - will click on Employment Status submenu under Job submenu")
     admin_job_page.click_employment_status_submenu()
-    print("Clicked on Employment Status submenu under Job submenu")
+    print("Clicked on Employment Status submenu under Job submenu - will verify that the Employment Status column header is visible")
     expect(admin_job_page.admin_job_employment_status_column_header).to_be_visible(timeout=20000)
     print("Verified Employment Status column header is visible on the Employment Status submenu page")
     expect(admin_job_page.admin_job_employment_status_full_time_permanent_record.or_(admin_job_page.admin_job_employment_status_full_time_contract_record).first).to_be_visible(timeout=20000)
@@ -364,11 +420,13 @@ def test_AdminSectionEmploymentStatusSubmenu(shared_page):
 
 def test_AdminSectionJobAddEmploymentStatus(shared_page):
     print("\nStarting test_AdminSectionJobAddEmploymentStatus transaction")
+
+    test_data_employment_status = "Full-Time Contract-To-Hire"
+
     admin_job_page = AdminJobPage(shared_page)
     print("Will click on Job submenu under Admin menu")
     admin_job_page.click_job_submenu()
-    print("Clicked on Job submenu under Admin menu")
-    print("Will click on Employment Status submenu under Job submenu")
+    print("Clicked on Job submenu under Admin menu - will click on Employment Status submenu under Job submenu")
     admin_job_page.click_employment_status_submenu()
     print("Clicked on Employment Status submenu- will verify that we're on the Employment Status page")
     expect(admin_job_page.admin_job_employment_status_column_header).to_be_visible(timeout=20000)
@@ -378,8 +436,8 @@ def test_AdminSectionJobAddEmploymentStatus(shared_page):
     expect(admin_job_page.admin_job_employment_status_add_employment_status_header).to_be_visible(timeout=20000)
     print("Verified that we're on the Add Employment Status page - will enter the Name")
     admin_job_page.click_admin_job_employment_status_add_employment_status_name_field()
-    admin_job_page.enter_admin_job_employment_status_add_employment_status_name_field_value("Full-Time Contract-To-Hire")
-    print("Added the Employment Status name - will click on the Save button")
+    admin_job_page.enter_admin_job_employment_status_add_employment_status_name_field_value(test_data_employment_status)
+    print(f"Added the Employment Status name ({test_data_employment_status}) - will click on the Save button")
     admin_job_page.click_admin_job_employment_status_add_employment_save_button()
     print("Clicked on the Save button - will confirm that the record has been saved")
     expect(admin_job_page.admin_job_employment_status_add_employment_status_successfully_saved_message).to_be_visible(timeout=20000)
@@ -393,36 +451,38 @@ def test_AdminSectionJobCategoriesSubmenu(shared_page):
     try:
         print("1st try - Will click on Job submenu under Admin menu")
         admin_job_page.click_job_submenu()
-        print("1st try - Clicked on Job submenu under Admin menu")
-        print("1st try - Will click on Job Categories submenu under Job submenu")
+        print("1st try - Clicked on Job submenu under Admin menu - will click on Job Categories submenu under Job submenu")
         admin_job_page.click_job_categories_submenu()
-        print("1st try - Clicked on Job Categories submenu under Job submenu")
+        print("1st try - Clicked on Job Categories submenu under Job submenu - will verify that the Job Category column header is visible")
         expect(admin_job_page.admin_job_categories_job_category_column_header).to_be_visible(timeout=20000)
         print("1st try - Verified Job Category column header is visible on the Job Categories submenu page")
     except:
         print("2nd try - Will access the Admin->Job Categories section via URL")
         urls_page.go_to_admin_job_categories_page()
-        print("2nd try - Accessed the Admin->Job Categories section via URL")
+        print("2nd try - Accessed the Admin->Job Categories section via URL - will verify that the Job Category column header is visible")
         expect(admin_job_page.admin_job_categories_job_category_column_header).to_be_visible(timeout=20000)
         print("2nd try - Verified Job Category column header is visible on the Job Categories submenu page")
     try:
-        expect(shared_page.get_by_text("Officials and Managers")).to_be_visible(timeout=20000)
+        expect(admin_job_page.officials_and_managers_job_category).to_be_visible(timeout=20000)
         print("Verified Officials and Managers job category is visible on the Job Categories submenu page")
     except:
         print("It's possible too many records are being displayed - will perform secondary check")
-        expect(shared_page.locator("(//i[@class='oxd-icon bi-trash'])[1]"))
+        #expect(shared_page.locator("(//i[@class='oxd-icon bi-trash'])[1]"))
+        expect(admin_job_page.admin_job_categories_delete_category_trash_icon).to_be_visible(timeout=20000)
         print("Atleast one trash bin icon has been identified - results have been returned")
     print("Ended test_AdminSectionJobCategoriesSubmenu transaction")
 
 def test_AdminSectionJobAddJobCategories(shared_page):
     print("\nStarting test_AdminSectionJobAddJobCategories transaction")
+
+    test_data_job_category_name = "Engineering"
+
     admin_job_page = AdminJobPage(shared_page)
     print("Will click on Job submenu under Admin menu")
     admin_job_page.click_job_submenu()
-    print("Clicked on Job submenu under Admin menu")
-    print("Will click on Job Categories submenu under Job submenu")
+    print("Clicked on Job submenu under Admin menu - will click on Job Categories submenu under Job submenu")
     admin_job_page.click_job_categories_submenu()
-    print("Clicked on Job Categories submenu under Job submenu")
+    print("Clicked on Job Categories submenu under Job submenu - will verify that the job Category column header is visible")
     expect(admin_job_page.admin_job_categories_job_category_column_header).to_be_visible(timeout=20000)
     print("Verified that we're on the Job Categories page - will click on the Add button")
     admin_job_page.click_admin_job_categories_add_button()
@@ -430,11 +490,12 @@ def test_AdminSectionJobAddJobCategories(shared_page):
     expect(admin_job_page.admin_job_categories_add_job_category_header).to_be_visible(timeout=20000)
     print("Verified that we're on the Add Job Category page - will now enter the Name")
     admin_job_page.click_admin_job_categories_add_job_category_field()
-    admin_job_page.enter_admin_job_categories_add_job_category_field_value("Engineering")
+    admin_job_page.enter_admin_job_categories_add_job_category_field_value(test_data_job_category_name)
     print("Entered the Job Category value - will now click on the Save button")
     admin_job_page.click_admin_job_categories_add_job_category_save_button()
     print("Clicked on the Save button - will verify that the operation was sucessful")
     expect(admin_job_page.admin_job_categories_add_job_category_successfully_saved_message).to_be_visible(timeout=20000)
+    print("Successfully add the new Job Category")
     print("Ended test_AdminSectionJobAddJobCategories transaction")
 
 def test_AdminSectionWorkShiftsSubmenu(shared_page):
@@ -442,12 +503,11 @@ def test_AdminSectionWorkShiftsSubmenu(shared_page):
     admin_job_page = AdminJobPage(shared_page)
     urls_page = URLsPage(shared_page)
     try:
-        print("First try - Will click on Job submenu under Admin menu")
+        print("1st try - Will click on Job submenu under Admin menu")
         admin_job_page.click_job_submenu()
-        print("First try - Clicked on Job submenu under Admin menu")
-        print("First try - Will click on Work Shifts submenu under Job submenu")
+        print("1st try - Clicked on Job submenu under Admin menu - will click on Work Shifts submenu under Job submenu")
         admin_job_page.click_work_shifts_submenu()
-        print("First try - Clicked on Work Shifts submenu under Job submenu - will verify that the Hours Per Day column is seen")
+        print("1st try - Clicked on Work Shifts submenu under Job submenu - will verify that the Hours Per Day column is seen")
         expect(admin_job_page.admin_job_work_shifts_hours_per_day_column_header).to_be_visible(timeout=20000)
     except:
         print("2nd try - Will go directly to the Admin->Work Shifts page via URL")
@@ -459,11 +519,13 @@ def test_AdminSectionWorkShiftsSubmenu(shared_page):
 
 def test_AdminSectionJobAddWorkShift(shared_page):
     print("\nStarting test_AdminSectionJobAddWorkShift transaction")
+
+    test_data_work_shift_name_name = "Default Shift"
+
     admin_job_page = AdminJobPage(shared_page)
     print("Will click on Job submenu under Admin menu")
     admin_job_page.click_job_submenu()
-    print("Clicked on Job submenu under Admin menu")
-    print("Will click on Work Shifts submenu under Job submenu")
+    print("Clicked on Job submenu under Admin menu - will click on Work Shifts submenu under Job submenu")
     admin_job_page.click_work_shifts_submenu()
     print("Clicked on Work Shifts submenu under Job submenu")
     expect(admin_job_page.admin_job_work_shifts_hours_per_day_column_header).to_be_visible(timeout=20000)
@@ -473,8 +535,8 @@ def test_AdminSectionJobAddWorkShift(shared_page):
     expect(admin_job_page.admin_job_work_shifts_add_work_shift_header).to_be_visible(timeout=20000)
     print("Verified that we're on the Add Work Shift page - will now enter the Name")
     admin_job_page.click_admin_job_work_shifts_add_work_shift_name_field()
-    admin_job_page.enter_admin_job_work_shifts_add_work_shift_name_field_value("Default Shift")
-    print("Entered the Work Shift value - will now click on the Save button")
+    admin_job_page.enter_admin_job_work_shifts_add_work_shift_name_field_value(test_data_work_shift_name_name)
+    print(f"Entered the Work Shift value ({test_data_work_shift_name_name}) - will now click on the Save button")
     admin_job_page.click_admin_job_work_shifts_add_work_shift_save_button()
     print("Clicked on the Save button - will verify that the operation was sucessful")
     expect(admin_job_page.admin_job_work_shifts_add_work_shift_successfully_saved_message).to_be_visible(timeout=20000)
@@ -483,37 +545,42 @@ def test_AdminSectionJobAddWorkShift(shared_page):
 
 def test_AdminSectionJobDeleteWorkShift(shared_page):
     print("\nStarting test_AdminSectionJobDeleteWorkShift transaction")
+
+    test_data_work_shift_name_name = "Default Shift"
+
     admin_job_page = AdminJobPage(shared_page)
     print("Will click on Job submenu under Admin menu")
     admin_job_page.click_job_submenu()
-    print("Clicked on Job submenu under Admin menu")
-    print("Will click on Work Shifts submenu under Job submenu")
+    print("Clicked on Job submenu under Admin menu - will click on Work Shifts submenu under Job submenu")
     admin_job_page.click_work_shifts_submenu()
     print("Clicked on Work Shifts submenu under Job submenu")
     expect(admin_job_page.admin_job_work_shifts_hours_per_day_column_header).to_be_visible(timeout=20000)
     print("Verified that we're on the Work Shifts page - will click on the checkbox of the to be deleted item")
-    admin_job_page.click_admin_job_work_shifts_click_checkbox_by_shift("Default Shift")
-    print("Clicked on the checkbox for the to be deleted item - will click on the Delete Selected button")
+    admin_job_page.click_admin_job_work_shifts_click_checkbox_by_shift(test_data_work_shift_name_name)
+    print(f"Clicked on the checkbox for the to be deleted item ({test_data_work_shift_name_name}) - will click on the Delete Selected button")
     admin_job_page.click_admin_job_work_shifts_delete_work_shift_delete_selected_button()
     print("Clicked on the Deleted Selected button - will click on the Delete Confirmation button")
     admin_job_page.click_admin_job_work_shifts_delete_work_shift_delete_confirmation_button()
+    print("Clicked on the Delete button - will verify that the Work Shift was successfully deleted")
     expect(admin_job_page.admin_job_work_shifts_delete_work_shift_successfully_deleted_message).to_be_visible(timeout=20000)
     print("Verified that the record has been successfully deleted")
     print("Ended test_AdminSectionJobDeleteWorkShift transaction")
 
 def test_AdminSectionJobDeleteJobCategories(shared_page):
     print("\nStarting test_AdminSectionJobDeleteJobCategories transaction")
+
+    test_data_job_category_name = "Engineering"
+
     admin_job_page = AdminJobPage(shared_page)
     print("Will click on Job submenu under Admin menu")
     admin_job_page.click_job_submenu()
-    print("Clicked on Job submenu under Admin menu")
-    print("Will click on Job Categories submenu under Job submenu")
+    print("Clicked on Job submenu under Admin menu - will click on Job Categories submenu under Job submenu")
     admin_job_page.click_job_categories_submenu()
     print("Clicked on Job Categories submenu under Job submenu")
     expect(admin_job_page.admin_job_categories_header).to_be_visible(timeout=20000)
     print("Verified that we're on the Job Categories page - will click on the checkbox of the to be deleted item")
-    admin_job_page.click_admin_job_categories_click_checkbox_by_category("Engineering")
-    print("Clicked on the checkbox for the to be deleted item - will click on the Delete Selected button")
+    admin_job_page.click_admin_job_categories_click_checkbox_by_category(test_data_job_category_name)
+    print(f"Clicked on the checkbox for the to be deleted item ({test_data_job_category_name}) - will click on the Delete Selected button")
     admin_job_page.click_admin_job_categories_delete_category_delete_selected_button()
     print("Clicked on the Deleted Selected button - will click on the Delete Confirmation button")
     admin_job_page.click_admin_job_categories_delete_category_delete_confirmation_button()
@@ -524,17 +591,19 @@ def test_AdminSectionJobDeleteJobCategories(shared_page):
 
 def test_AdminSectionJobDeleteEmploymentStatus(shared_page):
     print("\nStarting test_AdminSectionJobDeleteEmploymentStatus transaction")
+
+    test_data_employment_status = "Full-Time Contract-To-Hire"
+
     admin_job_page = AdminJobPage(shared_page)
     print("Will click on Job submenu under Admin menu")
     admin_job_page.click_job_submenu()
-    print("Clicked on Job submenu under Admin menu")
-    print("Will click on Employment Status submenu under Job submenu")
+    print("Clicked on Job submenu under Admin menu - will click on Employment Status submenu under Job submenu")
     admin_job_page.click_employment_status_submenu()
     print("Clicked on Employment Status submenu- will verify that we're on the Employment Status page")
     expect(admin_job_page.admin_job_employment_status_header).to_be_visible(timeout=20000)
     print("Verified that we are on the Employment Status page - will click on the checkbox of the to be deleted item")
-    admin_job_page.click_admin_job_employment_status_click_checkbox_by_status("Full-Time Contract-To-Hire")
-    print("Clicked on the checkbox for the to be deleted item - will click on the Delete Selected button")
+    admin_job_page.click_admin_job_employment_status_click_checkbox_by_status(test_data_employment_status)
+    print(f"Clicked on the checkbox for the to be deleted item ({test_data_employment_status}) - will click on the Delete Selected button")
     admin_job_page.click_admin_job_employment_status_delete_status_delete_selected_button()
     print("Clicked on the Deleted Selected button - will click on the Delete Confirmation button")
     admin_job_page.click_admin_job_employment_status_delete_status_delete_confirmation_button()
@@ -545,17 +614,19 @@ def test_AdminSectionJobDeleteEmploymentStatus(shared_page):
 
 def test_AdminSectionJobDeletePayGrade(shared_page):
     print("\nStarting test_AdminSectionJobDeletePayGrade transaction")
+
+    test_data_paygrade_name = "Grade10"
+
     admin_job_page = AdminJobPage(shared_page)
     print("Will click on Job submenu under Admin menu")
     admin_job_page.click_job_submenu()
-    print("Clicked on Job submenu under Admin menu")
-    print("Will click on Pay Grades submenu under Job submenu")
+    print("Clicked on Job submenu under Admin menu - will click on Pay Grades submenu under Job submenu")
     admin_job_page.click_pay_grades_submenu()
     print("Clicked on Pay Grades submenu under Job submenu - will confirm that we're on the Pay Grades page")
     expect(admin_job_page.admin_job_pay_grades_header).to_be_visible(timeout=20000)
     print("The Pay Grades header has been verified - will click on the checkbox for the to be deleted item")
-    admin_job_page.click_admin_job_pay_grades_click_checkbox_by_paygrade("Grade10")
-    print("Clicked on the checkbox for the to be deleted item -- will click on the Delete Selected button")
+    admin_job_page.click_admin_job_pay_grades_click_checkbox_by_paygrade(test_data_paygrade_name)
+    print(f"Clicked on the checkbox for the to be deleted item ({test_data_paygrade_name}) -- will click on the Delete Selected button")
     admin_job_page.click_admin_job_pay_grades_delete_pay_grade_delete_selected_button()
     print("Clicked on the Deleted Selected button - will click on the Delete Confirmation button")
     admin_job_page.click_admin_job_pay_grades_delete_pay_grade_delete_confirmation_button()
@@ -566,18 +637,21 @@ def test_AdminSectionJobDeletePayGrade(shared_page):
 
 def test_AdminSectionJobTitlesDeleteJobTitles(shared_page):
     print("\nStarting test_AdminSectionJobTitlesDeleteJobTitles transaction")
+
+    test_data_job_title_name = "CloudOps Engineer"
+
     admin_job_page = AdminJobPage(shared_page)
     print("Will click on Job submenu under Admin menu")
     admin_job_page.click_job_submenu()
-    print("Clicked on Job submenu under Admin menu")
-    print("Will click on Job Titles submenu under Job submenu")
+    print("Clicked on Job submenu under Admin menu - will click on Job Titles submenu under Job submenu")
     admin_job_page.click_job_titles_submenu()
-    print("Clicked on Job Titles submenu under Job submenu")
+    print("Clicked on Job Titles submenu under Job submenu - will verify that the Job Description column is visible")
     expect(admin_job_page.admin_job_titles_job_description_column_header).to_be_visible(timeout=20000)
+    print("Verified that the Job Description column is visible - will verify that the Job Titles header is visible")
     expect(admin_job_page.admin_job_titles_header).to_be_visible(timeout=20000)
     print("Verified that we're on the Job Titles page - will proceed with the test record deletion")
-    admin_job_page.click_admin_job_titles_click_checkbox_by_jobtitle("CloudOps Engineer")
-    print("Clicked on the checkbox associated with CloudOps Engineer")
+    admin_job_page.click_admin_job_titles_click_checkbox_by_jobtitle(test_data_job_title_name)
+    print(f"Clicked on the checkbox associated with {test_data_job_title_name}")
     admin_job_page.click_admin_job_titles_delete_job_title_delete_selected_button()
     print("Clicked on the Delete Selected button - will now click on the Yes, Delete button on the confirmation window")
     admin_job_page.click_admin_job_titles_delete_job_title_delete_confirmation_button()
