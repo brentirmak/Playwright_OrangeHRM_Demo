@@ -282,6 +282,9 @@ def test_OrganizationUpdateGeneralInformation(shared_page):
 
 def test_OrganizationSearchLocations(shared_page):
     print("\nStarting test_OrganizationSearchLocations transaction")
+
+    test_data_org_country = "United States"
+
     admin_organization_page = AdminOrganizationPage(shared_page)
     urls_page = URLsPage(shared_page)
     try:
@@ -304,11 +307,11 @@ def test_OrganizationSearchLocations(shared_page):
         print("Verified Locations heading is visible on the Locations page - will click on the Country dropdown")
     admin_organization_page.click_admin_organization_locations_country_dropdown()
     print("Clicked on the Country dropdown - will select the United States option")
-    admin_organization_page.select_admin_organization_locations_united_states_option()
-    print("Clicked on the United States option - will click on the Search button")
+    admin_organization_page.select_admin_organization_locations_country_option(test_data_org_country)
+    print(f"Clicked on the {test_data_org_country} option - will click on the Search button")
     admin_organization_page.click_admin_organization_locations_search_button()
     print("Clicked on the Search button - will verify that a Record was returned")
-    shared_page.wait_for_selector("//span[contains(.,'Record Found')] | //span[contains(.,'Records Found')]")
+    expect(admin_organization_page.admin_organization_locations_search_location_result_found).to_be_visible(timeout=25000)
     print("Verified Records Found text is visible after searching for locations in United States")
     print("Ended test_OrganizationSearchLocations transaction")
 

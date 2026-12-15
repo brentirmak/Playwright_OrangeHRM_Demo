@@ -41,6 +41,7 @@ class AdminOrganizationPage:
         self.admin_organization_locations_country_dropdown = page.locator("xpath=//i[@class='oxd-icon bi-caret-down-fill oxd-select-text--arrow']")
         self.admin_organization_locations_united_states_option = page.get_by_role("listbox").get_by_text("United States", exact=True)
         self.admin_organization_locations_search_button = page.locator("xpath=//button[contains(.,'Search')]")
+        self.admin_organization_locations_search_location_result_found = page.locator("xpath=//span[contains(., 'Record Found') or contains(., 'Records Found')]")
 
         # Add Location identifiers
         self.admin_organizations_locations_add_button = page.locator("xpath=//button[contains(.,'Add')]")
@@ -116,8 +117,9 @@ class AdminOrganizationPage:
     def click_admin_organization_locations_country_dropdown(self):
         self.admin_organization_locations_country_dropdown.click()
 
-    def select_admin_organization_locations_united_states_option(self):
-        self.admin_organization_locations_united_states_option.click()
+    def select_admin_organization_locations_country_option(self, country):
+        if country == "United States":
+            self.admin_organization_locations_united_states_option.click()
 
     def click_admin_organization_locations_search_button(self):
         self.admin_organization_locations_search_button.click()
