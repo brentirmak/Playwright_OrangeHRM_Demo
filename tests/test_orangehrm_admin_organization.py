@@ -1,6 +1,40 @@
 '''
-(12/8) - 16 Tests
+(12/15) - 16 Tests
 Prerequisites: None
+
+1 - HomePage
+2 - LoginPage
+3 - CheckAdminConfigurationModuleStatus
+4 - CheckLocalizationSetup
+5 - OrganizationStructureDeptCleanup
+    test_data_dept_name = "Cloud Operations"
+6 - OrganizationLocationsLocationCleanup
+    test_data_org_location = "San Jose Development Center"
+7 - OrganizationGeneralInformation
+8 - OrganizationUpdateGeneralInformation
+    test_data_org_address1 = "1234 Baker Street"
+    test_data_org_address2 = "Suite 999"
+    test_data_org_city = "San Mateo"
+    test_data_org_state = "CA"
+    test_data_org_zip = "94401"
+9 - OrganizationSearchLocations
+10 - OrganizationLocationsAddLocation
+    test_data_location_name = "San Jose Development Center"
+    test_data_location_city = "San Jose"
+    test_data_location_state = "CA"
+    test_data_location_zip = "95112"
+    test_data_location_phone = "111-111-1111"
+11 - OrganizationLocationsModifyLocation
+    test_data_location_name = "San Jose Development Center"
+    test_data_location_phone = "555-555-5555"
+12 - OrganizationStructure
+13 - OrganizationStructureAddDept
+    test_data_dept_name = "Cloud Operations"
+14 - OrganizationStructureDeleteDept
+    test_data_dept_name = "Cloud Operations"
+15 - OrganizationLocationsDeleteLocation
+    test_data_location_name = "San Jose Development Center"
+16 - Logout
 '''
 from playwright.sync_api import Page, expect
 
@@ -121,23 +155,26 @@ def test_CheckLocalizationSetup(shared_page):
 
 def test_OrganizationStructureDeptCleanup(shared_page):
     print("\nStarting test_OrganizationStructureDeptCleanup transaction")
+
+    test_data_dept_name = "Cloud Operations"
+
     admin_organization_page = AdminOrganizationPage(shared_page)
     print("Will click on Admin menu")
     admin_organization_page.click_admin_menu()
-    print("Clicked on Admin menu")
-    print("Will click on Organization submenu")
+    print("Clicked on Admin menu - will click on Organization submenu")
     admin_organization_page.click_organization_submenu()
-    print("Clicked on Organization submenu")
+    print("Clicked on Organization submenu - will click on the Structure submenu")
     admin_organization_page.click_structure_submenu()
-    print("Clicked on Structure submenu")
+    print("Clicked on Structure submenu - will verify that the Organization Structure header is visible")
     expect(admin_organization_page.admin_organization_structure_header).to_be_visible(timeout=30000)
     print("Verified Organization Structure heading is visible on the Organization Structure page - will click on the Edit slider")
     admin_organization_page.click_admin_organization_structure_edit_slider()
     try:
         print("Clicked on the Edit slider - will proceed with the deletion of the test record")
-        admin_organization_page.click_org_trashbin_of_tobedeleted_item("Cloud Operations")
-        print("Entered the org name - will click on the delete org confirmation button")
+        admin_organization_page.click_org_trashbin_of_tobedeleted_item(test_data_dept_name)
+        print(f"Entered the org name ({test_data_dept_name}) - will click on the delete org confirmation button")
         admin_organization_page.click_org_delete_org_confirm_button()
+        print("Clicked on the delete org confirmation window - will verify that it was successfully deleted")
         expect(admin_organization_page.admin_organization_structure_delete_org_successfully_deleted_message).to_be_visible(timeout=20000)
         print("Verified that the org structure was successfully deleted")
     except:
@@ -146,20 +183,22 @@ def test_OrganizationStructureDeptCleanup(shared_page):
 
 def test_OrganizationLocationsLocationCleanup(shared_page):
     print("\nStarting test_OrganizationLocationsLocationCleanup transaction")
+
+    test_data_org_location = "San Jose Development Center"
+
     admin_organization_page = AdminOrganizationPage(shared_page)
     print("Will click on Admin menu")
     admin_organization_page.click_admin_menu()
-    print("Clicked on Admin menu")
-    print("Will click on Organization submenu")
+    print("Clicked on Admin menu - will click on Organization submenu")
     admin_organization_page.click_organization_submenu()
-    print("Clicked on Organization submenu")
+    print("Clicked on Organization submenu - will click on the Locations submenu")
     admin_organization_page.click_locations_submenu()
-    print("Clicked on Locations submenu")
+    print("Clicked on Locations submenu - will verify that the Locations header is visible")
     expect(admin_organization_page.admin_organizations_locations_header).to_be_visible(timeout=30000)
     print("Verified Locations heading is visible on the Locations page - will proceed with the deletion of the test record")
     try:
-        admin_organization_page.click_location_trashbin_of_tobedeleted_item("San Jose Development Center")
-        print("Entered the location name - will click on the delete location confirmation button")
+        admin_organization_page.click_location_trashbin_of_tobedeleted_item(test_data_org_location)
+        print(f"Entered the location name ({test_data_org_location}) - will click on the delete location confirmation button")
         admin_organization_page.click_location_delete_location_confirm_button()
         print("Clicked on the Delete Location confirmation button - will verify that a successfully deleted message is displayed")
         expect(admin_organization_page.admin_organizations_locations_delete_location_successfully_deleted_message).to_be_visible(timeout=10000)
@@ -177,11 +216,11 @@ def test_OrganizationGeneralInformation(shared_page):
     admin_organization_page = AdminOrganizationPage(shared_page)
     urls_page = URLsPage(shared_page)
     try:
-        print("First try - Will click on Admin menu")
+        print("1st try - Will click on Admin menu")
         admin_organization_page.click_admin_menu()
-        print("First try - Clicked on Admin menu - will verify that the System Users label is seen")
+        print("1st try - Clicked on Admin menu - will verify that the System Users label is seen")
         expect(admin_organization_page.admin_user_management_system_users_label).to_be_visible(timeout=30000)
-        print("First try - The System Users label is seen")
+        print("1st try - The System Users label is seen")
     except:
         print("2nd try - Will click on Admin menu")
         urls_page.go_to_admin_user_management_page()
@@ -190,15 +229,22 @@ def test_OrganizationGeneralInformation(shared_page):
         print("2nd try - The System Users label is seen")
     print("Will click on Organization submenu")
     admin_organization_page.click_organization_submenu()
-    print("Clicked on Organization submenu")
+    print("Clicked on Organization submenu - will click on the General Information submenu")
     admin_organization_page.click_general_information_submenu()
-    print("Clicked on General Information submenu")
+    print("Clicked on General Information submenu - will verify that the General Information header is displayed")
     expect(admin_organization_page.admin_organization_general_information_general_information_header).to_be_visible(timeout=20000)
     print("Verified General Information heading is visible on the General Information page")
     print("Ended test_OrganizationGeneralInformation transaction")
 
 def test_OrganizationUpdateGeneralInformation(shared_page):
     print("\nStarting test_OrganizationUpdateGeneralInformation transaction")
+
+    test_data_org_address1 = "1234 Baker Street"
+    test_data_org_address2 = "Suite 999"
+    test_data_org_city = "San Mateo"
+    test_data_org_state = "CA"
+    test_data_org_zip = "94401"
+
     admin_organization_page = AdminOrganizationPage(shared_page)
     print("Will click on Admin menu")
     admin_organization_page.click_admin_menu()
@@ -206,28 +252,28 @@ def test_OrganizationUpdateGeneralInformation(shared_page):
     expect(admin_organization_page.admin_user_management_system_users_label).to_be_visible(timeout=30000)
     print("System Users label is seen - Will click on Organization submenu")
     admin_organization_page.click_organization_submenu()
-    print("Clicked on Organization submenu")
+    print("Clicked on Organization submenu - will click on the General information submenu")
     admin_organization_page.click_general_information_submenu()
-    print("Clicked on General Information submenu")
+    print("Clicked on General Information submenu - will verify that the General Information header is displayed")
     expect(admin_organization_page.admin_organization_general_information_general_information_header).to_be_visible(timeout=20000)
     print("Verified General Information heading - will now click on the Edit slider")
     admin_organization_page.click_admin_organization_general_information_edit_slider()
     print("Clicked on the edit slider - will now edit the Address Street 1 field")
     admin_organization_page.click_admin_organization_general_information_address1_field()
-    admin_organization_page.enter_admin_organization_general_information_address1_value("1234 Baker Street")
-    print("Entered the Address 1 field - will now enter the Address Street 2 field")
+    admin_organization_page.enter_admin_organization_general_information_address1_value(test_data_org_address1)
+    print(f"Entered the Address 1 field ({test_data_org_address1}) - will now enter the Address Street 2 field")
     admin_organization_page.click_admin_organization_general_information_address2_field()
-    admin_organization_page.enter_admin_organization_general_information_address2_value("Suite 999")
-    print("Entered the Address 2 field - will now enter the City field")
+    admin_organization_page.enter_admin_organization_general_information_address2_value(test_data_org_address2)
+    print(f"Entered the Address 2 field ({test_data_org_address2}) - will now enter the City field")
     admin_organization_page.click_admin_organization_general_information_city_field()
-    admin_organization_page.enter_admin_organization_general_information_city_value("San Mateo")
-    print("Entered the City field - will now enter the State field")
+    admin_organization_page.enter_admin_organization_general_information_city_value(test_data_org_city)
+    print(f"Entered the City field ({test_data_org_city}) - will now enter the State field")
     admin_organization_page.click_admin_organization_general_information_state_field()
-    admin_organization_page.enter_admin_organization_general_information_state_value("CA")
-    print("Entered the State field - will now enter the ZipCode field")
+    admin_organization_page.enter_admin_organization_general_information_state_value(test_data_org_state)
+    print(f"Entered the State field ({test_data_org_state}) - will now enter the ZipCode field")
     admin_organization_page.click_admin_organization_general_information_zipcode_field()
-    admin_organization_page.enter_admin_organization_general_information_zipcode_value("94401")
-    print("Entered the zipcode field - will now click on the Save button")
+    admin_organization_page.enter_admin_organization_general_information_zipcode_value(test_data_org_zip)
+    print(f"Entered the zipcode field ({test_data_org_zip}) - will now click on the Save button")
     admin_organization_page.click_admin_organization_general_information_save_button()
     print("Clicked on the Save button - will confirm that the changes were saved")
     expect(admin_organization_page.admin_organization_general_information_successfully_updated_message).to_be_visible(timeout=20000)
@@ -245,15 +291,15 @@ def test_OrganizationSearchLocations(shared_page):
         expect(admin_organization_page.admin_user_management_system_users_label).to_be_visible(timeout=30000)
         print("1st try - System Users label is seen - Will click on Organization submenu")
         admin_organization_page.click_organization_submenu()
-        print("1st try - Clicked on Organization submenu")
+        print("1st try - Clicked on Organization submenu - will click on the Locations submenu")
         admin_organization_page.click_locations_submenu()
-        print("1st try - Clicked on Locations submenu")
+        print("1st try - Clicked on Locations submenu - will verify that the Locations header is visible")
         expect(admin_organization_page.admin_organizations_locations_header).to_be_visible(timeout=20000)
         print("Verified Locations heading is visible on the Locations page - will click on the Country dropdown")
     except:
         print("2nd try - Will go to Admin->Organization->Locations page via URL")
         urls_page.go_to_admin_organization_locations_page()
-        print("2nd try - Accessed the Admin->Organization->Locations page via URL")
+        print("2nd try - Accessed the Admin->Organization->Locations page via URL - will verify that the Locations header is visible")
         expect(admin_organization_page.admin_organizations_locations_header).to_be_visible(timeout=20000)
         print("Verified Locations heading is visible on the Locations page - will click on the Country dropdown")
     admin_organization_page.click_admin_organization_locations_country_dropdown()
@@ -268,6 +314,13 @@ def test_OrganizationSearchLocations(shared_page):
 
 def test_OrganizationLocationsAddLocation(shared_page):
     print("\nStarting test_OrganizationLocationsAddLocation transaction")
+
+    test_data_location_name = "San Jose Development Center"
+    test_data_location_city = "San Jose"
+    test_data_location_state = "CA"
+    test_data_location_zip = "95112"
+    test_data_location_phone = "111-111-1111"
+
     admin_organization_page = AdminOrganizationPage(shared_page)
     print("Will click on Admin menu")
     admin_organization_page.click_admin_menu()
@@ -275,9 +328,9 @@ def test_OrganizationLocationsAddLocation(shared_page):
     expect(admin_organization_page.admin_user_management_system_users_label).to_be_visible(timeout=30000)
     print("System Users label is seen - Will click on Organization submenu")
     admin_organization_page.click_organization_submenu()
-    print("Clicked on Organization submenu")
+    print("Clicked on Organization submenu - will click on the Locations submenu")
     admin_organization_page.click_locations_submenu()
-    print("Clicked on Locations submenu")
+    print("Clicked on Locations submenu - will verify that the Locations header is visible")
     expect(admin_organization_page.admin_organizations_locations_header).to_be_visible(timeout=20000)
     print("Verified Locations heading is visible on the Locations page - will click on the Add button")
     admin_organization_page.click_admin_organizations_locations_add_button()
@@ -285,23 +338,23 @@ def test_OrganizationLocationsAddLocation(shared_page):
     expect(admin_organization_page.admin_organizations_locations_add_location_header).to_be_visible(timeout=20000)
     print("Verified that the Add Location header is visible - will enter the Name value now")
     admin_organization_page.click_admin_organizations_locations_add_location_name_field()
-    admin_organization_page.enter_admin_organizations_locations_add_location_name_value("San Jose Development Center")
-    print("Entered the Location Name, will now enter the City")
+    admin_organization_page.enter_admin_organizations_locations_add_location_name_value(test_data_location_name)
+    print(f"Entered the Location Name ({test_data_location_name}) - will now enter the City")
     admin_organization_page.click_admin_organizations_locations_add_location_city_field()
-    admin_organization_page.enter_admin_organizations_locations_add_location_city_value("San Jose")
-    print("Entered the City - will now enter the State")
+    admin_organization_page.enter_admin_organizations_locations_add_location_city_value(test_data_location_city)
+    print(f"Entered the City ({test_data_location_city}) - will now enter the State")
     admin_organization_page.click_admin_organizations_locations_add_location_state_field()
-    admin_organization_page.enter_admin_organizations_locations_add_location_state_value("CA")
-    print("Entered the State - will now enter the Zip Code")
+    admin_organization_page.enter_admin_organizations_locations_add_location_state_value(test_data_location_state)
+    print(f"Entered the State ({test_data_location_state}) - will now enter the Zip Code")
     admin_organization_page.click_admin_organizations_locations_add_location_zip_field()
-    admin_organization_page.enter_admin_organizations_locations_add_location_zip_value("95112")
-    print("Entered the Zip Code - will now select the Country")
+    admin_organization_page.enter_admin_organizations_locations_add_location_zip_value(test_data_location_zip)
+    print(f"Entered the Zip Code ({test_data_location_zip}) - will now select the Country")
     admin_organization_page.click_admin_organizations_locations_add_location_country_dropdown()
     admin_organization_page.select_admin_organizations_locations_add_location_country_value()
     print("Entered the the Country - will enter the Phone Number")
     admin_organization_page.click_admin_organizations_locations_add_location_phone_field()
-    admin_organization_page.enter_admin_organizations_locations_add_location_phone_field("111-111-1111")
-    print("Entered the Phone Number - will now click on the Save button")
+    admin_organization_page.enter_admin_organizations_locations_add_location_phone_field(test_data_location_phone)
+    print(f"Entered the Phone Number ({test_data_location_phone}) - will now click on the Save button")
     admin_organization_page.click_admin_organizations_locations_add_location_save_button()
     print("Clicked on the Save button - will now confirm that the record was saved")
     expect(admin_organization_page.admin_organizations_locations_successfully_saved_message).to_be_visible(timeout=20000)
@@ -310,12 +363,16 @@ def test_OrganizationLocationsAddLocation(shared_page):
 
 def test_OrganizationLocationsModifyLocation(shared_page):
     print("\nStarting test_OrganizationLocationsModifyLocation transaction")
+
+    test_data_location_name = "San Jose Development Center"
+    test_data_location_phone = "555-555-5555"
+
     admin_organization_page = AdminOrganizationPage(shared_page)
     urls_page = URLsPage(shared_page)
     try:
-        print("First try - Will click on Admin menu")
+        print("1st try - Will click on Admin menu")
         admin_organization_page.click_admin_menu()
-        print("First try - Clicked on Admin menu - will verify that the System Users label is seen")
+        print("1st try - Clicked on Admin menu - will verify that the System Users label is seen")
         expect(admin_organization_page.admin_user_management_system_users_label).to_be_visible(timeout=30000)
     except:
         time.sleep(5)
@@ -325,18 +382,18 @@ def test_OrganizationLocationsModifyLocation(shared_page):
         expect(admin_organization_page.admin_user_management_system_users_label).to_be_visible(timeout=30000)
     print("System Users label is seen - Will click on Organization submenu")
     admin_organization_page.click_organization_submenu()
-    print("Clicked on Organization submenu")
+    print("Clicked on Organization submenu - will click on the Locations submenu")
     admin_organization_page.click_locations_submenu()
-    print("Clicked on Locations submenu")
+    print("Clicked on Locations submenu - will verify that the Locations header is visible")
     expect(admin_organization_page.admin_organizations_locations_header).to_be_visible(timeout=20000)
     print("Verified Locations heading is visible on the Locations page - will click on the to be modified record")
-    admin_organization_page.click_location_pencil_icon_of_tobemodified_item("San Jose Development Center")
-    print("Clicked on the pencil icon for the location - will verify that we're on the Edit page")
+    admin_organization_page.click_location_pencil_icon_of_tobemodified_item(test_data_location_name)
+    print(f"Clicked on the pencil icon for the location ({test_data_location_name}) - will verify that we're on the Edit page")
     expect(admin_organization_page.admin_organizations_locations_edit_location_header).to_be_visible(timeout=20000)
     print("Verified that we're on the Edit Location page - will edit the phone number")
     admin_organization_page.click_admin_organizations_locations_edit_location_phone_field()
-    admin_organization_page.enter_admin_organizations_locations_edit_location_phone_field("555-555-5555")
-    print("Entered the Phone Number - will now click on the Save button")
+    admin_organization_page.enter_admin_organizations_locations_edit_location_phone_field(test_data_location_phone)
+    print(f"Entered the Phone Number ({test_data_location_phone}) - will now click on the Save button")
     admin_organization_page.click_admin_organizations_locations_edit_location_save_button()
     print("Clicked on the Save button - will now confirm that the record was saved")
     expect(admin_organization_page.admin_organizations_locations_successfully_updated_message).to_be_visible(timeout=20000)
@@ -348,9 +405,9 @@ def test_OrganizationStructure(shared_page):
     admin_organization_page = AdminOrganizationPage(shared_page)
     urls_page = URLsPage(shared_page)
     try:
-        print("First try - Will click on Admin menu")
+        print("1st try - Will click on Admin menu")
         admin_organization_page.click_admin_menu()
-        print("First try - Clicked on Admin menu - will verify that the System Users label is seen")
+        print("1st try - Clicked on Admin menu - will verify that the System Users label is seen")
         expect(admin_organization_page.admin_user_management_system_users_label).to_be_visible(timeout=30000)
     except:
         print("2nd try - Will access the Admin landing page via URL")
@@ -359,26 +416,28 @@ def test_OrganizationStructure(shared_page):
         expect(admin_organization_page.admin_user_management_system_users_label).to_be_visible(timeout=30000)
     print("System Users label is seen - Will click on Organization submenu")
     admin_organization_page.click_organization_submenu()
-    print("Clicked on Organization submenu")
+    print("Clicked on Organization submenu - will click on the Structure submenu")
     admin_organization_page.click_structure_submenu()
-    print("Clicked on Structure submenu")
+    print("Clicked on Structure submenu - will verify that the Organization Structure header is visible")
     expect(admin_organization_page.admin_organization_structure_header).to_be_visible(timeout=20000)
     print("Verified Organization Structure heading is visible on the Organization Structure page")
     print("Ended test_OrganizationStructure transaction")
 
 def test_OrganizationStructureAddDept(shared_page):
     print("\nStarting test_OrganizationStructureAddDept transaction")
+
+    test_data_dept_name = "Cloud Operations"
+
     admin_organization_page = AdminOrganizationPage(shared_page)
     print("Will click on Admin menu")
     admin_organization_page.click_admin_menu()
     print("Clicked on Admin menu - will verify that the System Users label is seen")
     expect(admin_organization_page.admin_user_management_system_users_label).to_be_visible(timeout=30000)
-    print("System Users label is seen - Will click on Organization submenu")
-    print("Will click on Organization submenu")
+    print("System Users label is seen - will click on Organization submenu")
     admin_organization_page.click_organization_submenu()
-    print("Clicked on Organization submenu")
+    print("Clicked on Organization submenu - will click on the Structure submenu")
     admin_organization_page.click_structure_submenu()
-    print("Clicked on Structure submenu")
+    print("Clicked on Structure submenu - will verify that the Organization Structure header is visible")
     expect(admin_organization_page.admin_organization_structure_header).to_be_visible(timeout=20000)
     print("Verified Organization Structure heading is visible on the Organization Structure page - will click on the Edit slider")
     admin_organization_page.click_admin_organization_structure_edit_slider()
@@ -387,8 +446,8 @@ def test_OrganizationStructureAddDept(shared_page):
     print("Clicked on the Add button - will verify that we're on the Add Organization Unit screen")
     expect(admin_organization_page.admin_organization_structure_add_organization_unit_header).to_be_visible(timeout=20000)
     print("Verified that we're on the Add Organization Unit screen - will enter Name")
-    admin_organization_page.enter_admin_organization_structure_add_organization_unit_name("Cloud Operations")
-    print("Entered the organization unit name - will click on the Save button")
+    admin_organization_page.enter_admin_organization_structure_add_organization_unit_name(test_data_dept_name)
+    print(f"Entered the organization unit name ({test_data_dept_name}) - will click on the Save button")
     admin_organization_page.click_admin_organization_structure_save_button()
     print("Clicked on the Save button - will verify that a successful message was displayed")
     expect(admin_organization_page.admin_organization_structure_successfully_saved_message).to_be_visible(timeout=20000)
@@ -397,6 +456,9 @@ def test_OrganizationStructureAddDept(shared_page):
 
 def test_OrganizationStructureDeleteDept(shared_page):
     print("\nStarting test_OrganizationStructureDeleteDept transaction")
+
+    test_data_dept_name = "Cloud Operations"
+
     admin_organization_page = AdminOrganizationPage(shared_page)
     print("Will click on Admin menu")
     admin_organization_page.click_admin_menu()
@@ -404,15 +466,15 @@ def test_OrganizationStructureDeleteDept(shared_page):
     expect(admin_organization_page.admin_user_management_system_users_label).to_be_visible(timeout=30000)
     print("System Users label is seen - Will click on Organization submenu")
     admin_organization_page.click_organization_submenu()
-    print("Clicked on Organization submenu")
+    print("Clicked on Organization submenu - will click on the Structure submenu")
     admin_organization_page.click_structure_submenu()
-    print("Clicked on Structure submenu")
+    print("Clicked on Structure submenu - will verify that the Organization Structure header is visible")
     expect(admin_organization_page.admin_organization_structure_header).to_be_visible(timeout=20000)
     print("Verified Organization Structure heading is visible on the Organization Structure page - will click on the Edit slider")
     admin_organization_page.click_admin_organization_structure_edit_slider()
     print("Clicked on the Edit slider - will proceed with the deletion of the test record")
-    admin_organization_page.click_org_trashbin_of_tobedeleted_item("Cloud Operations")
-    print("Entered the org name - will click on the delete org confirmation button")
+    admin_organization_page.click_org_trashbin_of_tobedeleted_item(test_data_dept_name)
+    print(f"Entered the org name ({test_data_dept_name}) - will click on the delete org confirmation button")
     admin_organization_page.click_org_delete_org_confirm_button()
     expect(admin_organization_page.admin_organization_structure_delete_org_successfully_deleted_message).to_be_visible(timeout=20000)
     print("Verified that the org structure was successfully deleted")
@@ -420,20 +482,23 @@ def test_OrganizationStructureDeleteDept(shared_page):
 
 def test_OrganizationLocationsDeleteLocation(shared_page):
     print("\nStarting test_OrganizationLocationsDeleteLocation transaction")
+
+    test_data_location_name = "San Jose Development Center"
+
     admin_organization_page = AdminOrganizationPage(shared_page)
     print("Will click on Admin menu")
     admin_organization_page.click_admin_menu()
     print("Clicked on Admin menu - will verify that the System Users label is seen")
     expect(admin_organization_page.admin_user_management_system_users_label).to_be_visible(timeout=30000)
-    print("System Users label is seen - Will click on Organization submenu")
+    print("System Users label is seen - will click on Organization submenu")
     admin_organization_page.click_organization_submenu()
-    print("Clicked on Organization submenu")
+    print("Clicked on Organization submenu - will click on the Locations submenu")
     admin_organization_page.click_locations_submenu()
-    print("Clicked on Locations submenu")
+    print("Clicked on Locations submenu - will verify that the Locations header is visible")
     expect(admin_organization_page.admin_organizations_locations_header).to_be_visible(timeout=20000)
     print("Verified Locations heading is visible on the Locations page - will proceed with the deletion of the test record")
-    admin_organization_page.click_location_trashbin_of_tobedeleted_item("San Jose Development Center")
-    print("Entered the location name - will click on the delete location confirmation button")
+    admin_organization_page.click_location_trashbin_of_tobedeleted_item(test_data_location_name)
+    print(f"Entered the location name ({test_data_location_name}) - will click on the delete location confirmation button")
     admin_organization_page.click_location_delete_location_confirm_button()
     print("Clicked on the Delete Location confirmation button - will verify that a successfully deleted message is displayed")
     expect(admin_organization_page.admin_organizations_locations_delete_location_successfully_deleted_message).to_be_visible(timeout=10000)
