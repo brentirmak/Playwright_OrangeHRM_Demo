@@ -111,8 +111,8 @@ class AdminNationalitiesCorporateBrandingPage:
     def click_corporate_branding_primary_color_field(self):
         self.corporate_branding_primary_color_field.click()
 
-    def enter_corporate_branding_primary_color_value(self):
-        self.corporate_branding_primary_color_field.fill("#15f4e9")
+    def enter_corporate_branding_primary_color_value(self, primary_color):
+        self.corporate_branding_primary_color_field.fill(primary_color)
 
     def click_corporate_branding_primary_font_color(self):
         self.corporate_branding_primary_font_color.click()
@@ -120,8 +120,8 @@ class AdminNationalitiesCorporateBrandingPage:
     def click_corporate_branding_primary_font_color_field(self):
         self.corporate_branding_primary_font_color_field.click()
 
-    def enter_corporate_branding_primary_font_color_value(self):
-        self.corporate_branding_primary_font_color_field.fill("#060000")
+    def enter_corporate_branding_primary_font_color_value(self, primary_font_color):
+        self.corporate_branding_primary_font_color_field.fill(primary_font_color)
 
     def click_corporate_branding_primary_gradient_color1(self):
         self.corporate_branding_primary_gradient_color1.click()
@@ -129,8 +129,8 @@ class AdminNationalitiesCorporateBrandingPage:
     def click_corporate_branding_primary_gradient_color1_field(self):
         self.corporate_branding_primary_gradient_color1_field.click()
 
-    def enter_corporate_branding_primary_gradient_color1_value(self):
-        self.corporate_branding_primary_gradient_color1_field.fill("#60ff0b")
+    def enter_corporate_branding_primary_gradient_color1_value(self, primary_gradient_color1):
+        self.corporate_branding_primary_gradient_color1_field.fill(primary_gradient_color1)
 
     def click_corporate_branding_primary_gradient_color2(self):
         self.corporate_branding_primary_gradient_color2.click()
@@ -138,8 +138,8 @@ class AdminNationalitiesCorporateBrandingPage:
     def click_corporate_branding_primary_gradient_color2_field(self):
         self.corporate_branding_primary_gradient_color2_field.click()
 
-    def enter_corporate_branding_primary_gradient_color2_value(self):
-        self.corporate_branding_primary_gradient_color2_field.fill("#2d17f3")
+    def enter_corporate_branding_primary_gradient_color2_value(self, primary_gradient_color2):
+        self.corporate_branding_primary_gradient_color2_field.fill(primary_gradient_color2)
 
     def click_corporate_branding_secondary_font_color(self):
         self.corporate_branding_secondary_font_color.click()
@@ -147,8 +147,8 @@ class AdminNationalitiesCorporateBrandingPage:
     def click_corporate_branding_secondary_font_color_field(self):
         self.corporate_branding_secondary_font_color_field.click()
 
-    def enter_corporate_branding_secondary_font_color_value(self):
-        self.corporate_branding_secondary_font_color_field.fill("#e2c90e")
+    def enter_corporate_branding_secondary_font_color_value(self, secondary_font_color):
+        self.corporate_branding_secondary_font_color_field.fill(secondary_font_color)
 
     def click_corporate_branding_secondary_color(self):
         self.corporate_branding_secondary_color.click()
@@ -156,8 +156,8 @@ class AdminNationalitiesCorporateBrandingPage:
     def click_corporate_branding_secondary_color_field(self):
         self.corporate_branding_secondary_color_field.click()
     
-    def enter_corporate_branding_secondary_color_value(self):
-        self.corporate_branding_secondary_color_field.fill("#d91442")
+    def enter_corporate_branding_secondary_color_value(self, secondary_color):
+        self.corporate_branding_secondary_color_field.fill(secondary_color)
 
     def click_corporate_branding_publish_button(self):
         self.corporate_branding_publish_button.click()

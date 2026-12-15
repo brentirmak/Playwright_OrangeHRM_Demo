@@ -1,5 +1,6 @@
 '''
-12/8/26 - 15 transactions
+12/15/26 - 15 transactions
+
 1 - HomePage
 2 - LoginPage
 3 - CheckAdminConfigurationModuleStatus
@@ -7,13 +8,21 @@
 5 - NationalitiesCleanupNationality
 6 - AccessNationalitiesCorporateBranding
 7 - CorporateBrandingUpdatePrimaryColor
+    test_data_primary_color = "#15f4e9"
 8 - CorporateBrandingUpdateSecondaryColor
+    test_data_secondary_color = "#d91442"
 9 - CorporateBrandingUpdatePrimaryFontColor
+    test_data_primary_font_color = "#060000"
 10 - CorporateBrandingUpdateSecondaryFontColor
+    test_data_secondary_font_color = "#e2c90e"
 11 - CorporateBrandingUpdatePrimaryGradientColor1
+    test_data_primary_gradient_color1 = "#60ff0b"
 12 - CorporateBrandingUpdatePrimaryGradientColor2
+    test_data_primary_gradient_color2 = "#2d17f3"
 13 - NationalitiesAddNationality
+    test_data_nationality_name = "US Citizen"
 14 - NationalitiesDeleteNationality
+    test_data_nationality_name = "US Citizen"
 15 - Logout
 '''
 from playwright.sync_api import Page, expect
@@ -127,6 +136,8 @@ def test_CheckLocalizationSetup(shared_page):
 # END PRECONDITION SETUP - No Input Data Required
 #
 
+test_data_nationality_name = "US Citizen"
+
 def test_NationalitiesCleanupNationality(shared_page):
     print("\nStarting test_NationalitiesCleanupNationality transaction")
     admin_nationalities_corporate_branding_page = AdminNationalitiesCorporateBrandingPage(shared_page)
@@ -137,11 +148,9 @@ def test_NationalitiesCleanupNationality(shared_page):
     print("Clicked on the Nationalities submenu - will now click on the pagination to go to the very end")
     admin_nationalities_corporate_branding_page.click_nationalities_pagination_button()
     print("Clicked on the pagination button - will now select the record to be deleted")
-    print("Navigated to the page - will now delete the specific nationality record")
     try:
-        nationality_name = "US Citizen" 
-        admin_nationalities_corporate_branding_page.delete_nationality_by_name(nationality_name)
-        print("Clicked on the Delete confirmation button - will confirm the Successful Deletion toast message")
+        admin_nationalities_corporate_branding_page.delete_nationality_by_name(test_data_nationality_name)
+        print("Clicked on the Delete confirmation button for US Citizen - will confirm the Successful Deletion toast message")
         expect(admin_nationalities_corporate_branding_page.nationalities_successfully_deleted_message).to_be_visible(timeout=20000)
         print("The new Nationality was successfully deleted")   
     except:
@@ -166,6 +175,9 @@ def test_AccessNationalitiesCorporateBranding(shared_page):
 
 def test_CorporateBrandingUpdatePrimaryColor(shared_page):
     print("\nStarting test_CorporateBrandingUpdatePrimaryColor transaction")
+
+    test_data_primary_color = "#15f4e9"
+
     admin_nationalities_corporate_branding_page = AdminNationalitiesCorporateBrandingPage(shared_page)
     print("Will click on Admin menu")
     admin_nationalities_corporate_branding_page.click_admin_menu()
@@ -177,7 +189,7 @@ def test_CorporateBrandingUpdatePrimaryColor(shared_page):
     admin_nationalities_corporate_branding_page.click_corporate_branding_primary_color()
     print("Clicked on primary color icon - will now enter a new HEX value")
     admin_nationalities_corporate_branding_page.click_corporate_branding_primary_color_field()
-    admin_nationalities_corporate_branding_page.enter_corporate_branding_primary_color_value()
+    admin_nationalities_corporate_branding_page.enter_corporate_branding_primary_color_value(test_data_primary_color)
     print("Entered a new HEX value for the primary color - will click on the Publish button")
     admin_nationalities_corporate_branding_page.click_corporate_branding_publish_button()
     print("Clicked on the Publish button - will verify that the toast message was displayed")
@@ -187,6 +199,9 @@ def test_CorporateBrandingUpdatePrimaryColor(shared_page):
 
 def test_CorporateBrandingUpdateSecondaryColor(shared_page):
     print("\nStarting test_CorporateBrandingUpdateSecondaryColor transaction")
+
+    test_data_secondary_color = "#d91442"
+
     admin_nationalities_corporate_branding_page = AdminNationalitiesCorporateBrandingPage(shared_page)
     print("Will click on Admin menu")
     admin_nationalities_corporate_branding_page.click_admin_menu()
@@ -198,7 +213,7 @@ def test_CorporateBrandingUpdateSecondaryColor(shared_page):
     admin_nationalities_corporate_branding_page.click_corporate_branding_secondary_color()
     print("Clicked on secondary color icon - will now enter a new HEX value")
     admin_nationalities_corporate_branding_page.click_corporate_branding_secondary_color_field()
-    admin_nationalities_corporate_branding_page.enter_corporate_branding_secondary_color_value()
+    admin_nationalities_corporate_branding_page.enter_corporate_branding_secondary_color_value(test_data_secondary_color)
     print("Entered a new HEX value for the secondary color - will click on the Publish button")
     admin_nationalities_corporate_branding_page.click_corporate_branding_publish_button()
     print("Clicked on the Publish button - will verify that the toast message was displayed")
@@ -208,6 +223,9 @@ def test_CorporateBrandingUpdateSecondaryColor(shared_page):
 
 def test_CorporateBrandingUpdatePrimaryFontColor(shared_page):
     print("\nStarting test_CorporateBrandingUpdatePrimaryFontColor transaction")
+
+    test_data_primary_font_color = "#060000"
+
     admin_nationalities_corporate_branding_page = AdminNationalitiesCorporateBrandingPage(shared_page)
     print("Will click on Admin menu")
     admin_nationalities_corporate_branding_page.click_admin_menu()
@@ -219,7 +237,7 @@ def test_CorporateBrandingUpdatePrimaryFontColor(shared_page):
     admin_nationalities_corporate_branding_page.click_corporate_branding_primary_font_color()
     print("Clicked on primary color icon - will now enter a new HEX value")
     admin_nationalities_corporate_branding_page.click_corporate_branding_primary_font_color_field()
-    admin_nationalities_corporate_branding_page.enter_corporate_branding_primary_font_color_value()
+    admin_nationalities_corporate_branding_page.enter_corporate_branding_primary_font_color_value(test_data_primary_font_color)
     print("Entered a new HEX value for the primary font color - will click on the Publish button")
     admin_nationalities_corporate_branding_page.click_corporate_branding_publish_button()
     print("Clicked on the Publish button - will verify that the toast message was displayed")
@@ -229,6 +247,9 @@ def test_CorporateBrandingUpdatePrimaryFontColor(shared_page):
 
 def test_CorporateBrandingUpdateSecondaryFontColor(shared_page):
     print("\nStarting test_CorporateBrandingUpdateSecondaryFontColor transaction")
+
+    test_data_secondary_font_color = "#e2c90e"
+
     admin_nationalities_corporate_branding_page = AdminNationalitiesCorporateBrandingPage(shared_page)
     print("Will click on Admin menu")
     admin_nationalities_corporate_branding_page.click_admin_menu()
@@ -240,7 +261,7 @@ def test_CorporateBrandingUpdateSecondaryFontColor(shared_page):
     admin_nationalities_corporate_branding_page.click_corporate_branding_secondary_font_color()
     print("Clicked on secondary color icon - will now enter a new HEX value")
     admin_nationalities_corporate_branding_page.click_corporate_branding_secondary_font_color_field()
-    admin_nationalities_corporate_branding_page.enter_corporate_branding_secondary_font_color_value()
+    admin_nationalities_corporate_branding_page.enter_corporate_branding_secondary_font_color_value(test_data_secondary_font_color)
     print("Entered a new HEX value for the secondary font color - will click on the Publish button")
     admin_nationalities_corporate_branding_page.click_corporate_branding_publish_button()
     print("Clicked on the Publish button - will verify that the toast message was displayed")
@@ -251,6 +272,9 @@ def test_CorporateBrandingUpdateSecondaryFontColor(shared_page):
 def test_CorporateBrandingUpdatePrimaryGradientColor1(shared_page):
     print("\nStarting test_CorporateBrandingUpdatePrimaryGradientColor1 transaction")
     admin_nationalities_corporate_branding_page = AdminNationalitiesCorporateBrandingPage(shared_page)
+
+    test_data_primary_gradient_color1 = "#60ff0b"
+
     print("Will click on Admin menu")
     admin_nationalities_corporate_branding_page.click_admin_menu()
     print("Clicked on Admin menu - will now click on Corporate Branding submenu")
@@ -261,7 +285,7 @@ def test_CorporateBrandingUpdatePrimaryGradientColor1(shared_page):
     admin_nationalities_corporate_branding_page.click_corporate_branding_primary_gradient_color1()
     print("Clicked on primary gradient color1 icon - will now enter a new HEX value")
     admin_nationalities_corporate_branding_page.click_corporate_branding_primary_gradient_color1_field()
-    admin_nationalities_corporate_branding_page.enter_corporate_branding_primary_gradient_color1_value()
+    admin_nationalities_corporate_branding_page.enter_corporate_branding_primary_gradient_color1_value(test_data_primary_gradient_color1)
     print("Entered a new HEX value for the primary gradient color1 - will click on the Publish button")
     admin_nationalities_corporate_branding_page.click_corporate_branding_publish_button()
     print("Clicked on the Publish button - will verify that the toast message was displayed")
@@ -272,6 +296,9 @@ def test_CorporateBrandingUpdatePrimaryGradientColor1(shared_page):
 def test_CorporateBrandingUpdatePrimaryGradientColor2(shared_page):
     print("\nStarting test_CorporateBrandingUpdatePrimaryGradientColor2 transaction")
     admin_nationalities_corporate_branding_page = AdminNationalitiesCorporateBrandingPage(shared_page)
+
+    test_data_primary_gradient_color2 = "#2d17f3"
+
     print("Will click on Admin menu")
     admin_nationalities_corporate_branding_page.click_admin_menu()
     print("Clicked on Admin menu - will now click on Corporate Branding submenu")
@@ -282,7 +309,7 @@ def test_CorporateBrandingUpdatePrimaryGradientColor2(shared_page):
     admin_nationalities_corporate_branding_page.click_corporate_branding_primary_gradient_color2()
     print("Clicked on primary gradient color2 icon - will now enter a new HEX value")
     admin_nationalities_corporate_branding_page.click_corporate_branding_primary_gradient_color2_field()
-    admin_nationalities_corporate_branding_page.enter_corporate_branding_primary_gradient_color2_value()
+    admin_nationalities_corporate_branding_page.enter_corporate_branding_primary_gradient_color2_value(test_data_primary_gradient_color2)
     print("Entered a new HEX value for the primary gradient color2 - will click on the Publish button")
     admin_nationalities_corporate_branding_page.click_corporate_branding_publish_button()
     print("Clicked on the Publish button - will verify that the toast message was displayed")
@@ -292,6 +319,9 @@ def test_CorporateBrandingUpdatePrimaryGradientColor2(shared_page):
     
 def test_NationalitiesAddNationality(shared_page):
     print("\nStarting test_NationalitiesAddNationality transaction")
+
+    test_data_nationality_name = "US Citizen"
+
     admin_nationalities_corporate_branding_page = AdminNationalitiesCorporateBrandingPage(shared_page)
     print("Will click on Admin menu")
     admin_nationalities_corporate_branding_page.click_admin_menu()
@@ -305,8 +335,8 @@ def test_NationalitiesAddNationality(shared_page):
     expect(admin_nationalities_corporate_branding_page.nationalities_add_nationality_header).to_be_visible(timeout=25000)
     print("Verified that the Add Nationality header is visible - will click on the Name field")                                                                                                           
     admin_nationalities_corporate_branding_page.click_nationalities_add_nationality_field()
-    admin_nationalities_corporate_branding_page.enter_nationalities_add_nationality_value("US Citizen")
-    print("Entered the new nationality value - will click on the Save button")
+    admin_nationalities_corporate_branding_page.enter_nationalities_add_nationality_value(test_data_nationality_name)
+    print(f"Entered the new nationality value ({test_data_nationality_name}) - will click on the Save button")
     admin_nationalities_corporate_branding_page.click_nationalities_save_button()
     print("Clicked on the Save button - will verify that the toast message was displayed")
     expect(admin_nationalities_corporate_branding_page.nationalities_successfully_saved_message).to_be_visible(timeout=20000)
@@ -315,6 +345,9 @@ def test_NationalitiesAddNationality(shared_page):
 
 def test_NationalitiesDeleteNationality(shared_page):
     print("\nStarting test_NationalitiesDeleteNationality transaction")
+
+    test_data_nationality_name = "US Citizen"
+
     admin_nationalities_corporate_branding_page = AdminNationalitiesCorporateBrandingPage(shared_page)
     print("Will click on Admin menu")
     admin_nationalities_corporate_branding_page.click_admin_menu()
@@ -326,8 +359,7 @@ def test_NationalitiesDeleteNationality(shared_page):
     admin_nationalities_corporate_branding_page.click_nationalities_pagination_button()
     print("Clicked on the pagination button - will now select the record to be deleted")
     print("Navigated to the page - will now delete the specific nationality record")
-    nationality_name = "US Citizen" 
-    admin_nationalities_corporate_branding_page.delete_nationality_by_name(nationality_name)
+    admin_nationalities_corporate_branding_page.delete_nationality_by_name(test_data_nationality_name)
     print("Clicked on the Delete confirmation button - will confirm the Successful Deletion toast message")
     expect(admin_nationalities_corporate_branding_page.nationalities_successfully_deleted_message).to_be_visible(timeout=20000)
     print("Verified that the toast message was displayed - the new Nationality was successfully deleted")    
