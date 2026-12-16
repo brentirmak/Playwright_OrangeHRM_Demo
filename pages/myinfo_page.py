@@ -177,9 +177,11 @@ class MyInfoPage:
         
         self.qualifications_add_license_issued_date_field = page.get_by_role("textbox", name="yyyy-dd-mm").first
         self.qualifications_add_license_issued_date_field_alt1 = page.get_by_role("textbox", name="yyyy-mm-dd").first
+        self.qualifications_add_license_issued_date_field_alt2 = page.get_by_role("textbox", name="dd-mm-yyyy").first
         
         self.qualifications_add_license_expiry_date_field = page.get_by_role("textbox", name="yyyy-dd-mm").nth(1)
         self.qualifications_add_license_expiry_date_field_alt1 = page.get_by_role("textbox", name="yyyy-mm-dd").nth(1)
+        self.qualifications_add_license_expiry_date_field_alt2 = page.get_by_role("textbox", name="dd-mm-yyyy").nth(1)
 
         self.qualifications_add_license_save_button = page.locator("xpath=//button[@type='submit'][contains(.,'Save')]")
         self.qualifications_license_successfully_saved_message = page.locator("xpath=//p[contains(.,'Successfully Saved')]")
@@ -742,40 +744,56 @@ class MyInfoPage:
     def click_qualifications_add_license_license_number_field(self):
         self.qualifications_add_license_license_number_field.click()
 
-    def enter_qualifications_add_license_license_number_value(self):
-        self.qualifications_add_license_license_number_field.fill("123456789")
+    def enter_qualifications_add_license_license_number_value(self, license_number):
+        self.qualifications_add_license_license_number_field.fill(license_number)
 
     def click_qualifications_add_license_issued_date_field(self):
         try:
             print("Trying the 1st date format")
             self.qualifications_add_license_issued_date_field.click()
         except:
-            print("Trying the 2nd date format")
-            self.qualifications_add_license_issued_date_field_alt1.click()
+            try:
+                print("Trying the 2nd date format")
+                self.qualifications_add_license_issued_date_field_alt1.click()
+            except:
+                print("Trying the 3rd date format")
+                self.qualifications_add_license_issued_date_field_alt2.click()
 
-    def enter_qualifications_add_license_issued_date_value(self):
+    def enter_qualifications_add_license_issued_date_value(self, license_issued_date):
         try:
             print("Trying the 1st date format")
             self.qualifications_add_license_issued_date_field.fill("2024-01-01")
         except:
-            print("Trying the 2nd date format")
-            self.qualifications_add_license_issued_date_field_alt1.fill("2024-01-01")
+            try:
+                print("Trying the 2nd date format")
+                self.qualifications_add_license_issued_date_field_alt1.fill("2024-01-01")
+            except:
+                print("Trying the 3rd date format")
+                self.qualifications_add_license_issued_date_field_alt2.fill("01-01-2024")
 
     def click_qualifications_add_license_expiry_date_field(self):
         try:
             print("Trying the 1st date format")
             self.qualifications_add_license_expiry_date_field.click()
         except:
-            print("Trying the 2nd date format")
-            self.qualifications_add_license_expiry_date_field_alt1.click()
+            try:
+                print("Trying the 2nd date format")
+                self.qualifications_add_license_expiry_date_field_alt1.click()
+            except:
+                print("Trying the 3rd date format")
+                self.qualifications_add_license_expiry_date_field_alt2.click()
 
-    def enter_qualifications_add_license_expiry_date_value(self):
+    def enter_qualifications_add_license_expiry_date_value(self, license_expiry_date):
         try:
             print("Trying the 1st date format")
-            self.qualifications_add_license_expiry_date_field.fill("2030-12-12")
+            self.qualifications_add_license_expiry_date_field.fill(license_expiry_date)
         except:
-            print("Trying the 2nd date format")
-            self.qualifications_add_license_expiry_date_field_alt1.fill("2030-12-12")
+            try:
+                print("Trying the 2nd date format")
+                self.qualifications_add_license_expiry_date_field_alt1.fill(license_expiry_date)
+            except:
+                print("Trying the 3rd date format")
+                self.qualifications_add_license_expiry_date_field_alt2.fill(license_expiry_date)
 
     def click_qualifications_add_license_save_button(self):
         self.qualifications_add_license_save_button.click()
