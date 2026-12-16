@@ -600,6 +600,9 @@ def test_AccessMyInfoSection(shared_page):
 
 def test_MyInfoChangeProfilePicture(shared_page):
     print("\nStarting test_MyInfoChangeProfilePicture transaction")
+
+    test_data_profile_picture = "myinfo_profile_picture.jpg"
+
     myinfo_page = MyInfoPage(shared_page)
     print("Will access the My Info section/page")
     myinfo_page.click_myinfo_menu()
@@ -610,7 +613,7 @@ def test_MyInfoChangeProfilePicture(shared_page):
     print("Clicked on the profile picture - will verify we're on the Change Profile Picture screen")
     expect(myinfo_page.myinfo_change_picture_header).to_be_visible(timeout=35000)
     print("Verified that we're on the Change Profile Picture screen - will now click on the picture to upload a new picture")
-    image_path = Path(__file__).parent / "resources" / "myinfo_profile_picture.jpg"
+    image_path = Path(__file__).parent / "resources" / test_data_profile_picture
     print(f"Uploading profile picture from: {image_path}")
     myinfo_page.upload_profile_picture(str(image_path))
     print("Uploaded picture - will now click on the Save button")
@@ -1124,6 +1127,7 @@ def test_MyInfoAddQualificationsEducation(shared_page):
 def test_MyInfoAddQualificationsSkills(shared_page):
     print("\nStarting test_MyInfoAddQualificationsSkills transaction")
 
+    test_data_qualifications_skill_name = "Content Creation"
     test_data_qualifications_years_of_experience = "5"
     test_data_qualifications_comments = "This is a test"
 
@@ -1143,8 +1147,8 @@ def test_MyInfoAddQualificationsSkills(shared_page):
     print("Verified that the Add Skills header was displayed - will click on the Skill dropdown")
     myinfo_page.click_qualifications_add_skill_skill_dropdown()
     print("Clicked on the Skill dropdown - will select the Content Creation option")
-    myinfo_page.select_qualifications_add_skill_skill_dropdown_content_creation_option()
-    print("Selected the content creation option from the dropdown - will click on the Experience field")
+    myinfo_page.select_qualifications_add_skill_skill_dropdown_value(test_data_qualifications_skill_name)
+    print(f"Selected the {test_data_qualifications_skill_name} option from the dropdown - will click on the Experience field")
     myinfo_page.click_qualifications_add_skill_years_of_experience_field()
     print("Clicked on the Experience field - will enter the years of experience")
     myinfo_page.enter_qualifications_add_skill_years_of_experience_value(test_data_qualifications_years_of_experience)
