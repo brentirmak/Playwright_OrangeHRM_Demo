@@ -1,11 +1,110 @@
-# 12/08/26
-# 44 subtransactions
+'''
+# 12/16/26 - 44 transactions
+1 - HomePage
+2 - LoginPage
+3 - CheckAdminConfigurationModuleStatus
+4 - CheckLocalizationSetup
+5 - CheckSkillPrerequisite
+    test_data_skill_name = "Content Creation"
+    test_data_skill_description = "Marketing Skill"
+6 - CheckQualificationsLicencesPrerequisite
+    test_data_license_name = "Microsoft Certified Systems Engineer (MCSE)"
+7 - MyInfoMembershipCleanup
+8 - MyInfoEmergencyContactCleanup
+9 - MyInfoDependentCleanup
+10 - MyInfoImmigrationDocumentCleanup
+11 - MyInfoQualifications WorkExperienceCleanup
+12 - MyInfoQualifications SkillsCleanup
+13 - MyInfoQualifications LanguageCleanup
+14 - MyInfoQualifications LicenseCleanup
+15 - AccessMyInfoSection
+16 - MyInfoChangeProfilePicture
+    test_data_profile_picture = "myinfo_profile_picture.jpg"
+17 - MyInfoUpdatePersonalDetails
+    test_data_first_name = "John"
+    test_data_middle_name = "Mike"
+    test_data_last_name = "Doe"
+    test_data_employee_id = "55555"
+    test_data_other_id = "ABCXYZ"
+    test_data_drivers_license = "B12345678"
+18 - AccessMyInfoContactDetailsSubmenu
+19 - MyInfoUpdateContactDetails
+    test_data_contact_details_street1 = "123 Street Ave"
+    test_data_contact_details_street2 = "Apt 456"
+    test_data_contact_details_city = "San Jose"
+    test_data_contact_details_state = "CA"
+    test_data_contact_details_zip = "95112"
+    test_data_contact_details_email = "test@test.com"
+20 - AccessMyInfoEmergencyContactsSubmenu
+21 - MyInfoAddEmergencyContactsDetails
+    test_data_emergency_contact_name = "John Smith"
+    test_data_emergency_contact_relationship = "Cousin"
+    test_data_emergency_contact_home_phone = "111-222-3333"
+    test_data_emergency_contact_mobile_phone = "777-666-5555"
+    test_data_emergency_contact_work_phone = "999-888-7777"
+22 - MyInfoDeleteEmergencyContactsDetails
+23 - AccessMyInfoDependentsSubmenu
+24 - MyInfoAddDependent
+    test_data_dependents_name = "Mehmet"
+    test_data_dependents_birth_value1 = "11-11-1980"
+    test_data_dependents_birth_value2 = "1980-11-11"
+    test_data_dependents_birth_value3 = "1980-11-11"
+25 - MyInfoDeleteDependent
+26 - AccessMyInfoImmigrationSubmenu
+27 - MyInfoAddImmigrationDocument
+    test_data_immigration_number = "123456789"
+    test_data_immigration_issued_date = "2026-01-01"
+    test_data_immigration_expiry_date = "2030-06-06"
+    test_data_immigration_status = "Pending"
+    test_data_immigration_issued_by = "United States"
+    test_data_immigration_eligible_review_date = "2028-06-06"
+28 - MyInfoDeleteImmigrationDocument
+    test_data_immigration_number = "123456789"
+29 - AccessMyInfoJobSubmenu
+30 - AccessMyInfoSalarySubmenu
+31 - AccessMyInfoReportToSubmenu
+32 - AccessMyInfoQualificationsSubmenu
+33 - MyInfoAddQualificationsWorkExperience
+    test_data_work_experience_company = "TigerFly"
+    test_data_work_experience_job_title = "CEO"
+34 - MyInfoAddQualificationsSkills
+    test_data_qualifications_skill_name = "Content Creation"
+    test_data_qualifications_years_of_experience = "5"
+    test_data_qualifications_comments = "This is a test"
+35 - MyInfoAddQualificationsLanguage
+    test_data_language = "Spanish"
+    test_data_fluency = "Writing"
+    test_data_competency = "Mother Tongue"
+36 - MyInfoAddQualificationsLicense
+    test_data_license_type1 = "MCSE"
+    test_data_license_type2 = "CCNA"
+    test_data_license_number = "123456789"
+    test_data_license_issued_date = "2024-01-01"
+    test_data_license_expiry_date = "2030-12-12"
+37 - MyInfoDeleteQualificationsLicense
+    test_data_license_name1 = "Microsoft Certified Systems Engineer (MCSE)"
+    test_data_license_name2 = "Cisco Certified Network Associate (CCNA)"
+38 - MyInfoDeleteQualificationsLanguage
+    test_data_language_name = "Spanish"
+39 - MyInfoDeleteQualificationsSkills
+    test_data_skill_name = "Content Creation"
+40 - MyInfoDeleteQualificationsWorkExperience
+    test_data_work_experience_company = "TigerFly"
+41 - AccessMyInfoMembershipsSubmenu
+42 - MyInfoAddMembership
+    test_data_membership_name = "ACCA"
+    test_data_subscription_paid_by = "Company"
+    test_data_subscription_amount = "500"
+43 - MyInfoDeleteMembership
+    test_data_membership_name = "ACCA"
+44 - Logout
+
 #
 # Prequisities:
 # 1) Need to have Content Creation available as a skill
 # 2) Localization needs to be in 'yyyy-dd-mm' format
 # 3) Microsoft Certified Systems Engineer (MCSE) license needs to exist
-
+'''
 from playwright.sync_api import Page, expect
 from conftest import shared_page
 from pages.home_page import HomePage
@@ -1146,7 +1245,7 @@ def test_MyInfoAddQualificationsSkills(shared_page):
     expect(myinfo_page.qualifications_add_skills_header).to_be_visible(timeout=35000)
     print("Verified that the Add Skills header was displayed - will click on the Skill dropdown")
     myinfo_page.click_qualifications_add_skill_skill_dropdown()
-    print("Clicked on the Skill dropdown - will select the Content Creation option")
+    print(f"Clicked on the Skill dropdown - will select the {test_data_qualifications_skill_name} option")
     myinfo_page.select_qualifications_add_skill_skill_dropdown_value(test_data_qualifications_skill_name)
     print(f"Selected the {test_data_qualifications_skill_name} option from the dropdown - will click on the Experience field")
     myinfo_page.click_qualifications_add_skill_years_of_experience_field()
@@ -1167,6 +1266,8 @@ def test_MyInfoAddQualificationsLanguage(shared_page):
     print("\nStarting test_MyInfoAddQualificationsLanguage transaction")
 
     test_data_language = "Spanish"
+    test_data_fluency = "Writing"
+    test_data_competency = "Mother Tongue"
 
     myinfo_page = MyInfoPage(shared_page)
     print("Will access the My Info section/page")
@@ -1183,20 +1284,17 @@ def test_MyInfoAddQualificationsLanguage(shared_page):
     expect(myinfo_page.qualifications_add_languages_header).to_be_visible(timeout=35000)
     print("Verified that the Add Languages header is displayed - will click on the Language dropdown")
     myinfo_page.click_qualifications_add_language_language_dropdown()
-    print("Clicked on the Language dropdown - will select the Spanish option")
-    #myinfo_page.select_qualifications_add_language_spanish_option()
+    print(f"Clicked on the Language dropdown - will select the {test_data_language} option")
     myinfo_page.select_qualifications_add_language_value(test_data_language)
     print(f"Selected the language ({test_data_language}) - will now click on the the Fluency dropdown")
     myinfo_page.click_qualifications_add_language_fluency_dropdown()
     print("Clicked on the Fluency dropdown - will select Writing option")
-    #myinfo_page.select_qualifications_add_language_fluency_writing_option()
-    myinfo_page.select_qualifications_add_language_fluency_value("Writing")
-    print("Selected the language fluency - will now click on the Competency dropdown")
+    myinfo_page.select_qualifications_add_language_fluency_value(test_data_fluency)
+    print(f"Selected the language fluency ({test_data_fluency}) - will now click on the Competency dropdown")
     myinfo_page.click_qualifications_add_language_competency_dropdown()
-    print("Clicked on the Competency dropdown - will select the Mother Tongue option")
-    #myinfo_page.select_qualification_add_language_competency_mother_tongue_option()
-    myinfo_page.select_qualification_add_language_competency_value("Mother Tongue")
-    print("Selected the Competency - will now click on the Save button")
+    print(f"Clicked on the Competency dropdown - will select the {test_data_competency} option")
+    myinfo_page.select_qualification_add_language_competency_value(test_data_competency)
+    print(f"Selected the Competency ({test_data_competency}) - will now click on the Save button")
     myinfo_page.click_qualifications_add_language_save_button()
     print("Clicked on the Save button - will verify the language was successfully saved")
     expect(myinfo_page.qualifications_language_successfully_saved_message).to_be_visible(timeout=35000)
@@ -1366,6 +1464,11 @@ def test_AccessMyInfoMembershipsSubmenu(shared_page):
     
 def test_MyInfoAddMembership(shared_page):
     print("\nStarting test_MyInfoAddMembership transaction")
+
+    test_data_membership_name = "ACCA"
+    test_data_subscription_paid_by = "Company"
+    test_data_subscription_amount = "500"
+
     myinfo_page = MyInfoPage(shared_page)
     print("Will access the My Info section/page")
     myinfo_page.click_myinfo_menu()
@@ -1382,19 +1485,19 @@ def test_MyInfoAddMembership(shared_page):
     print("Verified that we're on the Add Membership page - will click on the Membership dropdown")
     myinfo_page.click_memberships_add_membership_dropdown()
     print("Clicked on the Membership dropdown - will select the membership value")
-    myinfo_page.select_memberships_add_membership_dropdown_acca_value()
-    print("Selected the membership - will click on the subscription paid by value dropdown")
+    myinfo_page.select_memberships_add_membership_dropdown_value(test_data_membership_name)
+    print(f"Selected the membership ({test_data_membership_name}) - will click on the subscription paid by value dropdown")
     myinfo_page.click_memberships_add_membership_subscription_paid_by_dropdown()
-    print("Clicked on the Subscription paid by value dropdown - will select the Company value")
-    myinfo_page.select_memberships_add_membership_subscription_paid_by_dropdown_company_value()
-    print("Selected the subscription paid by value - will click on the subscription amount field")
+    print(f"Clicked on the Subscription paid by value dropdown - will select the Company value")
+    myinfo_page.select_memberships_add_membership_subscription_paid_by_dropdown_value(test_data_subscription_paid_by)
+    print(f"Selected the subscription paid by value ({test_data_subscription_paid_by}) - will click on the subscription amount field")
     myinfo_page.click_memberships_add_membership_subscription_amount_field()
     print("Clicked on the Subscription amount field - will enter the Subscription amount")
-    myinfo_page.enter_memberships_add_membership_subscription_amount_value()
-    print("Entered the subsciption amount - will click on the Currency dropdown")
+    myinfo_page.enter_memberships_add_membership_subscription_amount_value(test_data_subscription_amount)
+    print(f"Entered the subsciption amount ({test_data_subscription_amount}) - will click on the Currency dropdown")
     myinfo_page.click_memberships_add_membership_subscription_currency_dropdown()
     print("Clicked on the Curreny dropdown - will select the currency value")
-    myinfo_page.select_memberships_add_membership_currency_dropdown_usd_value()
+    myinfo_page.select_memberships_add_membership_currency_dropdown_value("USD")
     print("Selected the USD value for the Currency - will now click on the Save button")
     myinfo_page.click_memberships_add_membership_save_button()
     print("Clicked on the Save button - will verify that the membership was successfully added")
