@@ -64,6 +64,7 @@ class MyInfoPage:
         self.emergency_contact_successfully_saved_message = page.locator("//p[contains(.,'Successfully Saved')]")
 
         # Dependents
+        self.dependents_add_dependent_header = page.get_by_role("heading", name="Add Dependent")
         self.dependents_assigned_dependents_header = page.locator("xpath=//h6[contains(.,'Assigned Dependents')]")
         self.dependents_add_dependents_button = page.locator("(//button[@type='button'][contains(.,'Add')])[1]")
         self.dependents_name_field = page.get_by_role("textbox").nth(1)
@@ -100,8 +101,19 @@ class MyInfoPage:
         self.immigration_confirm_delete_button = page.locator("xpath=//button[@type='button'][contains(.,'Yes, Delete')]")
         self.immigration_successfully_deleted_message = page.locator("xpath=//p[contains(.,'Successfully Deleted')]")
 
+        # Job
+        self.myinfo_job_job_details_header = page.get_by_role("heading", name="Job Details")
+
+        # Salary
+        self.myinfo_salary_header = page.get_by_role("heading", name="Assigned Salary Components")
+
+        # Report-to
+        self.myinfo_report_to_header = page.get_by_role("heading", name="Report to")
+        self.myinfo_report_to_assigned_subordinates_header = page.get_by_role("heading", name="Assigned Subordinates")
+
         # Qualifications - Work Experience
         self.qualifications_header = page.locator("xpath=//h6[contains(.,'Qualifications')]")
+        self.qualifications_work_experience_header = page.get_by_role("heading", name="Work Experience")
         self.qualifications_work_experience_add_button = page.locator("xpath=(//button[@type='button'][contains(.,'Add')])[1]")
         self.qualifications_work_experience_add_work_experience_header = page.locator("xpath=//h6[@class='oxd-text oxd-text--h6 orangehrm-main-title'][contains(.,'Add Work Experience')]")
         self.qualifications_work_experience_company_field = page.get_by_role("textbox").nth(1)
@@ -115,6 +127,7 @@ class MyInfoPage:
         self.qualifications_work_experience_deleted_message = page.locator("//p[contains(.,'Successfully Deleted')]")
         
         # Qualifications - Education
+        self.myinfo_qualifications_education_header = page.get_by_role("heading", name="Education")
         self.qualifications_education_add_button = page.locator("xpath=(//button[@type='button'][contains(.,'Add')])[2]")
         self.qualifications_add_education_header = page.locator("xpath=//h6[@class='oxd-text oxd-text--h6 orangehrm-main-title'][contains(.,'Add Education')]")
         self.qualifications_add_education_level_dropdown = page.get_by_text("-- Select --")
