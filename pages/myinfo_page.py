@@ -682,20 +682,32 @@ class MyInfoPage:
     def click_qualifications_add_language_language_dropdown(self):
         self.qualifications_add_language_language_dropdown.click()
 
-    def select_qualifications_add_language_spanish_option(self):
-        self.qualifications_add_language_language_spanish_option.click()
+    #def select_qualifications_add_language_spanish_option(self):
+    #    self.qualifications_add_language_language_spanish_option.click()
+
+    def select_qualifications_add_language_value(self, language):
+        if language == "Spanish":
+            self.qualifications_add_language_language_spanish_option.click()
 
     def click_qualifications_add_language_fluency_dropdown(self):
         self.qualifications_add_language_fluency_dropdown.click()
 
-    def select_qualifications_add_language_fluency_writing_option(self):
-        self.qualifications_add_language_fluency_writing_option.click()
+    #def select_qualifications_add_language_fluency_writing_option(self):
+    #    self.qualifications_add_language_fluency_writing_option.click()
+
+    def select_qualifications_add_language_fluency_value(self, fluency_type):
+        if fluency_type == "Writing":
+            self.qualifications_add_language_fluency_writing_option.click()
 
     def click_qualifications_add_language_competency_dropdown(self):
         self.qualifications_add_language_competency_dropdown.click()
 
-    def select_qualification_add_language_competency_mother_tongue_option(self):
-        self.qualifications_add_language_competency_mother_tongue_option.click()
+    #def select_qualification_add_language_competency_mother_tongue_option(self):
+    #    self.qualifications_add_language_competency_mother_tongue_option.click()
+
+    def select_qualification_add_language_competency_value(self, competency_value):
+        if competency_value == "Mother Tongue":
+            self.qualifications_add_language_competency_mother_tongue_option.click()
 
     def click_qualifications_add_language_save_button(self):
         self.qualifications_add_language_save_button.click()
