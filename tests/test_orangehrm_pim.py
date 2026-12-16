@@ -18,13 +18,19 @@
     test_data_employee_first_name = "Temporary"
     test_data_employee_last_name = "User"
 10 - PIMPageEmployeeListSetEmployee
+    test_data_employment_status_name = "Full-Time Permanent"
 11 - PIMPageEmployeeListSearchByEmployeeName
     test_data_employee_first_name = "Temporary"
     test_data_employee_last_name = "User"
     test_data_employee_name = test_data_employee_first_name + " " + test_data_employee_last_name
 12 - PIMPageEmployeeListSearchByEmploymentStatus
+    test_data_employment_status_name = "Full-Time Permanent"
 13 - PIMPageReportsAddReport
     test_data_report_name = "Temporary Test Report"
+    test_data_report_option = "Current and Past Employees"
+    test_data_report_display_field_group_option = "Personal"
+    test_data_report_display_field_option = "Employee Id"
+    test_data_report_selection_criteria_option = "Employee Name"
 14 - PIMPageReportsLoadPIMSampleReport
     test_data_report_name = "Temporary Test Report"
 15 - PIMPageReportsDeleteReport
@@ -338,15 +344,18 @@ def test_PIMPageEmployeeListCreateEmployee(shared_page):
 
 def test_PIMPageEmployeeListSetEmployee(shared_page):
     print("\nStarting test_PIMPageEmployeeListSetEmployee transaction")
+
+    test_data_employment_status_name = "Full-Time Permanent"
+
     pim_page = PIMPage(shared_page)
     print("Will click on the Job link")
     pim_page.click_pim_employee_edit_employee_job_tab()
     print("Clicked on the Job link - will check for the Job Details header")
     expect(pim_page.pim_employee_edit_employee_job_details_header).to_be_visible(timeout=25000)
-    print("Job Details header found - will select the Full-Time Permanent Employment Status")
+    print(f"Job Details header found - will select the {test_data_employment_status_name} Employment Status")
     pim_page.click_pim_employee_edit_employee_employment_status_dropdown()
-    pim_page.click_pim_employee_list_employment_full_time_permanent_option()
-    print("Selected the Full-Time Permanent Employment Status - will click on the Save button")
+    pim_page.click_pim_employee_list_employment_status_option(test_data_employment_status_name)
+    print(f"Selected the {test_data_employment_status_name} Status - will click on the Save button")
     pim_page.click_pim_employee_edit_employee_save2_button()
     print("Clicked on the Save button - will confirm that the successfully updated message was displayed")
     expect(pim_page.pim_employee_edit_employee_successfully_updated_message).to_be_visible(timeout=25000)
@@ -393,6 +402,9 @@ def test_PIMPageEmployeeListSearchByEmployeeName(shared_page):
 
 def test_PIMPageEmployeeListSearchByEmploymentStatus(shared_page):
     print("\nStarting test_PIMPageEmployeeListSearchByEmploymentStatus transaction")
+
+    test_data_employment_status_name = "Full-Time Permanent"
+
     pim_page = PIMPage(shared_page)
     print("Will click on the PIM menu option")
     pim_page.click_pim_menu()
@@ -401,9 +413,10 @@ def test_PIMPageEmployeeListSearchByEmploymentStatus(shared_page):
     try:
         print("Clicked on reset button - will click on employment status dropdown")
         pim_page.click_pim_employee_list_employment_status_dropdown()
-        print("Clicked on employment status dropdown - selecting Full-Time Permanent option")
-        pim_page.click_pim_employee_list_employment_full_time_permanent_option()
-        print("Full-Time Permanent option selected - will click on Search button")
+        print(f"Clicked on employment status dropdown - selecting {test_data_employment_status_name} option")
+        #pim_page.click_pim_employee_list_employment_full_time_permanent_option()
+        pim_page.click_pim_employee_list_employment_status_option(test_data_employment_status_name)
+        print(f"{test_data_employment_status_name} option selected - will click on Search button")
         pim_page.click_pim_employee_list_employee_search_button()
         print("Clicked on Search button - will confirm that a result was returned")
         expect(pim_page.pim_employee_list_records_found_header).to_be_visible(timeout=25000)
@@ -415,9 +428,10 @@ def test_PIMPageEmployeeListSearchByEmploymentStatus(shared_page):
         time.sleep(5)
         print("2nd try - Will click on employment status dropdown")
         pim_page.click_pim_employee_list_employment_status_dropdown()
-        print("2nd try - Clicked on employment status dropdown - selecting Full-Time Permanent option")
-        pim_page.click_pim_employee_list_employment_full_time_permanent_option()
-        print("2nd try - Full-Time Permanent option selected - will click on Search button")
+        print(f"2nd try - Clicked on employment status dropdown - selecting {test_data_employment_status_name} option")
+        #pim_page.click_pim_employee_list_employment_full_time_permanent_option()
+        pim_page.click_pim_employee_list_employment_status_option(test_data_employment_status_name)
+        print(f"2nd try - {test_data_employment_status_name} option selected - will click on Search button")
         pim_page.click_pim_employee_list_employee_search_button()
         print("2nd try - Clicked on Search button - will confirm that a result was returned")
         expect(pim_page.pim_employee_list_records_found_header).to_be_visible(timeout=25000)
@@ -432,6 +446,10 @@ def test_PIMPageReportsAddReport(shared_page):
     print("\nStarting test_PIMPageReportsAddReport transaction")
 
     test_data_report_name = "Temporary Test Report"
+    test_data_report_option = "Current and Past Employees"
+    test_data_report_display_field_group_option = "Personal"
+    test_data_report_display_field_option = "Employee Id"
+    test_data_report_selection_criteria_option = "Employee Name"
 
     pim_page = PIMPage(shared_page)
     print("Will click on the PIM menu option")
@@ -451,21 +469,25 @@ def test_PIMPageReportsAddReport(shared_page):
     pim_page.click_reports_add_report_name_field_value(test_data_report_name)
     print(f"Entered report name ({test_data_report_name}) into Report Name field - will click on the Report Selection criteria dropdown")
     pim_page.click_pim_reports_add_report_selection_criteria_dropdown()
-    print("Clicked on Selection Criteria dropdown - will select Employee Name option")
-    pim_page.select_pim_reports_add_report_selection_employee_name_option()
-    print("Clicked on Employee Name option - will click on Include dropdown")
+    print(f"Clicked on Selection Criteria dropdown - will select {test_data_report_selection_criteria_option} option")
+    #pim_page.select_pim_reports_add_report_selection_employee_name_option()
+    pim_page.select_pim_reports_add_report_selection_criteria_option(test_data_report_selection_criteria_option)
+    print(f"Clicked on {test_data_report_selection_criteria_option} option - will click on Include dropdown")
     pim_page.click_pim_reports_add_report_include_dropdown()
     print("Clicked on Include dropdown - will select Current and Past Employees option")
-    pim_page.select_pim_reports_add_report_current_and_past_employees_only_option()
-    print("Clicked on Current and Past Employees option - will click on Display Field Group dropdown")
+    #pim_page.select_pim_reports_add_report_current_and_past_employees_only_option()
+    pim_page.select_pim_reports_add_report_option(test_data_report_option)
+    print(f"Clicked on {test_data_report_option} option - will click on Display Field Group dropdown")
     pim_page.click_pim_reports_add_report_display_field_group_dropdown()
-    print("Clicked on Display Field Group dropdown - will select Personal option")
-    pim_page.select_pim_reports_add_report_display_field_group_dropdown_personal_option()
-    print("Clicked on Personal option - will click on Select Display Field dropdown")
+    print(f"Clicked on Display Field Group dropdown - will select {test_data_report_display_field_group_option} option")
+    #pim_page.select_pim_reports_add_report_display_field_group_dropdown_personal_option()
+    pim_page.select_pim_reports_add_report_display_field_group_dropdown_option(test_data_report_display_field_group_option)
+    print(f"Clicked on {test_data_report_display_field_group_option} option - will click on Select Display Field dropdown")
     pim_page.click_pim_reports_add_report_select_display_field_dropdown()
-    print("Clicked on Select Display Field dropdown - will select the Employee id option")
-    pim_page.select_pim_reports_add_report_select_display_field_dropdown_employee_id_option()
-    print("Selected the Employee Id option - will click on Add Display Fields button")
+    print(f"Clicked on Select Display Field dropdown - will select the {test_data_report_display_field_option} option")
+    #pim_page.select_pim_reports_add_report_select_display_field_dropdown_employee_id_option()
+    pim_page.select_pim_reports_add_report_select_display_field_dropdown_option(test_data_report_display_field_option)
+    print(f"Selected the {test_data_report_display_field_option} option - will click on Add Display Fields button")
     pim_page.click_pim_reports_add_report_add_display_fields_button()
     print("Clicked on Add Display Fields button - will click on Save button")
     pim_page.click_pim_reports_add_report_save_button()
