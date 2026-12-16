@@ -636,8 +636,12 @@ class MyInfoPage:
     def click_qualifications_add_skill_skill_dropdown(self):
         self.qualifications_add_skill_skill_dropdown.click()
 
-    def select_qualifications_add_skill_skill_dropdown_content_creation_option(self):
-        self.qualifications_add_skill_skill_dropdown_content_creation_option.click()
+    #def select_qualifications_add_skill_skill_dropdown_content_creation_option(self):
+    #    self.qualifications_add_skill_skill_dropdown_content_creation_option.click()
+
+    def select_qualifications_add_skill_skill_dropdown_value(self, skill_value):
+        if skill_value == "Content Creation":
+            self.qualifications_add_skill_skill_dropdown_content_creation_option.click()
 
     def select_qualifications_add_skill_skill_dropdown_jira_option(self):
         self.qualifications_add_skill_skill_dropdown_jira_option.click()
