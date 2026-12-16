@@ -210,8 +210,9 @@ class PIMPage:
     def click_pim_employee_list_employment_status_dropdown(self):
         self.pim_employee_list_employment_status_dropdown.click()
 
-    def click_pim_employee_list_employment_full_time_permanent_option(self):
-        self.pim_employee_list_employment_full_time_permanent_option.click()
+    def click_pim_employee_list_employment_status_option(self, employment_status):
+        if employment_status == "Full-Time Permanent":
+            self.pim_employee_list_employment_full_time_permanent_option.click()
 
     #################################################################################################################
     # PIM - Delete Employee methods
@@ -249,8 +250,9 @@ class PIMPage:
     def click_pim_reports_add_report_selection_criteria_dropdown(self):
         self.pim_reports_add_report_selection_criteria_dropdown.click()
 
-    def select_pim_reports_add_report_selection_employee_name_option(self):
-        self.pim_reports_add_report_selection_employee_name_option.click()
+    def select_pim_reports_add_report_selection_criteria_option(self, report_selection_criteria):
+        if report_selection_criteria == "Employee Name":
+            self.pim_reports_add_report_selection_employee_name_option.click()
 
     def click_reports_add_report_current_and_past_employees_only_option(self):
         self.pim_reports_add_report_current_and_past_employees_only_option.click()
@@ -258,20 +260,23 @@ class PIMPage:
     def click_pim_reports_add_report_include_dropdown(self):
         self.pim_reports_add_report_include_dropdown.click()
 
-    def select_pim_reports_add_report_current_and_past_employees_only_option(self):
-        self.pim_reports_add_report_current_and_past_employees_only_option.click()
+    def select_pim_reports_add_report_option(self, report_option):
+        if report_option == "Current and Past Employees":
+            self.pim_reports_add_report_current_and_past_employees_only_option.click()
 
     def click_pim_reports_add_report_display_field_group_dropdown(self):
         self.pim_reports_add_report_display_field_group_dropdown.click()
 
-    def select_pim_reports_add_report_display_field_group_dropdown_personal_option(self):
-        self.pim_reports_add_report_display_field_group_dropdown_personal_option.click()
+    def select_pim_reports_add_report_display_field_group_dropdown_option(self, display_field_group_option):
+        if display_field_group_option == "Personal":
+            self.pim_reports_add_report_display_field_group_dropdown_personal_option.click()
 
     def click_pim_reports_add_report_select_display_field_dropdown(self):
         self.pim_reports_add_report_select_display_field_dropdown.click()
 
-    def select_pim_reports_add_report_select_display_field_dropdown_employee_id_option(self):
-        self.pim_reports_add_report_select_display_field_dropdown_employee_id_option.click()
+    def select_pim_reports_add_report_select_display_field_dropdown_option(self, display_field_option):
+        if display_field_option == "Employee Id":
+            self.pim_reports_add_report_select_display_field_dropdown_employee_id_option.click()
     
     def click_pim_reports_add_report_add_display_fields_button(self):
         self.pim_reports_add_report_add_display_fields_button.click()
