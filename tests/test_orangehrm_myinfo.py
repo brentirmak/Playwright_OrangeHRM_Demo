@@ -1165,6 +1165,9 @@ def test_MyInfoAddQualificationsSkills(shared_page):
 
 def test_MyInfoAddQualificationsLanguage(shared_page):
     print("\nStarting test_MyInfoAddQualificationsLanguage transaction")
+
+    test_data_language = "Spanish"
+
     myinfo_page = MyInfoPage(shared_page)
     print("Will access the My Info section/page")
     myinfo_page.click_myinfo_menu()
@@ -1181,15 +1184,18 @@ def test_MyInfoAddQualificationsLanguage(shared_page):
     print("Verified that the Add Languages header is displayed - will click on the Language dropdown")
     myinfo_page.click_qualifications_add_language_language_dropdown()
     print("Clicked on the Language dropdown - will select the Spanish option")
-    myinfo_page.select_qualifications_add_language_spanish_option()
-    print("Selected the language - will now click on the the Fluency dropdown")
+    #myinfo_page.select_qualifications_add_language_spanish_option()
+    myinfo_page.select_qualifications_add_language_value(test_data_language)
+    print(f"Selected the language ({test_data_language}) - will now click on the the Fluency dropdown")
     myinfo_page.click_qualifications_add_language_fluency_dropdown()
     print("Clicked on the Fluency dropdown - will select Writing option")
-    myinfo_page.select_qualifications_add_language_fluency_writing_option()
+    #myinfo_page.select_qualifications_add_language_fluency_writing_option()
+    myinfo_page.select_qualifications_add_language_fluency_value("Writing")
     print("Selected the language fluency - will now click on the Competency dropdown")
     myinfo_page.click_qualifications_add_language_competency_dropdown()
     print("Clicked on the Competency dropdown - will select the Mother Tongue option")
-    myinfo_page.select_qualification_add_language_competency_mother_tongue_option()
+    #myinfo_page.select_qualification_add_language_competency_mother_tongue_option()
+    myinfo_page.select_qualification_add_language_competency_value("Mother Tongue")
     print("Selected the Competency - will now click on the Save button")
     myinfo_page.click_qualifications_add_language_save_button()
     print("Clicked on the Save button - will verify the language was successfully saved")
