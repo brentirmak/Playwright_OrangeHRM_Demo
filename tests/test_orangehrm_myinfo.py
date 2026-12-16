@@ -1208,6 +1208,9 @@ def test_MyInfoAddQualificationsLicense(shared_page):
 
     test_data_license_type1 = "MCSE"
     test_data_license_type2 = "CCNA"
+    test_data_license_number = "123456789"
+    test_data_license_issued_date = "2024-01-01"
+    test_data_license_expiry_date = "2030-12-12"
 
     myinfo_page = MyInfoPage(shared_page)
     print("Will access the My Info section/page")
@@ -1236,15 +1239,15 @@ def test_MyInfoAddQualificationsLicense(shared_page):
     print("Selected the license type - will now click on the license number field")    
     myinfo_page.click_qualifications_add_license_license_number_field()
     print("Clicked on the license number field - will enter the license number value")
-    myinfo_page.enter_qualifications_add_license_license_number_value()
-    print("Entered the license number value - will click on the Issued Date field")
+    myinfo_page.enter_qualifications_add_license_license_number_value(test_data_license_number)
+    print(f"Entered the license number value ({test_data_license_number}) - will click on the Issued Date field")
     myinfo_page.click_qualifications_add_license_issued_date_field()
     print("Clicked on the Issued Date field - will enter the Issued Date value")
-    myinfo_page.enter_qualifications_add_license_issued_date_value()
-    print("Entered the Issued Date - will now click on the Expiry Date field")
+    myinfo_page.enter_qualifications_add_license_issued_date_value(test_data_license_issued_date)
+    print(f"Entered the Issued Date ({test_data_license_issued_date}) - will now click on the Expiry Date field")
     myinfo_page.click_qualifications_add_license_expiry_date_field()
     print("Clicked on the Expiry Date field - will enter the Expiry Date value")
-    myinfo_page.enter_qualifications_add_license_expiry_date_value()
+    myinfo_page.enter_qualifications_add_license_expiry_date_value(test_data_license_expiry_date)
     print("Entered the Expiry Date - will now click on the Save button")
     myinfo_page.click_qualifications_add_license_save_button()
     print("Clicked on the Save buttoni - will verify the license was successfully saved")
