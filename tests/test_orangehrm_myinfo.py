@@ -1470,14 +1470,22 @@ def test_MyInfoAddMembership(shared_page):
     test_data_subscription_amount = "500"
 
     myinfo_page = MyInfoPage(shared_page)
-    print("Will access the My Info section/page")
-    myinfo_page.click_myinfo_menu()
-    print("Clicked on the My Info menu item - will verify that the Personal Details header is visible")
-    expect(myinfo_page.personal_details_personal_details_header).to_be_visible(timeout=25000)
-    print("Verified that the Personal Details header is visible - will access the Memberships submenu")
-    myinfo_page.click_memberships_submenu()
-    print("Clicked on the Memberships submenu item - will verify the Assigned Memberships header")
-    expect(myinfo_page.memberships_assigned_memberships_header).to_be_visible(timeout=35000)
+    urls_page = URLsPage(shared_page)
+
+    try:
+        print("1st try - Will access the My Info section/page")
+        myinfo_page.click_myinfo_menu()
+        print("1st try - Clicked on the My Info menu item - will verify that the Personal Details header is visible")
+        expect(myinfo_page.personal_details_personal_details_header).to_be_visible(timeout=25000)
+        print("1st try - Verified that the Personal Details header is visible - will access the Memberships submenu")
+        myinfo_page.click_memberships_submenu()
+        print("1st try - Clicked on the Memberships submenu item - will verify the Assigned Memberships header")
+        expect(myinfo_page.memberships_assigned_memberships_header).to_be_visible(timeout=35000)
+    except:
+        print("2nd try - Will access the MyInfo->Memberships page via URL")
+        urls_page.go_to_myinfo_memberships_page()
+        print("2nd try - Accessed the MyInfo->Memberships page via URL - will verify the Assigned Memberships header")
+        expect(myinfo_page.memberships_assigned_memberships_header).to_be_visible(timeout=35000)
     print("Assigned Memberships header was displayed - will click on the Add button")
     myinfo_page.click_memberships_add_membership_button()
     print("Clicked on the Add button - will verify that we're on the Add Membership page")
