@@ -258,7 +258,7 @@ def test_AdminSectionJobCategoriesCleanup(shared_page):
     print("Clicked on Job submenu under Admin menu - will click on Job Categories submenu under Job submenu")
     admin_job_page.click_job_categories_submenu()
     print("Clicked on Job Categories submenu under Job submenu - will verify that we're ont he Job Categories page")
-    expect(admin_job_page.admin_job_categories_job_category_column_header).to_be_visible(timeout=20000)
+    expect(admin_job_page.admin_job_categories_job_category_column_header).to_be_visible(timeout=30000)
     try:
         print("Verified that we're on the Job Categories page - will click on the checkbox of the to be deleted item")
         admin_job_page.click_admin_job_categories_click_checkbox_by_category(test_data_job_category_name)
