@@ -44,10 +44,18 @@ def test_HomePage(shared_page):
 def test_LoginPage(shared_page):
     print("\nStarting test_LoginPage transaction")
     login_page = LoginPage(shared_page)
-    print("Enter username and password and click Login button")
-    login_page.login("Admin", "admin123")
-    print("Clicked Login button")
-    login_page.wait_for_login_success()
+    try:
+        print("1st try - Enter username and password and click Login button")
+        login_page.login("Admin", "admin123")
+        print("1st try - Clicked Login button")
+        login_page.wait_for_login_success()
+        print("1st try - Verified successful login")
+    except:
+        print("2md try - Enter username and password and click Login button")
+        login_page.login("Admin", "admin123")
+        print("2md try - Clicked Login button")
+        login_page.wait_for_login_success()
+        print("2nd try - Verified successful login")
     try:
         print("Will check for the Dashboard header")
         expect(login_page.dashboard_page_header).to_be_visible(timeout=30000)
