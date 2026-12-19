@@ -18,12 +18,14 @@ class LoginPage:
 
     def click_login_username_field(self):
         self.login_username_field.click()
+        self.login_username_field.clear()
 
     def enter_login_username_value(self, username):
         self.login_username_field.fill(username)
 
     def click_login_password_field(self):
         self.login_password_field.click()
+        self.login_password_field.clear()
 
     def enter_login_password_value(self, password):
         self.login_password_field.fill(password)
