@@ -155,6 +155,11 @@ def test_PIMPageEmployeeListCreateEmployee(shared_page):
     test_data_first_name = "Chris"
     test_data_last_name = "Collins"
     test_data_employee_id = "5000"
+    test_data_job_title = "Software Engineer"
+    test_data_job_category = "Professionals"
+    test_data_job_sub_unit = "Engineering"
+    test_data_job_location_name = "HQ - CA, USA"
+    test_data_employment_status = "Full-Time Permanent"
 
     pim_page = PIMPage(shared_page)
     urls_page = URLsPage(shared_page)
@@ -205,20 +210,21 @@ def test_PIMPageEmployeeListCreateEmployee(shared_page):
         expect(pim_page.pim_employee_edit_employee_job_details_header).to_be_visible(timeout=30000)
         print("Verified that we're on the Job Details screen - will enter the Job Title")
         pim_page.click_pim_employee_edit_employee_job_title_dropdown()
-        pim_page.select_pim_employee_edit_employee_job_title_value()
-        print("Selected the employee Job Title value - will select the Job Category")
+        pim_page.select_pim_employee_edit_employee_job_title_value(test_data_job_title)
+        print(f"Selected the employee Job Title value ({test_data_job_title}) - will select the Job Category")
         pim_page.click_pim_employee_edit_employee_job_category_dropdown()
-        pim_page.select_pim_employee_edit_employee_job_category_value()
-        print("Selected the Job Category - will now select the Sub Unit")
+        pim_page.select_pim_employee_edit_employee_job_category_value(test_data_job_category)
+        print(f"Selected the Job Category ({test_data_job_category}) - will now select the Sub Unit")
         pim_page.click_pim_employee_edit_employee_sub_unit_dropdown()
-        pim_page.select_pim_employee_edit_employee_sub_unit_value()
-        print("Selected the Sub Unit value - will now select the Employee Location")
+        pim_page.select_pim_employee_edit_employee_sub_unit_value(test_data_job_sub_unit)
+        print(f"Selected the Sub Unit value ({test_data_job_sub_unit}) - will now select the Employee Location")
         pim_page.click_pim_employee_edit_employee_location_dropdown()
-        pim_page.select_pim_employee_edit_employee_location_value()
-        print("Selected the Employee Location value - will now select the Employment Status")
+        pim_page.select_pim_employee_edit_employee_location_value(test_data_job_location_name)
+        print(f"Selected the Employee Location value ({test_data_job_location_name}) - will now select the Employment Status")
         pim_page.click_pim_employee_edit_employee_employment_status_dropdown()
-        pim_page.select_pim_employee_edit_employee_employment_status_value()
-        print("Selected the Employment Status - will now click on the Save button")
+        #pim_page.select_pim_employee_edit_employee_employment_status_value()
+        pim_page.select_pim_employee_edit_employee_employment_status_value(test_data_employment_status)
+        print(f"Selected the Employment Status ({test_data_employment_status}) - will now click on the Save button")
         pim_page.click_pim_employee_edit_employee_save2_button()
         print("Clicked on the Save button - will verify that the Employee has been successfully modified")
         expect(pim_page.pim_employee_edit_employee_successfully_updated_message).to_be_visible(timeout=30000)
@@ -243,6 +249,10 @@ def test_AccessDirectorySection(shared_page):
 
 def test_SearchDirectoryByJobTitle(shared_page):
     print("\nStarting test_SearchDirectoryByJobTitle transaction")
+
+    test_data_job_title1 = "Software Engineer"
+    test_data_job_title2 = "Chief Financial Officer"
+
     directory_page = DirectoryPage(shared_page)
     print("Will click on the Directory menu item")
     directory_page.click_directory_menu()
@@ -253,9 +263,9 @@ def test_SearchDirectoryByJobTitle(shared_page):
     try:
         print("Clicking on the Job Title dropdown menu")
         directory_page.click_directory_job_title_dropdown()
-        print("Clicked on the Job Title dropdown - will select Software Engineer")
-        directory_page.click_directory_software_engineer_selection()
-        print("Selected the Software Engineer option - will click on the Search button")
+        print(f"Clicked on the Job Title dropdown - will select {test_data_job_title1}")
+        directory_page.select_directory_job_title_value(test_data_job_title1)
+        print(f"Selected the {test_data_job_title1} option - will click on the Search button")
         directory_page.click_directory_search_button()
         print("Clicked on the Search button - will verify that atleast 1 Record is found")
         expect(directory_page.directory_records_found).to_be_visible(timeout=30000)
@@ -263,9 +273,9 @@ def test_SearchDirectoryByJobTitle(shared_page):
     except:
         print("2nd try with different job title - Clicking on the Job Title dropdown menu")
         directory_page.click_directory_job_title_dropdown()
-        print("2nd try with different job title - Clicked on the Job Title dropdown - will select Chief Financial Officer")
-        directory_page.click_directory_chief_financial_officer_selection()
-        print("2nd try with different job title - Selected the Chief Financial Officer option - will click on the Search button")
+        print(f"2nd try with different job title - Clicked on the Job Title dropdown - will select {test_data_job_title2}")
+        directory_page.select_directory_job_title_value(test_data_job_title2)
+        print(f"2nd try with different job title - Selected the {test_data_job_title2} option - will click on the Search button")
         directory_page.click_directory_search_button()
         print("2nd try with different job title - Clicked on the Search button - will verify that atleast 1 Record is found")
         expect(directory_page.directory_records_found).to_be_visible(timeout=30000)
