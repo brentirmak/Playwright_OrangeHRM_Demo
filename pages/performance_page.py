@@ -188,8 +188,9 @@ class PerformancePage:
     def click_performance_configure_kpis_job_title_dropdown(self):
         self.performance_configure_kpis_job_title_dropdown.click()
 
-    def click_performance_configure_kpis_job_title_software_engineer_option(self):
-        self.performance_configure_kpis_job_title_software_engineer_option.click()
+    def select_performance_configure_kpis_job_title_option(self, job_title):
+        if job_title == "Software Engineer":
+            self.performance_configure_kpis_job_title_software_engineer_option.click()
 
     def click_performance_configure_kpis_job_title_search_button(self):
         self.performance_configure_kpis_job_title_search_button.click()
@@ -207,8 +208,9 @@ class PerformancePage:
     def click_performance_configure_kpis_add_kpi_job_title_dropdown(self):
         self.performance_configure_kpis_add_kpi_job_title_dropdown.click()
 
-    def select_performance_configure_kpis_add_kpi_job_title_value(self):
-        self.performance_configure_kpis_add_kpi_job_title_software_engineer_option.click()
+    def select_performance_configure_kpis_add_kpi_job_title_value(self, job_title):
+        if job_title == "Software Engineer":
+            self.performance_configure_kpis_add_kpi_job_title_software_engineer_option.click()
 
     def click_performance_configure_kpis_add_kpi_job_title_save_button(self):
         self.performance_configure_kpis_add_kpi_job_title_save_button.click()
