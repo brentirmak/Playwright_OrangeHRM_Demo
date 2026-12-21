@@ -105,6 +105,10 @@ def test_CheckAdminConfigurationModuleStatus(shared_page):
 
 def test_CheckLocalizationSetup(shared_page):
     print("\nStarting test_CheckLocalizationSetup transaction")
+
+    test_data_localization_language = "English"
+    test_data_localization_date_format = "yyyy-dd-mm"
+
     admin_configuration_page = AdminConfigurationPage(shared_page)
     urls_page = URLsPage(shared_page)
     try:
@@ -112,23 +116,23 @@ def test_CheckLocalizationSetup(shared_page):
         urls_page.go_to_admin_configuration_localization_page()
         print("We should be on the Localization screen - will check for the Localization header being displayed")
         expect(admin_configuration_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
-        print("Localization header displayed - will check for the English language being selected")
+        print(f"Localization header displayed - will check for the {test_data_localization_language} language being selected")
         expect(admin_configuration_page.admin_configuration_localization_language_dropdown).to_be_visible(timeout=10000)
-        print("The English language is selected, will check for the 'yyyy-dd-mm' format being used")
+        print(f"The English language is selected, will check for the {test_data_localization_date_format} format being used")
         expect(admin_configuration_page.admin_configuration_localization_date_format_dropdown).to_be_visible(timeout=10000)
-        print("The 'yyyy-dd-mm' format is being used")
+        print(f"The {test_data_localization_date_format} format is being used")
         print("Localization Setup Check Completed with SUCCESS")
     except:
         print("Localization Setup Check - FAILED")
         print("Will click on the Localization Language dropdown")
         admin_configuration_page.click_admin_configuration_localization_language_dropdown()
-        print("Clicked on the Localization Language dropdown - will select the English language")
-        admin_configuration_page.select_admin_configuration_localization_english_dropdown_option()
-        print("Selected the English language - will now click on the Localization Date format dropdown")
+        print(f"Clicked on the Localization Language dropdown - will select the ({test_data_localization_language}) language")
+        admin_configuration_page.select_admin_configuration_localization_option(test_data_localization_language)
+        print(f"Selected the ({test_data_localization_language}) language - will now click on the Localization Date format dropdown")
         admin_configuration_page.click_admin_configuration_localization_date_format_dropdown()
-        print("Clicked on the Localization Date format dropdown - will select the 'yyyy-dd-mm' format")
-        admin_configuration_page.select_admin_configuration_localization_date_option()
-        print("Selected the 'yyyy-dd-mm' format - will click on the Save button")
+        print(f"Clicked on the Localization Date format dropdown - will select the ({test_data_localization_date_format}) format")
+        admin_configuration_page.select_admin_configuration_localization_date_option(test_data_localization_date_format)
+        print(f"Selected the ({test_data_localization_date_format}) format - will click on the Save button")
         admin_configuration_page.click_admin_configuration_localization_save_button()
         print("Clicked on the Save button - will verify that the Localization header is displayed")
         expect(admin_configuration_page.admin_configuration_localization_localization_header).to_be_visible(timeout=10000)
