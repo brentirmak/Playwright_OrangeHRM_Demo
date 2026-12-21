@@ -153,15 +153,27 @@ def test_NationalitiesCleanupNationality(shared_page):
     print("Clicked on Admin menu - will click on Nationalities submenu")
     admin_nationalities_corporate_branding_page.click_nationalities_submenu()
     print("Clicked on the Nationalities submenu - will now click on the pagination to go to the very end")
-    admin_nationalities_corporate_branding_page.click_nationalities_pagination_button()
+
+    print("1st try - Will click on the (4) pagination button")
+    admin_nationalities_corporate_branding_page.click_nationalities_pagination_button(4)
     print("Clicked on the pagination button - will now select the record to be deleted")
     try:
+        print("1st try - Will click on the (4) pagination button")
         admin_nationalities_corporate_branding_page.delete_nationality_by_name(test_data_nationality_name)
-        print(f"Clicked on the Delete confirmation button for {test_data_nationality_name} - will confirm the Successful Deletion toast message")
+        print(f"1st try - Clicked on the Delete confirmation button for {test_data_nationality_name} - will confirm the Successful Deletion toast message")
         expect(admin_nationalities_corporate_branding_page.nationalities_successfully_deleted_message).to_be_visible(timeout=20000)
-        print("The new Nationality was successfully deleted")   
+        print("1st try - The new Nationality was successfully deleted")
     except:
-        print("There was no nationality record to delete") 
+        try:
+            print("2nd try - Will click on the (5) pagination button")
+            admin_nationalities_corporate_branding_page.click_nationalities_pagination_button(5)
+            print("2nd try - Clicked on the pagination button - will now select the record to be deleted")
+            admin_nationalities_corporate_branding_page.delete_nationality_by_name(test_data_nationality_name)
+            print(f"2nd try - Clicked on the Delete confirmation button for {test_data_nationality_name} - will confirm the Successful Deletion toast message")
+            expect(admin_nationalities_corporate_branding_page.nationalities_successfully_deleted_message).to_be_visible(timeout=20000)
+            print("2nd try - The new Nationality was successfully deleted")
+        except:
+            print("There was no nationality record to delete")
     print("Ended test_NationalitiesCleanupNationality transaction")
 
 def test_AccessNationalitiesCorporateBranding(shared_page):
@@ -363,13 +375,24 @@ def test_NationalitiesDeleteNationality(shared_page):
     print("Clicked on the Nationalities submenu - will verify that the Nationalities header is displayed")
     expect(admin_nationalities_corporate_branding_page.nationalities_header).to_be_visible(timeout=25000)
     print("Verified that the Nationalities header is visible - will now click on the pagination to go to the very end")
-    admin_nationalities_corporate_branding_page.click_nationalities_pagination_button()
-    print("Clicked on the pagination button - will now select the record to be deleted")
-    print(f"Navigated to the page - will now delete the specific nationality record ({test_data_nationality_name})")
-    admin_nationalities_corporate_branding_page.delete_nationality_by_name(test_data_nationality_name)
-    print("Clicked on the Delete confirmation button - will confirm the Successful Deletion toast message")
-    expect(admin_nationalities_corporate_branding_page.nationalities_successfully_deleted_message).to_be_visible(timeout=20000)
-    print("Verified that the toast message was displayed - the new Nationality was successfully deleted")    
+    try:
+        print("1st try - Will click on the (4) pagination button")
+        admin_nationalities_corporate_branding_page.click_nationalities_pagination_button(4)
+        print("1st try - Clicked on the (4) pagination button - will now select the record to be deleted")
+        print(f"1st try - Navigated to the page - will now delete the specific nationality record ({test_data_nationality_name})")
+        admin_nationalities_corporate_branding_page.delete_nationality_by_name(test_data_nationality_name)
+        print("1st try - Clicked on the Delete confirmation button - will confirm the Successful Deletion toast message")
+        expect(admin_nationalities_corporate_branding_page.nationalities_successfully_deleted_message).to_be_visible(timeout=20000)
+        print("1st try - Verified that the toast message was displayed - the new Nationality was successfully deleted")
+    except:
+        print("2nd try - Will click on the (5) pagination button")
+        admin_nationalities_corporate_branding_page.click_nationalities_pagination_button(5)
+        print("2nd try - Clicked on the (5) pagination button - will now select the record to be deleted")
+        print(f"2nd try - Navigated to the page - will now delete the specific nationality record ({test_data_nationality_name})")
+        admin_nationalities_corporate_branding_page.delete_nationality_by_name(test_data_nationality_name)
+        print("2nd try - Clicked on the Delete confirmation button - will confirm the Successful Deletion toast message")
+        expect(admin_nationalities_corporate_branding_page.nationalities_successfully_deleted_message).to_be_visible(timeout=20000)
+        print("2nd try - Verified that the toast message was displayed - the new Nationality was successfully deleted")
     print("Ended test_NationalitiesDeleteNationality transaction")
 
 def test_Logout(shared_page):
