@@ -321,11 +321,11 @@ def test_ClaimConfigurationEventsAddExpenseType(shared_page):
     claim_page = ClaimPage(shared_page)
     urls_page = URLsPage(shared_page)
     try:
-        print("First try - Will click on the Claim menu")
+        print("1st try - Will click on the Claim menu")
         claim_page.click_claim_menu()
-        print("First try - Clicked on the Claim menu - will verify that we're on the Employee Claims page")
+        print("1st try - Clicked on the Claim menu - will verify that we're on the Employee Claims page")
         expect(claim_page.claim_employee_claims_header).to_be_visible(timeout=20000)
-        print("First try - Verified that we're on the Employee Claims page - will now click on the Configuration tab")
+        print("1st try - Verified that we're on the Employee Claims page - will now click on the Configuration tab")
         claim_page.click_claim_configuration_tab()
     except:
         print("2nd Attempt - Navigating directly to the URL")
@@ -360,6 +360,8 @@ def test_ClaimAssignClaim(shared_page):
     test_data_employee_first_name = "FN_ClaimTest"
     test_data_employee_last_name = "LN_ClaimTest"
     test_data_employee_name = test_data_employee_first_name + " " + test_data_employee_last_name
+    test_data_claim_event_option = "Medical Reimbursement"
+    test_data_claim_currency_option = "United States Dollar"
     test_data_claim_remarks = "This is a test claim"
 
     claim_page = ClaimPage(shared_page)
@@ -382,10 +384,10 @@ def test_ClaimAssignClaim(shared_page):
     claim_page.enter_claim_assign_claim_create_claim_employee_name_field_value(test_data_employee_name)
     print(f"Entered the employee name ({test_data_employee_name}) - will now select the Event from the Event dropdown")
     claim_page.click_claim_assign_claim_create_claim_event_dropdown()
-    claim_page.click_claim_assign_claim_create_claim_event_option()
+    claim_page.select_claim_assign_claim_create_claim_event_option(test_data_claim_event_option)
     print("Selected the Event - will now select the Currency from the Currency dropdown")
     claim_page.click_claim_assign_claim_create_claim_currency_dropdown()
-    claim_page.select_claim_assign_claim_create_claim_currency_option()
+    claim_page.select_claim_assign_claim_create_claim_currency_option(test_data_claim_currency_option)
     print("Selected the Currency - will now enter the Remarks value")
     claim_page.click_claim_assign_claim_create_claim_remarks_field()
     claim_page.enter_claim_assign_claim_create_claim_remarks_field_value(test_data_claim_remarks)
@@ -413,14 +415,14 @@ def test_ClaimSubmitClaim(shared_page):
     print("Clicked on the Claim menu - will verify that we're on the Employee Claims page")
     expect(claim_page.claim_employee_claims_header).to_be_visible(timeout=20000)
     try:
-        print("First try - Verified that we're on the Employee Claims page - will search for the record we just created")
+        print("1st try - Verified that we're on the Employee Claims page - will search for the record we just created")
         claim_page.click_claim_employee_claims_reference_id_field()
         claim_page.enter_claim_employee_claims_reference_id_field_value(shared_data["reference_id"])
-        print("First try - Entered the reference id captured from the claim that was just created - will click on the Search button")
+        print("1st try - Entered the reference id captured from the claim that was just created - will click on the Search button")
         claim_page.click_claim_employee_claims_search_button()
-        print("First try - Clicked on the Search button - will verify that 1 record was found")
+        print("1st try - Clicked on the Search button - will verify that 1 record was found")
         expect(claim_page.claim_employee_claims_record_found_header).to_be_visible(timeout=30000)
-        print("First try - Record found header was displayed - will click on the view Details button")
+        print("1st try - Record found header was displayed - will click on the view Details button")
     except Exception as e:
         print(f"First attempt failed: {e!r}")
         time.sleep(5)
@@ -573,7 +575,7 @@ def test_DeleteEmployeeForClaimUseCases(shared_page):
     expect(pim_page.pim_employee_information_header).to_be_visible(timeout=25000)
     print("Verified Employee Information header - will enter the Employee Name")
     pim_page.click_pim_employee_list_employee_name_field()
-    pim_page.enter_pim_employee_list_employee_name_field_value("FN_ClaimTest LN_ClaimTest")
+    pim_page.enter_pim_employee_list_employee_name_field_value(test_data_employee_name)
     print("Entered the Employee Name - will click on it")
     employee_locator = pim_page.get_pim_employee_list_employee_option_by_name(test_data_employee_name)
     employee_locator.click()

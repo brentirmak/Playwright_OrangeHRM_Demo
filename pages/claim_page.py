@@ -53,9 +53,9 @@ class ClaimPage:
         self.claim_assign_claim_create_claim_request_header = page.locator("xpath=//h6[contains(.,'Create Claim Request')]")
         self.claim_assign_claim_create_claim_employee_name_field = page.locator("xpath=//input[@placeholder='Type for hints...']")
         self.claim_assign_claim_create_claim_event_dropdown = page.locator("xpath=(//div[@class='oxd-select-text-input'][contains(.,'-- Select --')])[1]")
-        self.claim_assign_claim_create_claim_event_option = page.locator("xpath=//span[contains(.,'Medical Reimbursement')]")
+        self.claim_assign_claim_create_claim_event_medical_reimbursement_option = page.locator("xpath=//span[contains(.,'Medical Reimbursement')]")
         self.claim_assign_claim_create_claim_currency_dropdown = page.locator("xpath=(//div[@class='oxd-select-text-input'][contains(.,'-- Select --')])[1]")
-        self.claim_assign_claim_create_claim_currency_option = page.locator("xpath=//span[contains(.,'United States Dollar')]")
+        self.claim_assign_claim_create_claim_currency_us_dollar_option = page.locator("xpath=//span[contains(.,'United States Dollar')]")
         self.claim_assign_claim_create_claim_remarks_field = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div/form/div[3]/div/div/div/div[2]/textarea")
         self.claim_assign_claim_create_claim_create_button = page.locator("xpath=//button[contains(.,'Create')]")
         self.claim_assign_claim_create_claim_successful_message = page.locator("xpath=//p[contains(.,'Successfully Saved')]")
@@ -261,14 +261,16 @@ class ClaimPage:
     def click_claim_assign_claim_create_claim_event_dropdown(self):
         self.claim_assign_claim_create_claim_event_dropdown.click()
 
-    def click_claim_assign_claim_create_claim_event_option(self):
-        self.claim_assign_claim_create_claim_event_option.click()
+    def select_claim_assign_claim_create_claim_event_option(self, event_name):
+        if event_name == "Medical Reimbursement":
+            self.claim_assign_claim_create_claim_event_medical_reimbursement_option.click()
 
     def click_claim_assign_claim_create_claim_currency_dropdown(self):
         self.claim_assign_claim_create_claim_currency_dropdown.click()
 
-    def select_claim_assign_claim_create_claim_currency_option(self):
-        self.claim_assign_claim_create_claim_currency_option.click()
+    def select_claim_assign_claim_create_claim_currency_option(self, currency_name):
+        if currency_name == "United States Dollar":
+            self.claim_assign_claim_create_claim_currency_us_dollar_option.click()
 
     def click_claim_assign_claim_create_claim_remarks_field(self):
         self.claim_assign_claim_create_claim_remarks_field.click()
