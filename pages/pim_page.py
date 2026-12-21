@@ -154,32 +154,37 @@ class PIMPage:
     def click_pim_employee_edit_employee_job_title_dropdown(self):
         self.pim_employee_edit_employee_job_title_dropdown.click()
 
-    def select_pim_employee_edit_employee_job_title_value(self):
-        self.pim_employee_edit_employee_software_engineer_option.click()
+    def select_pim_employee_edit_employee_job_title_value(self, job_title):
+        if job_title == "Software Engineer":
+            self.pim_employee_edit_employee_software_engineer_option.click()
 
     def click_pim_employee_edit_employee_job_category_dropdown(self):
         self.pim_employee_edit_employee_job_category_dropdown.click()
 
-    def select_pim_employee_edit_employee_job_category_value(self):
-        self.pim_employee_edit_employee_professionals_option.click()
+    def select_pim_employee_edit_employee_job_category_value(self, job_category):
+        if job_category == "Professionals":
+            self.pim_employee_edit_employee_professionals_option.click()
 
     def click_pim_employee_edit_employee_sub_unit_dropdown(self):
         self.pim_employee_edit_employee_sub_unit_dropdown.click()
 
-    def select_pim_employee_edit_employee_sub_unit_value(self):
-        self.pim_employee_edit_employee_engineering_option.click()
+    def select_pim_employee_edit_employee_sub_unit_value(self, sub_unit_value):
+        if sub_unit_value == "Engineering":
+            self.pim_employee_edit_employee_engineering_option.click()
 
     def click_pim_employee_edit_employee_location_dropdown(self):
         self.pim_employee_edit_employee_location_dropdown.click()
 
-    def select_pim_employee_edit_employee_location_value(self):
-        self.pim_employee_edit_employee_hq_ca_option.click()
+    def select_pim_employee_edit_employee_location_value(self, location_name):
+        if location_name == "":
+            self.pim_employee_edit_employee_hq_ca_option.click()
 
     def click_pim_employee_edit_employee_employment_status_dropdown(self):
         self.pim_employee_edit_employee_employment_status_dropdown.click()
 
-    def select_pim_employee_edit_employee_employment_status_value(self):
-        self.pim_employee_edit_employee_full_time_permanent_option.click()
+    def select_pim_employee_edit_employee_employment_status_value(self, employment_status):
+        if employment_status == "Full-Time Permanent":
+            self.pim_employee_edit_employee_full_time_permanent_option.click()
 
     def click_pim_employee_edit_employee_save1_button(self):
         self.pim_employee_edit_employee_save1_button.click()

@@ -52,11 +52,11 @@ class DirectoryPage:
     def click_directory_job_title_dropdown(self):
         self.directory_job_title_dropdown.click()
 
-    def click_directory_software_engineer_selection(self):
-        self.directory_job_title_software_engineer_option.click()
-
-    def click_directory_chief_financial_officer_selection(self):
-        self.directory_job_title_chief_financial_officer_option.click()
+    def select_directory_job_title_value(self, title_name):
+        if title_name == "Software Engineer":
+            self.directory_job_title_software_engineer_option.click()
+        if title_name == "Chief Financial Officer":
+            self.directory_job_title_chief_financial_officer_option.click()
 
     def click_directory_location_dropdown(self):
         self.directory_location_dropdown.click()
