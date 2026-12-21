@@ -80,7 +80,8 @@ class AdminConfigurationPage:
         self.admin_configuration_localization_language_dropdown = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div/form/div[1]/div/div/div/div[2]/div/div[1]/div[2]/i")
         self.admin_configuration_localization_english_option = page.locator("xpath=//div[@role='option'][contains(.,'English (United States)')]")
         self.admin_configuration_localization_date_format_dropdown = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div/form/div[2]/div/div/div/div[2]/div/div[1]/div[2]/i")
-        self.admin_configuration_localization_date_option = page.locator("xpath=//span[contains(.,'yyyy-mm-dd')]")
+        #self.admin_configuration_localization_date_option = page.locator("xpath=//span[contains(.,'yyyy-mm-dd')]")
+        self.admin_configuration_localization_date_option = page.locator("xpath=//span[contains(.,'yyyy-dd-mm')]")
 
         # Configuration - Language Packages
         self.admin_configuration_language_packages_header = page.locator("xpath=//h6[contains(.,'Language Packages')]")
@@ -112,18 +113,9 @@ class AdminConfigurationPage:
     # Configuration section methods
     #####################################################################################################################
 
-    def go_to_admin_user_management_page(self):
-        self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewSystemUsers", timeout=35000)
-
-    #def go_to_admin_configuration_modules_page(self):
-    #    self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewModules", timeout=35000)
-
     def click_configuration_submenu(self):
         self.configuration_submenu.click()
         self.page.wait_for_load_state("networkidle")
-
-    #def go_to_admin_configuration_email_configuration_page(self):
-    #    self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/listMailConfiguration", timeout=35000)
 
     def click_email_configuration_submenu(self):
         self.email_configuration_submenu.click()
@@ -156,7 +148,6 @@ class AdminConfigurationPage:
     def click_ldap_configuration_submenu(self):
         self.ldap_configuration_submenu.click()
         self.page.wait_for_load_state("networkidle")    
-
 
     #
     # Admin/Configuration - Email Subscriptions
@@ -210,20 +201,26 @@ class AdminConfigurationPage:
     #
     # Admin/Confguration - Localization Methods
     #
-    #def go_to_admin_configuration_localization_page(self):
-    #    self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/localization", timeout=35000)
-
+    
     def click_admin_configuration_localization_language_dropdown(self):
         self.admin_configuration_localization_language_dropdown.click()
 
-    def select_admin_configuration_localization_english_dropdown_option(self):
-        self.admin_configuration_localization_english_option.click()
+    #def select_admin_configuration_localization_english_dropdown_option(self):
+    #    self.admin_configuration_localization_english_option.click()
+
+    def select_admin_configuration_localization_option(self, language):
+        if language == "English":
+            self.admin_configuration_localization_english_option.click()
 
     def click_admin_configuration_localization_date_format_dropdown(self):
         self.admin_configuration_localization_date_format_dropdown.click()
 
-    def select_admin_configuration_localization_date_option(self):
-        self.admin_configuration_localization_date_option.click()
+    def select_admin_configuration_localization_date_option(self, date_format):
+        if date_format == "yyyy-dd-mm":
+            self.admin_configuration_localization_date_option.click()
+
+    #def select_admin_configuration_localization_date_option(self):
+    #    self.admin_configuration_localization_date_option.click()
 
     def click_admin_configuration_localization_save_button(self):
         self.admin_configuration_localization_save_button.click()
