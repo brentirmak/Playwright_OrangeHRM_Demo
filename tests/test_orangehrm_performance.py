@@ -311,12 +311,21 @@ def test_PerformanceConfigureKPIsCleanupKPI(shared_page):
     print("\nStarting test_PerformanceConfigureKPIsCleanupKPI transaction")
 
     test_data_kpi_title = "Teamwork_Test"
+    test_data_kpi_job_title = "Software Engineer"
 
     performance_page = PerformancePage(shared_page)
-    print("Will access the Performance section/page")
-    performance_page.click_performance_menu()
-    print("Clicked on the Performance menu item - will verify that we're on the Employee Reviews (default) page")
-    expect(performance_page.performance_manage_reviews_employee_reviews_header).to_be_visible(timeout=20000)
+    urls_page = URLsPage(shared_page)
+
+    try:
+        print("1st try - Will access the Performance section/page")
+        performance_page.click_performance_menu()
+        print("1st try - Clicked on the Performance menu item - will verify that we're on the Employee Reviews (default) page")
+        expect(performance_page.performance_manage_reviews_employee_reviews_header).to_be_visible(timeout=20000)
+    except:
+        print("2nd try - will access the Performance section/page via URL")
+        urls_page.go_to_performance_page()
+        print("2nd try - Accessed the Performance section/page via URL - will verify that we're on the Employee Reviews page")
+        expect(performance_page.performance_manage_reviews_employee_reviews_header).to_be_visible(timeout=20000)
     print("Verified that we're on the Employee Reviews page - will click on the Configure submenu under Performance section/page")
     performance_page.click_performance_configure_submenu()
     print("Clicked on the Configure submenu item - will click on the KPIs submenu under Configure submenu")
@@ -325,7 +334,7 @@ def test_PerformanceConfigureKPIsCleanupKPI(shared_page):
     expect(performance_page.performance_configure_kpis_key_performance_indicators_for_job_title_header).to_be_visible(timeout=25000)
     print("Verified that we're on the KPI page - will select the Job Title to be searched")
     performance_page.click_performance_configure_kpis_job_title_dropdown()
-    performance_page.click_performance_configure_kpis_job_title_software_engineer_option()
+    performance_page.select_performance_configure_kpis_job_title_option(test_data_kpi_job_title)
     print("Selected the Software Engineer option - will now click on the Search button")
     performance_page.click_performance_configure_kpis_job_title_search_button()
     print("Clicked on the Search button - will confirm that there's a result returned")
@@ -405,6 +414,7 @@ def test_PerformanceConfigureKPIsCreateKPI(shared_page):
     print("\nStarting test_PerformanceConfigureKPIsCreateKPI transaction")
     
     test_data_kpi_title = "Teamwork_Test"
+    test_data_kpi_job_title = "Software Engineer"
     
     performance_page = PerformancePage(shared_page)
     print("Will access the Performance section/page")
@@ -426,7 +436,7 @@ def test_PerformanceConfigureKPIsCreateKPI(shared_page):
     performance_page.enter_performance_configure_kpis_add_kpi_name_field_value(test_data_kpi_title)
     print(f"Entered the KPI name ({test_data_kpi_title}) - will now select the Job Title")
     performance_page.click_performance_configure_kpis_add_kpi_job_title_dropdown()
-    performance_page.select_performance_configure_kpis_add_kpi_job_title_value()
+    performance_page.select_performance_configure_kpis_add_kpi_job_title_value(test_data_kpi_job_title)
     print("Selected the Job Title - will now click on the Save button")
     performance_page.click_performance_configure_kpis_add_kpi_job_title_save_button()
     print("Clicked on the Save button - will confirm that an entry was added")
@@ -436,6 +446,9 @@ def test_PerformanceConfigureKPIsCreateKPI(shared_page):
 
 def test_KPISearchByJobTitle(shared_page):
     print("\nStarting test_KPISearchByJobTitle transaction")
+
+    test_data_kpi_job_title = "Software Engineer"
+
     performance_page = PerformancePage(shared_page)
     urls_page = URLsPage(shared_page)
     try:
@@ -455,7 +468,7 @@ def test_KPISearchByJobTitle(shared_page):
     print("Clicked on the KPIs submenu item - will click on the Job Title dropdown")
     performance_page.click_performance_configure_kpis_job_title_dropdown()
     print("Clicked on the Job Title dropdown - will select Software Engineer option from the Job Title dropdown")
-    performance_page.click_performance_configure_kpis_job_title_software_engineer_option()
+    performance_page.select_performance_configure_kpis_job_title_option(test_data_kpi_job_title)
     print("Selected QA Lead option from the Job Title dropdown - will click on the Search button")
     performance_page.click_performance_configure_kpis_job_title_search_button()
     print("Clicked on the Search button - will verify that the Records were found")
@@ -647,6 +660,7 @@ def test_PerformanceConfigureKPIsDeleteKPI(shared_page):
     print("\nStarting test_PerformanceConfigureKPIsDeleteKPI transaction")
 
     test_data_kpi_title = "Teamwork_Test"
+    test_data_kpi_job_title = "Software Engineer"
 
     performance_page = PerformancePage(shared_page)
     print("Will access the Performance section/page")
@@ -661,7 +675,7 @@ def test_PerformanceConfigureKPIsDeleteKPI(shared_page):
     expect(performance_page.performance_configure_kpis_key_performance_indicators_for_job_title_header).to_be_visible(timeout=25000)
     print("Verified that we're on the KPI page - will select the Job Title to be searched")
     performance_page.click_performance_configure_kpis_job_title_dropdown()
-    performance_page.click_performance_configure_kpis_job_title_software_engineer_option()
+    performance_page.select_performance_configure_kpis_job_title_option(test_data_kpi_job_title)
     print("Selected the Software Engineer option - will now click on the Search button")
     performance_page.click_performance_configure_kpis_job_title_search_button()
     print("Clicked on the Search button - will confirm that there's a result returned")
