@@ -506,7 +506,7 @@ def test_PIMPageReportsLoadPIMSampleReport(shared_page):
     print("Will click on the PIM menu option")
     pim_page.click_pim_menu()
     print("Clicked PIM menu option - will verify that we're on the Employee Information page")
-    expect(shared_page.get_by_role("heading", name="Employee Information"))
+    expect(pim_page.pim_employee_information_header).to_be_visible(timeout=25000)
     print("Verified that we're on the Employee Information page - will now click on the Reports tab")
     pim_page.click_pim_reports_tab()
     print("Clicked on the Reports tab - will verify that we're on the Employee Reports page")
