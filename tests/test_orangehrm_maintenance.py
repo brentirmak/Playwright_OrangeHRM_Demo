@@ -125,25 +125,34 @@ def test_CheckLocalizationSetup(shared_page):
 def test_AccessMaintenancePage(shared_page):
     print("\nStarting test_AccessMaintenancePage transaction")
     maintenance_page = MaintenancePage(shared_page)
+    print("Will click on the Maintenance menu item")
     maintenance_page.click_maintenance_menu()
+    print("Clicked on the Maintenance menu item - will verify the Administrator Access header")
     expect(maintenance_page.maintenance_administrator_access_header).to_be_visible(timeout=30000)
+    print("Verified the Administrator Access header")
     print("Ended test_AccessMaintenancePage transaction")
 
 def test_MaintenancePageLogin(shared_page):
     print("\nStarting test_MaintenancePageLogin transaction")
     maintenance_page = MaintenancePage(shared_page)
-
+    print("Will click on the password field")
     maintenance_page.click_maintenance_password_field()
+    print("Clicked on the password field - will enter the password")
     maintenance_page.enter_maintenance_password("admin123")
+    print("Entered the password - will click on the Login button")
     maintenance_page.click_maintenance_login_button()
+    print("Clicked on the Login button - will verify that the Purge Records header is displayed")
     expect(maintenance_page.maintenance_purge_records_header).to_be_visible(timeout=30000)
     print("Ended test_MaintenancePageLogin transaction")
 
 def test_AccessPurgeCandidateRecordsPage(shared_page):
     print("\nStarting test_AccessPurgeCandidateRecordsPage transaction")
     maintenance_page = MaintenancePage(shared_page)
+    print("Will click on the Purge Records submenu")
     maintenance_page.click_maintenance_purge_records_submenu()
+    print("Clicked on the Purge Records submenu - will click on the Candidate Records menu item")
     maintenance_page.click_maintenance_purge_records_candidate_records_menu_item()
+    print("Clicked on the Candidate Records menu item - will verify that the Purge Candidates Records header is displayed")
     expect(maintenance_page.maintenance_purge_candidate_records_header).to_be_visible(timeout=30000)
     print("Ended test_AccessPurgeCandidateRecordsPage transaction")
 
@@ -154,9 +163,13 @@ def software_engineer_search_state():
 def test_SearchSoftwareEngineerCandidateRecords(shared_page, software_engineer_search_state):
     print("\nStarting test_SearchSoftwareEngineerCandidateRecords transaction")
     maintenance_page = MaintenancePage(shared_page)
+    print("Will click on the Purge Candidates Vacancy field")
     maintenance_page.click_maintenance_purge_candidate_vacancy_field()
+    print("Clicked on the Purge Candidates Vacancy field - will enter the Software Engineer")
     maintenance_page.enter_maintenance_purge_candidate_vacancy_value("Software Engineer")
+    print("Entered Software Engineer - will click on the Search button")
     maintenance_page.click_maintenance_purge_candidate_search_button()
+    print("Clicked on the Search button - will check for search results")
 
     records_found = maintenance_page.maintenance_purge_candidate_records_found_message
     no_records_found = maintenance_page.maintenance_purge_candidate_no_records_found_message
@@ -174,12 +187,18 @@ def test_SearchSoftwareEngineerCandidateRecords(shared_page, software_engineer_s
 def test_DeleteSoftwareEngineerCandidateRecords(shared_page, software_engineer_search_state):
     if not software_engineer_search_state["has_records"]:
         pytest.skip("No Software Engineer candidate records found to delete.")
+        print("test_DeleteSoftwareEngineerCandidateRecords will be skipped")
     print("\nStarting test_DeleteSoftwareEngineerCandidateRecords transaction")
     maintenance_page = MaintenancePage(shared_page)
+    print("Will click on the Purge All button")
     maintenance_page.click_maintenance_purge_candidate_records_purge_all_button()
+    print("Clicked on the Purge All button - will verify that the Confirmation window is displayed")
     expect(maintenance_page.maintenance_purge_candidate_confirm_purge_header).to_be_visible(timeout=30000)
+    print("Verified that the Confirmation window is displayed - will click on the Confirm Purge button")
     maintenance_page.click_maintenance_purge_candidate_confirm_purge_button()
+    print("Clicked on the Confirm Purge button - will verify that the candidate was successfully purged message is displayed")
     expect(maintenance_page.maintenance_purge_candidate_successfully_purged_message).to_be_visible(timeout=30000)
+    print("The purge was successfully completed")
     print("Ended test_DeleteSoftwareEngineerCandidateRecords transaction")
 
 @pytest.fixture(scope="module")
@@ -189,9 +208,13 @@ def senior_qa_lead_search_state():
 def test_SearchSeniorQALeadCandidateRecords(shared_page, senior_qa_lead_search_state):
     print("\nStarting test_SearchSeniorQALeadCandidateRecords transaction")
     maintenance_page = MaintenancePage(shared_page)
+    print("Will click on the Purge Candidates Vacancy field")
     maintenance_page.click_maintenance_purge_candidate_vacancy_field()
+    print("Clicked on the Purge Candidates Vacancy field - will enter the Senior QA Engineer")
     maintenance_page.enter_maintenance_purge_candidate_vacancy_value("Senior QA Lead")
+    print("Entered Senior QA Lead - will click on the Search button")
     maintenance_page.click_maintenance_purge_candidate_search_button()
+    print("Clicked on the Search button - will check for search results")
     records_found = maintenance_page.maintenance_purge_candidate_records_found_message
     no_records_found = maintenance_page.maintenance_purge_candidate_no_records_found_message
     expect(records_found.or_(no_records_found)).to_be_visible(timeout=30000)
@@ -208,12 +231,17 @@ def test_SearchSeniorQALeadCandidateRecords(shared_page, senior_qa_lead_search_s
 def test_DeleteSeniorQALeadCandidateRecords(shared_page, senior_qa_lead_search_state):
     if not senior_qa_lead_search_state["has_records"]:
         pytest.skip("No Senior QA Lead candidate records found to delete.")
+        print("test_DeleteSeniorQALeadCandidateRecords will be skipped")
     print("\nStarting test_DeleteSeniorQALeadCandidateRecords transaction")
     maintenance_page = MaintenancePage(shared_page)
     maintenance_page.click_maintenance_purge_candidate_records_purge_all_button()
+    print("Clicked on the Purge All button - will verify that the Confirmation window is displayed")
     expect(maintenance_page.maintenance_purge_candidate_confirm_purge_header).to_be_visible(timeout=30000)
+    print("Verified that the Confirmation window is displayed - will click on the Confirm Purge button")
     maintenance_page.click_maintenance_purge_candidate_confirm_purge_button()
+    print("Clicked on the Confirm Purge button - will verify that the candidate was successfully purged message is displayed")
     expect(maintenance_page.maintenance_purge_candidate_successfully_purged_message).to_be_visible(timeout=30000)
+    print("The purge was successfully completed")
     print("Ended test_DeleteSeniorQALeadCandidateRecords transaction")
 
 def test_Logout(shared_page):
