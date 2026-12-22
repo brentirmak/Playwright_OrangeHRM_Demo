@@ -1,22 +1,22 @@
-import pytest
+import os
 import time
 import base64
-import os
+import pytest
 import resend
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Page, sync_playwright
+from utils.config import EMAIL_ALERT_RECIPIENT, RESEND_API_KEY
 from utils.mysql_logger import log_test_result
-from playwright.sync_api import Page
-from utils.config import RESEND_API_KEY
-from utils.config import EMAIL_ALERT_RECIPIENT
 
 # Initialize Resend with the imported key
 resend.api_key = RESEND_API_KEY
 email_alert_recipient = EMAIL_ALERT_RECIPIENT
 
+
 @pytest.hookimpl(tryfirst=True)
 def pytest_sessionstart(session):
     """Store the flag directly on the Session instance at startup."""
     session.first_failure_alert_sent = False
+
 
 def detect_run_type() -> str:
     """Automatically determines if the test execution is running on Jenkins or manually."""
@@ -24,17 +24,22 @@ def detect_run_type() -> str:
         return "jenkins"
     return "manual"
 
+
 def get_browser_name(config) -> str:
     """Return the browser actually used for this run (first --browser value, lowercased)."""
     raw = config.getoption("--browser", default="chromium")
     name = raw[0] if isinstance(raw, list) and raw else raw
     return str(name or "chromium").lower()
 
+
 def pytest_addoption(parser):
     """Safely register browser options for both local and Jenkins environments."""
     for opt, kwargs in [
         ("--browser", {"action": "store", "default": "chromium", "help": "Browser to run tests"}),
-        ("--browser-channel", {"action": "store", "default": None, "help": "Browser channel (e.g., msedge, chrome)"})
+        (
+            "--browser-channel",
+            {"action": "store", "default": None, "help": "Browser channel (e.g., msedge, chrome)"},
+        ),
     ]:
         try:
             parser.addoption(opt, **kwargs)
@@ -42,11 +47,9 @@ def pytest_addoption(parser):
             # Already registered by pytest-playwright or another plugin; safe to skip
             pass
 
+
 @pytest.fixture(scope="module")
 def shared_page(request):
-    # browser_val = request.config.getoption("--browser")
-    # browser_name = browser_val[0].lower() if isinstance(browser_val, list) else browser_val.lower()
-
     browser_name = get_browser_name(request.config)
     playwright = sync_playwright().start()
     browser = None
@@ -57,15 +60,9 @@ def shared_page(request):
         elif browser_name == "webkit":
             browser = playwright.webkit.launch(headless=True)
         elif browser_name in ["edge", "msedge"]:
-            browser = playwright.chromium.launch(
-                channel="msedge",
-                headless=True
-            )
+            browser = playwright.chromium.launch(channel="msedge", headless=True)
         elif browser_name in ["chrome", "google-chrome"]:
-            browser = playwright.chromium.launch(
-                channel="chrome",
-                headless=True
-            )
+            browser = playwright.chromium.launch(channel="chrome", headless=True)
         else:
             # Default to standard Playwright Chromium
             browser = playwright.chromium.launch(headless=True)
@@ -84,6 +81,7 @@ def shared_page(request):
 
         playwright.stop()
 
+
 # attach login duration if needed
 @pytest.fixture(scope="function", autouse=True)
 def timing(request):
@@ -91,7 +89,15 @@ def timing(request):
     yield
     request.node.duration = time.time() - request.node.start_time
 
-def send_failure_alert(script_name: str, test_name: str, error_message: str, screenshot_bytes: bytes, recipient, browser_type: str):
+
+def send_failure_alert(
+    script_name: str,
+    test_name: str,
+    error_message: str,
+    screenshot_bytes: bytes,
+    recipient,
+    browser_type: str,
+):
     try:
         # Ensure browser_type is safely a string
         if isinstance(browser_type, list):
@@ -122,9 +128,18 @@ def send_failure_alert(script_name: str, test_name: str, error_message: str, scr
 
         email = resend.Emails.send(params)
         print(f"📧 [Resend] First failure email sent successfully! ID: {email.get('id')}")
-    
+
     except Exception as e:
         print(f"⚠️ [Resend Error] Failed to send error alert email: {e}")
+
+
+def _extract_skip_reason(report) -> str:
+    """Return a clean skip reason from a pytest TestReport."""
+    longrepr = report.longrepr
+    if isinstance(longrepr, tuple) and len(longrepr) >= 3:
+        return str(longrepr[2])
+    return str(longrepr) if longrepr else "Skipped"
+
 
 # MySQL logging & First-Failure Alerting hook
 @pytest.hookimpl(hookwrapper=True)
@@ -132,11 +147,22 @@ def pytest_runtest_makereport(item, call):
     outcome = yield
     result = outcome.get_result()
 
-    if result.when != "call":
+    # Log call-phase outcomes, plus setup-phase skips (e.g., fixture-level pytest.skip())
+    if result.when not in ("call", "setup"):
+        return
+    if result.when == "setup" and not result.skipped:
         return
 
-    status = "passed" if result.passed else "failed"
-    error = str(result.longrepr) if result.failed else None
+    if result.skipped:
+        status = "skipped"
+        error = _extract_skip_reason(result)
+    elif result.passed:
+        status = "passed"
+        error = None
+    else:
+        status = "failed"
+        error = str(result.longrepr)
+
     login_duration = getattr(item, "login_duration", None)
     duration = result.duration
     script_name = os.path.basename(str(item.fspath))
@@ -155,7 +181,7 @@ def pytest_runtest_makereport(item, call):
         browser_type=browser_name,
     )
 
-    # 2. Handle First-Failure Email Alert
+    # 2. Handle First-Failure Email Alert (only on actual failures, not skips)
     if result.failed:
         session = item.session
         already_sent = getattr(session, "first_failure_alert_sent", False)
@@ -166,8 +192,16 @@ def pytest_runtest_makereport(item, call):
             raw_channel = item.config.getoption("--browser-channel", default=None)
 
             # Normalize lists or strings safely
-            b_type = raw_browser[0] if isinstance(raw_browser, list) and raw_browser else str(raw_browser or "chromium")
-            b_channel = raw_channel[0] if isinstance(raw_channel, list) and raw_channel else str(raw_channel or "")
+            b_type = (
+                raw_browser[0]
+                if isinstance(raw_browser, list) and raw_browser
+                else str(raw_browser or "chromium")
+            )
+            b_channel = (
+                raw_channel[0]
+                if isinstance(raw_channel, list) and raw_channel
+                else str(raw_channel or "")
+            )
 
             # Prioritize browser-channel (e.g., msedge) if defined, otherwise use browser
             browser_type = b_channel if b_channel else b_type
@@ -183,14 +217,14 @@ def pytest_runtest_makereport(item, call):
             if page:
                 # Flip lock only AFTER we confirm we found a valid page to screenshot
                 session.first_failure_alert_sent = True
-                
+
                 try:
                     print(f"📸 Capturing screenshot for first failure in '{item.name}'...")
                     screenshot_bytes = page.screenshot(full_page=True)
                     send_failure_alert(
                         script_name=script_name,
-                        test_name=item.name, 
-                        error_message=error or "No error traceback available", 
+                        test_name=item.name,
+                        error_message=error or "No error traceback available",
                         screenshot_bytes=screenshot_bytes,
                         recipient=email_alert_recipient,
                         browser_type=browser_type,
