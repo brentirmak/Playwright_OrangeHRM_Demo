@@ -1,5 +1,7 @@
 '''
-# 12/22/26 - 12 transactions
+# 12/22/26 - 16 transactions
+
+Prequisites: Software Engineer and Senior QA Lead vacancies exist
 
 1 - HomePage
 2 - LoginPage
@@ -7,18 +9,30 @@
 4 - CheckLocalizationSetup
     test_data_localization_language = "English"
     test_data_localization_date_format = "yyyy-dd-mm"
-5 - AccessMaintenancePage
-6 - MaintenancePageLogin
-7 - AccessPurgeCandidateRecordsPage
-8 - SearchSoftwareEngineerCandidateRecords
+5 - RecruitmentPageCheckVacancy1
+    test_data_job_vacancy_name = "Software Engineer"
+    test_data_job_vacancy_title = "Software Engineer"
+    test_data_job_vacancy_description = "Test position for automation purposes"
+    test_data_job_vacancy_hiring_manager_snippet = "Charl"
+6 - RecruitmentPageCheckVacancy2
+    test_data_job_vacancy_name = "Senior QA Lead"
+    test_data_job_vacancy_title = "Senior QA Lead"
+    test_data_job_vacancy_description = "Test position for automation purposes"
+    test_data_job_vacancy_hiring_manager_snippet = "Charl"
+7 - AccessMaintenancePage
+8 - MaintenancePageLogin
+9 - AccessPurgeCandidateRecordsPage
+10 - SearchSoftwareEngineerCandidateRecords
     test_data_purge_value1 = "Software Engineer"
-9 - DeleteSoftwareEngineerCandidateRecords
+11 - DeleteSoftwareEngineerCandidateRecords
     test_data_purge_value1 = "Software Engineer"
-10 - SearchSeniorQALeadCandidateRecords
+12 - SearchSeniorQALeadCandidateRecords
     test_data_purge_value2 = "Senior QA Lead"
-11 - DeleteSeniorQALeadCandidateRecords
+13 - DeleteSeniorQALeadCandidateRecords
     test_data_purge_value2 = "Senior QA Lead"
-12 - Logout
+14 - AccessMaintenanceAccessRecordsPage
+15 - DownloadEmployeePersonalData
+16 - Logout
 
 '''
 from datetime import datetime, timedelta
@@ -27,6 +41,7 @@ from conftest import shared_page
 from pages.home_page import HomePage
 from pages.login_page import LoginPage
 from pages.admin_configuration_page import AdminConfigurationPage
+from pages.recruitment_page import RecruitmentPage
 from pages.maintenance_page import MaintenancePage
 from pages.logout_page import LogoutPage
 from pages.urls_page import URLsPage
@@ -143,6 +158,94 @@ def test_CheckLocalizationSetup(shared_page):
 
 ##################################################################################################################
 # END PRECONDITION SETUP - No Input Data Required
+#
+
+##################################################################################################################
+# START PRECONDITION - Input Data Required if Records Do Not Exist
+#
+
+def test_RecruitmentPageCheckVacancy1(shared_page):
+    print("\nStarting test_RecruitmentPageCheckVacancy1 transaction")
+
+    test_data_job_vacancy_name = "Software Engineer"
+    test_data_job_vacancy_title = "Software Engineer"
+    test_data_job_vacancy_description = "Test position for automation purposes"
+    test_data_job_vacancy_hiring_manager_snippet = "Charl"
+    
+    recruitment_page = RecruitmentPage(shared_page)
+    urls_page = URLsPage(shared_page)
+
+    urls_page.go_to_recruitment_vacancies_page()
+    print("Accessed the Recruitment -> vacancies page via URL - will click on the Add button")
+    recruitment_page.click_recruitment_vacancies_add_button()
+    print("Clicked on the Add button - will verify that the 'Add Vacancy' page is displayed")
+    expect(recruitment_page.recruitment_vacancies_add_vacancy_header).to_be_visible(timeout=30000)
+    print("Will add vacancy - first enter the Vacancy Name")
+    recruitment_page.click_recruitment_vacancies_add_vacancy_name_field()
+    recruitment_page.enter_recruitment_vacancies_add_vacancy_name_field_value(test_data_job_vacancy_name)
+    print(f"Entered {test_data_job_vacancy_name} as the vacancy name - will now select Job Title")
+    time.sleep(2)
+    vacancy_already_exists = recruitment_page.recruitment_vacancies_add_vacancy_already_exists_message
+    if vacancy_already_exists.is_visible():
+        print(f"The {test_data_job_vacancy_name} already exists - need to break out of current test and proceed")
+        print("\nEnded test_RecruitmentPageCheckVacancy transaction")
+        return
+    recruitment_page.click_recruitment_vacancies_add_vacancy_job_title_dropdown()
+    recruitment_page.select_recruitment_vacancies_add_vacancy_job_title_dropdown_option(test_data_job_vacancy_title)
+    print(f"Selected the {test_data_job_vacancy_title} option - will now enter a description")
+    recruitment_page.click_recruitment_vacancies_add_vacancy_description_field()
+    recruitment_page.enter_recruitment_vacancies_add_vacancy_description_field_value(test_data_job_vacancy_description)
+    print(f"Entered a description ({test_data_job_vacancy_description}) for the vacancy - will now select the hiring manager")
+    recruitment_page.click_recruitment_vacancies_add_vacancy_hiring_manager_field()
+    recruitment_page.enter_recruitment_vacancies_hiring_manager(test_data_job_vacancy_hiring_manager_snippet)
+    print("Entered hiring manager - will now click on the Save button")
+    recruitment_page.click_recruitment_vacancies_add_vacancy_save_button()
+    expect(recruitment_page.recruitment_vacancies_edit_vacancy_edit_vacancy_title).to_be_visible(timeout=30000)
+    print("Verified that the Edit Vacancy page was displayed upon saving the record")
+    print("\nEnded test_RecruitmentPageCheckVacancy1 transaction")
+
+def test_RecruitmentPageCheckVacancy2(shared_page):
+    print("\nStarting test_RecruitmentPageCheckVacancy2 transaction")
+
+    test_data_job_vacancy_name = "Senior QA Lead"
+    test_data_job_vacancy_title = "Senior QA Lead"
+    test_data_job_vacancy_description = "Test position for automation purposes"
+    test_data_job_vacancy_hiring_manager_snippet = "Charl"
+    
+    recruitment_page = RecruitmentPage(shared_page)
+    urls_page = URLsPage(shared_page)
+
+    urls_page.go_to_recruitment_vacancies_page()
+    print("Accessed the Recruitment -> vacancies page via URL - will click on the Add button")
+    recruitment_page.click_recruitment_vacancies_add_button()
+    print("Clicked on the Add button - will verify that the 'Add Vacancy' page is displayed")
+    expect(recruitment_page.recruitment_vacancies_add_vacancy_header).to_be_visible(timeout=30000)
+    print("Will add vacancy - first enter the Vacancy Name")
+    recruitment_page.click_recruitment_vacancies_add_vacancy_name_field()
+    recruitment_page.enter_recruitment_vacancies_add_vacancy_name_field_value(test_data_job_vacancy_name)
+    print(f"Entered {test_data_job_vacancy_name} as the vacancy name - will now select Job Title")
+    time.sleep(2)
+    vacancy_already_exists = recruitment_page.recruitment_vacancies_add_vacancy_already_exists_message
+    if vacancy_already_exists.is_visible():
+        print(f"The {test_data_job_vacancy_name} already exists - need to break out of current test and proceed")
+        print("\nEnded test_RecruitmentPageCheckVacancy transaction")
+        return
+    recruitment_page.click_recruitment_vacancies_add_vacancy_job_title_dropdown()
+    recruitment_page.select_recruitment_vacancies_add_vacancy_job_title_dropdown_option(test_data_job_vacancy_title)
+    print(f"Selected the {test_data_job_vacancy_title} option - will now enter a description")
+    recruitment_page.click_recruitment_vacancies_add_vacancy_description_field()
+    recruitment_page.enter_recruitment_vacancies_add_vacancy_description_field_value(test_data_job_vacancy_description)
+    print(f"Entered a description ({test_data_job_vacancy_description}) for the vacancy - will now select the hiring manager")
+    recruitment_page.click_recruitment_vacancies_add_vacancy_hiring_manager_field()
+    recruitment_page.enter_recruitment_vacancies_hiring_manager(test_data_job_vacancy_hiring_manager_snippet)
+    print("Entered hiring manager - will now click on the Save button")
+    recruitment_page.click_recruitment_vacancies_add_vacancy_save_button()
+    expect(recruitment_page.recruitment_vacancies_edit_vacancy_edit_vacancy_title).to_be_visible(timeout=30000)
+    print("Verified that the Edit Vacancy page was displayed upon saving the record")
+    print("\nEnded test_RecruitmentPageCheckVacancy2 transaction")
+
+##################################################################################################################
+# END PRECONDITION - Input Data Required if Records Do Not Exist
 #
 
 def test_AccessMaintenancePage(shared_page):
@@ -278,6 +381,31 @@ def test_DeleteSeniorQALeadCandidateRecords(shared_page, senior_qa_lead_search_s
     expect(maintenance_page.maintenance_purge_candidate_successfully_purged_message).to_be_visible(timeout=30000)
     print("The purge was successfully completed")
     print("Ended test_DeleteSeniorQALeadCandidateRecords transaction")
+
+
+def test_AccessMaintenanceAccessRecordsPage(shared_page):
+    print("\nStarting test_AccessMaintenanceAccessRecordsPage transaction")
+    maintenance_page = MaintenancePage(shared_page)
+    print("Will click on the Access Records submenu")
+    maintenance_page.click_maintenance_access_records_tab()
+    print("Clicked on the Access Records submenu - will verify that the Download Personal Data header is displayed")
+    expect(maintenance_page.maintenance_access_records_download_personal_data_header).to_be_visible(timeout=30000)
+    print("Ended test_AccessMaintenanceAccessRecordsPage transaction")
+
+def test_DownloadEmployeePersonalData(shared_page):
+    print("\nStarting test_DownloadEmployeePersonalData transaction")
+    maintenance_page = MaintenancePage(shared_page)
+    print("Will click on the Employee Name field")
+    maintenance_page.click_maintenance_access_records_employee_name_field()
+    print("Clicked on the Employee Name field - will enter Peter Mac Anderson")
+    maintenance_page.enter_maintenance_access_records_employee_name_value("Peter Mac Anderson")
+    print("Entered Peter Mac Anderson - will click on the Search button")
+    maintenance_page.click_maintenance_access_records_search_button()
+    print("Clicked on the Search button - will verify a result was returned")
+    expect(maintenance_page.maintenance_access_records_selected_employee_header).to_be_visible(timeout=30000)
+    print("A result was returned - will verify that a Download button is visible")
+    expect(maintenance_page.maintenance_access_records_download_button).to_be_visible(timeout=30000)
+    print("Ended test_DownloadEmployeePersonalData transaction")
 
 def test_Logout(shared_page):
     print("\nStarting test_Logout transaction")
