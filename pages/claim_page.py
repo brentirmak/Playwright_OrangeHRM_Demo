@@ -215,7 +215,7 @@ class ClaimPage:
 
     def enter_claim_employee_claims_employee_name_value(self, employee_name):
         if employee_name == "FN_ClaimTest LN_ClaimTest":
-            self.employee_name_field.fill(employee_name)
+            self.claim_employee_claims_employee_name_field.fill(employee_name)
             self.page.wait_for_load_state("networkidle")
             self.page.get_by_text(employee_name).click()
             self.page.wait_for_load_state("networkidle")
