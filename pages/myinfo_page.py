@@ -750,7 +750,7 @@ class MyInfoPage:
     def enter_qualifications_add_license_issued_date_value(self, license_issued_date):
         try:
             print("Trying the 1st date format")
-            self.qualifications_add_license_issued_date_field.fill("2024-01-01")
+            self.qualifications_add_license_issued_date_field.fill(license_issued_date)
         except:
             try:
                 print("Trying the 2nd date format")
@@ -800,8 +800,8 @@ class MyInfoPage:
     def click_memberships_add_membership_dropdown(self):
         self.memberships_add_membership_dropdown.click()
 
-    def select_memberships_add_membership_dropdown_value(self, memberhip_name):
-        if memberhip_name == "ACCA":
+    def select_memberships_add_membership_dropdown_value(self, membership_name):
+        if membership_name == "ACCA":
             self.memberships_add_membership_dropdown_acca_value.click()
 
     def click_memberships_add_membership_subscription_paid_by_dropdown(self):
