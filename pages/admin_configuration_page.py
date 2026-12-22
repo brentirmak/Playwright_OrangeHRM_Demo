@@ -80,7 +80,6 @@ class AdminConfigurationPage:
         self.admin_configuration_localization_language_dropdown = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div/form/div[1]/div/div/div/div[2]/div/div[1]/div[2]/i")
         self.admin_configuration_localization_english_option = page.locator("xpath=//div[@role='option'][contains(.,'English (United States)')]")
         self.admin_configuration_localization_date_format_dropdown = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div/form/div[2]/div/div/div/div[2]/div/div[1]/div[2]/i")
-        #self.admin_configuration_localization_date_option = page.locator("xpath=//span[contains(.,'yyyy-mm-dd')]")
         self.admin_configuration_localization_date_option = page.locator("xpath=//span[contains(.,'yyyy-dd-mm')]")
 
         # Configuration - Language Packages
@@ -106,8 +105,6 @@ class AdminConfigurationPage:
         self.admin_menu.click()
         self.page.wait_for_load_state("networkidle")
     ################################################
-
-    
 
     #####################################################################################################################
     # Configuration section methods
@@ -205,9 +202,6 @@ class AdminConfigurationPage:
     def click_admin_configuration_localization_language_dropdown(self):
         self.admin_configuration_localization_language_dropdown.click()
 
-    #def select_admin_configuration_localization_english_dropdown_option(self):
-    #    self.admin_configuration_localization_english_option.click()
-
     def select_admin_configuration_localization_option(self, language):
         if language == "English":
             self.admin_configuration_localization_english_option.click()
@@ -218,9 +212,6 @@ class AdminConfigurationPage:
     def select_admin_configuration_localization_date_option(self, date_format):
         if date_format == "yyyy-dd-mm":
             self.admin_configuration_localization_date_option.click()
-
-    #def select_admin_configuration_localization_date_option(self):
-    #    self.admin_configuration_localization_date_option.click()
 
     def click_admin_configuration_localization_save_button(self):
         self.admin_configuration_localization_save_button.click()
