@@ -1,3 +1,26 @@
+'''
+# 12/22/26 - 12 transactions
+
+1 - HomePage
+2 - LoginPage
+3 - CheckAdminConfigurationModuleStatus
+4 - CheckLocalizationSetup
+    test_data_localization_language = "English"
+    test_data_localization_date_format = "yyyy-dd-mm"
+5 - AccessMaintenancePage
+6 - MaintenancePageLogin
+7 - AccessPurgeCandidateRecordsPage
+8 - SearchSoftwareEngineerCandidateRecords
+    test_data_purge_value1 = "Software Engineer"
+9 - DeleteSoftwareEngineerCandidateRecords
+    test_data_purge_value1 = "Software Engineer"
+10 - SearchSeniorQALeadCandidateRecords
+    test_data_purge_value2 = "Senior QA Lead"
+11 - DeleteSeniorQALeadCandidateRecords
+    test_data_purge_value2 = "Senior QA Lead"
+12 - Logout
+
+'''
 from datetime import datetime, timedelta
 from playwright.sync_api import Page, expect
 from conftest import shared_page
@@ -162,12 +185,15 @@ def software_engineer_search_state():
 
 def test_SearchSoftwareEngineerCandidateRecords(shared_page, software_engineer_search_state):
     print("\nStarting test_SearchSoftwareEngineerCandidateRecords transaction")
+
+    test_data_purge_value1 = "Software Engineer"
+
     maintenance_page = MaintenancePage(shared_page)
     print("Will click on the Purge Candidates Vacancy field")
     maintenance_page.click_maintenance_purge_candidate_vacancy_field()
-    print("Clicked on the Purge Candidates Vacancy field - will enter the Software Engineer")
-    maintenance_page.enter_maintenance_purge_candidate_vacancy_value("Software Engineer")
-    print("Entered Software Engineer - will click on the Search button")
+    print(f"Clicked on the Purge Candidates Vacancy field - will enter {test_data_purge_value1}")
+    maintenance_page.enter_maintenance_purge_candidate_vacancy_value(test_data_purge_value1)
+    print(f"Entered {test_data_purge_value1} - will click on the Search button")
     maintenance_page.click_maintenance_purge_candidate_search_button()
     print("Clicked on the Search button - will check for search results")
 
@@ -185,8 +211,11 @@ def test_SearchSoftwareEngineerCandidateRecords(shared_page, software_engineer_s
     print("Ended test_SearchSoftwareEngineerCandidateRecords transaction")
 
 def test_DeleteSoftwareEngineerCandidateRecords(shared_page, software_engineer_search_state):
+
+    test_data_purge_value1 = "Software Engineer"
+
     if not software_engineer_search_state["has_records"]:
-        pytest.skip("No Software Engineer candidate records found to delete.")
+        pytest.skip(f"No {test_data_purge_value1} candidate records found to delete.")
         print("test_DeleteSoftwareEngineerCandidateRecords will be skipped")
     print("\nStarting test_DeleteSoftwareEngineerCandidateRecords transaction")
     maintenance_page = MaintenancePage(shared_page)
@@ -207,12 +236,15 @@ def senior_qa_lead_search_state():
 
 def test_SearchSeniorQALeadCandidateRecords(shared_page, senior_qa_lead_search_state):
     print("\nStarting test_SearchSeniorQALeadCandidateRecords transaction")
+
+    test_data_purge_value2 = "Senior QA Lead"
+
     maintenance_page = MaintenancePage(shared_page)
     print("Will click on the Purge Candidates Vacancy field")
     maintenance_page.click_maintenance_purge_candidate_vacancy_field()
-    print("Clicked on the Purge Candidates Vacancy field - will enter the Senior QA Engineer")
-    maintenance_page.enter_maintenance_purge_candidate_vacancy_value("Senior QA Lead")
-    print("Entered Senior QA Lead - will click on the Search button")
+    print(f"Clicked on the Purge Candidates Vacancy field - will enter {test_data_purge_value2}")
+    maintenance_page.enter_maintenance_purge_candidate_vacancy_value(test_data_purge_value2)
+    print(f"Entered {test_data_purge_value2} - will click on the Search button")
     maintenance_page.click_maintenance_purge_candidate_search_button()
     print("Clicked on the Search button - will check for search results")
     records_found = maintenance_page.maintenance_purge_candidate_records_found_message
@@ -229,8 +261,11 @@ def test_SearchSeniorQALeadCandidateRecords(shared_page, senior_qa_lead_search_s
     print("Ended test_SearchSeniorQALeadCandidateRecords transaction")
 
 def test_DeleteSeniorQALeadCandidateRecords(shared_page, senior_qa_lead_search_state):
+
+    test_data_purge_value2 = "Senior QA Lead"
+
     if not senior_qa_lead_search_state["has_records"]:
-        pytest.skip("No Senior QA Lead candidate records found to delete.")
+        pytest.skip(f"No {test_data_purge_value2} candidate records found to delete.")
         print("test_DeleteSeniorQALeadCandidateRecords will be skipped")
     print("\nStarting test_DeleteSeniorQALeadCandidateRecords transaction")
     maintenance_page = MaintenancePage(shared_page)
