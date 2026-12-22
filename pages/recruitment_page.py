@@ -62,6 +62,7 @@ class RecruitmentPage:
         self.recruitment_vacancies_add_vacancy_hiring_manager_field = page.get_by_role("textbox", name="Type for hints...")
         self.recruitment_vacancies_add_vacancy_hiring_manager_charles_carter_option = page.get_by_text("Charles Carter")
         self.recruitment_vacancies_add_vacancy_save_button = page.locator("xpath=//button[@type='submit'][contains(.,'Save')]")
+        self.recruitment_vacancies_add_vacancy_already_exists_message = page.locator("xpath=//span[contains(.,'Already exists')]")
         # Edit
         self.recruitment_vacancies_edit_vacancy_edit_vacancy_title = page.locator("//h6[contains(.,'Edit Vacancy')]")
         # Delete
