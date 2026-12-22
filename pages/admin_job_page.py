@@ -109,29 +109,9 @@ class AdminJobPage:
         self.page.wait_for_load_state("networkidle")
     ################################################
 
-   
-
     #####################################################################################################################
     # Job section methods
     #####################################################################################################################
-    #def go_to_admin_job_categories_page(self):
-    #    self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/jobCategory", timeout=35000)
-
-    #def go_to_admin_add_job_title_page(self):
-    #    self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveJobTitle", timeout=35000)
-
-    #def go_to_admin_work_shifts_page(self):
-    #    self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/workShift", timeout=35000)
-
-    #def go_to_admin_job_titles_page(self):
-    #    self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewJobTitleList", timeout=35000)
-
-    #def go_to_admin_organization_locations_page(self):
-    #    self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewLocations", timeout=35000)
-
-    #def go_to_admin_qualifications_education_page(self):
-    #    self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewEducation", timeout=35000)
-
     def click_job_submenu(self):
         self.job_submenu.click()
         self.page.wait_for_load_state("networkidle")
@@ -180,10 +160,6 @@ class AdminJobPage:
         self.admin_job_titles_delete_job_title_delete_confirmation_button.click()
 
     # Add Pay Grade methods
-
-    #def go_to_admin_configuration_pay_grades_page(self):
-    #    self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewPayGrades", timeout=35000)
-
     def click_admin_job_pay_grades_add_button(self):
         self.admin_job_pay_grades_add_button.click()
 
@@ -208,12 +184,6 @@ class AdminJobPage:
         self.admin_job_pay_grades_delete_pay_grade_delete_confirmation_button.click()
 
     # Add Employment Status methods
-    #def go_to_admin_employment_status_page(self):
-    #    self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/employmentStatus", timeout=35000)
-
-    #def go_to_admin_add_employment_status_page(self):
-    #    self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/saveEmploymentStatus", timeout=35000)
-
     def click_admin_job_employment_status_add_button(self):
         self.admin_job_employment_status_add_button.click()
 
