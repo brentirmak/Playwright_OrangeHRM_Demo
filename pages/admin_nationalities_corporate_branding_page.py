@@ -26,6 +26,7 @@ class AdminNationalitiesCorporateBrandingPage:
         self.nationalities_add_nationality_field = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div/form/div[1]/div/div[2]/input")
         self.nationalities_save_button = page.locator("xpath=//button[@type='submit'][contains(.,'Save')]")
         self.nationalities_successfully_saved_message = page.locator("xpath=//p[contains(.,'Successfully Saved')]")
+        self.nationalities_pagination_3_link = page.locator("xpath=//button[@type='button'][contains(.,'3')]")
         self.nationalities_pagination_4_link = page.locator("xpath=//button[@type='button'][contains(.,'4')]")
         self.nationalities_pagination_5_link = page.locator("xpath=//button[@type='button'][contains(.,'5')]")
         self.nationalities_US_citizen_checkbox = page.locator("xpath=//div[@class='oxd-table-row oxd-table-row--with-border'][contains(.,'US Citizen')]")
@@ -71,6 +72,8 @@ class AdminNationalitiesCorporateBrandingPage:
             self.nationalities_pagination_5_link.click()
         if pagination_number == 4:
             self.nationalities_pagination_4_link.click()
+        if pagination_number == 3:
+            self.nationalities_pagination_3_link.click()
 
     def click_nationalities_add_button(self):
         self.nationalities_add_button.click()
