@@ -29,6 +29,7 @@ class AdminJobPage:
         self.admin_job_titles_header = page.locator("xpath=//h6[contains(.,'Job Titles')]")
         self.admin_job_titles_automation_tester_entry = page.get_by_text("Automaton Tester", exact=True)
         self.admin_job_titles_qa_engineer_entry = page.get_by_text("QA Engineer", exact=True)
+        self.admin_job_titles_software_engineer_entry = page.get_by_text("Software Engineer", exact=True)
         self.admin_job_titles_job_description_column_header = page.locator("xpath=//div[@class='oxd-table-header-cell oxd-padding-cell oxd-table-th'][contains(.,'Job Description')]")
         self.admin_job_titles_add_button = page.locator("xpath=//button[@type='button'][contains(.,'Add')]")
         self.admin_job_titles_add_job_title_header = page.locator("xpath=//h6[@class='oxd-text oxd-text--h6 orangehrm-main-title'][contains(.,'Add Job Title')]")
