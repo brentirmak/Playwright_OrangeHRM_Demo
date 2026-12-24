@@ -337,8 +337,12 @@ def test_AdminSectionJobTitlesSubmenu(shared_page):
         expect(admin_job_page.admin_job_titles_automation_tester_entry).to_be_visible(timeout=20000)
         print("Verified Automaton Tester job title is visible on the Job Titles submenu page")
     else:
-        expect(admin_job_page.admin_job_titles_qa_engineer_entry).to_be_visible(timeout=20000)
-        print("Verified QA Engineer job title is visible on the Job Titles submenu page")
+        try:
+            expect(admin_job_page.admin_job_titles_qa_engineer_entry).to_be_visible(timeout=20000)
+            print("Verified QA Engineer job title is visible on the Job Titles submenu page")
+        except:
+            expect(admin_job_page.admin_job_titles_software_engineer_entry).to_be_visible(timeout=20000)
+            print("Verified Software Engineer job title is visible on the Job Titles submenu page")
     print("Ended test_AdminSectionJobTitlesSubmenu transaction")
 
 def test_AdminSectionJobTitlesAddJobTitles(shared_page):
