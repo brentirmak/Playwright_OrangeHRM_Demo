@@ -64,6 +64,7 @@ class ClaimPage:
         # Configuration - Create/Add Events identifiers
         #####################################################################################################################
         self.claim_configuration_events_header = page.locator("xpath=//h5[contains(.,'Events')]")
+        self.claim_configuration_events_medical_reimbursement_entry = page.locator("xpath=//div[@class='oxd-table-cell oxd-padding-cell'][contains(.,'Medical Reimbursement')]")
         self.claim_configuration_events_add_button = page.locator("xpath=//button[contains(.,'Add')]")
         self.claim_configuration_add_event_header = page.locator("xpath=//h6[contains(.,'Add Event')]")
         self.claim_configuration_add_event_name_field = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div/form/div[1]/div[1]/div/div[2]/input")

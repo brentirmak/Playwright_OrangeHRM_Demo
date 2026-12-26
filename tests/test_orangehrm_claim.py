@@ -164,7 +164,8 @@ def test_CheckLocalizationSetup(shared_page):
 #
 
 ##########################################################################################################
-# PRECONDITION - Start - Create Employee for test
+# PRECONDITION - Start
+# Check and Create if Necessary - (1) Employee for Claim Use Cases (2) Medical Reimbursement Event
 ##########################################################################################################
 
 def test_CreateEmployeeForClaimUseCases(shared_page):
@@ -200,6 +201,43 @@ def test_CreateEmployeeForClaimUseCases(shared_page):
     except:
         print("User was NOT created - most likely it already exists")
     print("\nEnded test_CreateEmployeeForClaimUseCases transaction")
+
+def test_ClaimConfigurationCheckEventExists(shared_page):
+    print("\nStarting test_ClaimConfigurationCheckEventExists")
+
+    test_data_event_name = "Medical Reimbursement"
+
+    claim_page = ClaimPage(shared_page)
+    urls_page = URLsPage(shared_page)
+
+    print("Will go to the Claim/Configuration page via URL")
+    urls_page.go_to_claim_configuration_events_page()
+    print("Accessed the claim configuration page via URL - will verify that the Events header is visible")
+    expect(claim_page.claim_configuration_events_header).to_be_visible(timeout=20000)
+    print(f"The Events header is visible - will check to see if a {test_data_event_name} exists")
+    try:
+        expect(claim_page.claim_configuration_events_medical_reimbursement_entry).to_be_visible(timeout=25000)
+        print(f"The {test_data_event_name} event name exists - will proceed ...")
+    except:
+        print(f"The {test_data_event_name} event name does NOT exist - will click on the Add button")
+        claim_page.click_claim_configuration_events_add_button()
+        print("Clicked on the Add button - will confirm that we're on the Add Event screen")
+        expect(claim_page.claim_configuration_add_event_header).to_be_visible(timeout=20000)
+        print("Verified that we're on the Add Event screen - will enter the Event name")
+        claim_page.click_claim_configuration_add_event_name_field()
+        claim_page.enter_claim_configuration_add_event_name_field_value(test_data_event_name)
+        print(f"Entered the event name ({test_data_event_name}), will now click on the Save button")
+        claim_page.click_claim_configuration_add_event_save_button()
+        print("Clicked on the Save button - will confirm that the save was successful")
+        expect(claim_page.claim_configuration_add_event_successful_message).to_be_visible(timeout=20000)
+        print(f"The {test_data_event_name} event was successfully created")
+    
+    print("\nEnded test_ClaimConfigurationCheckEventExists")
+
+##########################################################################################################
+# PRECONDITION - End
+# Check and Create if Necessary - (1) Employee for Claim Use Cases (2) Medical Reimbursement Event
+##########################################################################################################
 
 def test_ClaimConfigurationEventsEventCleanup(shared_page):
     print("\nStarting test_ClaimConfigurationEventsEventCleanup")
@@ -280,7 +318,7 @@ def test_ClaimConfigurationEventsExpenseTypeCleanup(shared_page):
     print("\nEnded test_ClaimConfigurationEventsExpenseTypeCleanup")
 
 ##########################################################################################################
-# PRECONDITION - End - Create Employee for test
+# PRECONDITION - End
 ##########################################################################################################
 
 def test_ClaimConfigurationEventsAddEvent(shared_page):
