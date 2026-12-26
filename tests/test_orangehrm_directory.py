@@ -32,6 +32,7 @@ from conftest import shared_page
 from pages.home_page import HomePage
 from pages.login_page import LoginPage
 from pages.admin_configuration_page import AdminConfigurationPage
+from pages.admin_organization_page import AdminOrganizationPage
 from pages.directory_page import DirectoryPage
 from pages.pim_page import PIMPage
 from pages.logout_page import LogoutPage
@@ -153,6 +154,61 @@ def test_CheckLocalizationSetup(shared_page):
 # PRECONDITION SETUP
 #
 
+
+
+
+
+def test_OrganizationLocationsCheckHQLocation(shared_page):
+    print("\nStarting test_OrganizationLocationsCheckHQLocation transaction")
+
+    test_data_location_name = "HQ - CA, USA"
+    test_data_location_city = "California"
+    test_data_location_state = "CA"
+    test_data_location_zip = "95112"
+    test_data_location_phone = "1-888-452-1508"
+
+    admin_organization_page = AdminOrganizationPage(shared_page)
+    urls_page = URLsPage(shared_page)
+
+    print("Will go to Admin -> Organization -> Locations via URL")
+    urls_page.go_to_admin_organization_locations_page()
+    print("Go to Admin -> Organization -> Locations via URL - will verify that the Locations header is visible")
+    expect(admin_organization_page.admin_organizations_locations_header).to_be_visible(timeout=20000)
+    print(f"Verified Locations heading is visible on the Locations page - will check to see if the {test_data_location_name} location exists")
+
+    try:
+        expect(admin_organization_page.admin_organizations_locations_hq_ca_usa_entry).to_be_visible(timeout=20000)
+        print(f"Verified that the {test_data_location_name} location is visible - will proceed with the rest of the script")
+    except:
+        print(f"Verified that the {test_data_location_name} location is NOT visible - will proceed to add it")
+        admin_organization_page.click_admin_organizations_locations_add_button()
+        print("Clicked on the Add button - will verify that the Add Location header is displayed")
+        expect(admin_organization_page.admin_organizations_locations_add_location_header).to_be_visible(timeout=20000)
+        print("Verified that the Add Location header is visible - will enter the Name value now")
+        admin_organization_page.click_admin_organizations_locations_add_location_name_field()
+        admin_organization_page.enter_admin_organizations_locations_add_location_name_value(test_data_location_name)
+        print(f"Entered the Location Name ({test_data_location_name}) - will now enter the City")
+        admin_organization_page.click_admin_organizations_locations_add_location_city_field()
+        admin_organization_page.enter_admin_organizations_locations_add_location_city_value(test_data_location_city)
+        print(f"Entered the City ({test_data_location_city}) - will now enter the State")
+        admin_organization_page.click_admin_organizations_locations_add_location_state_field()
+        admin_organization_page.enter_admin_organizations_locations_add_location_state_value(test_data_location_state)
+        print(f"Entered the State ({test_data_location_state}) - will now enter the Zip Code")
+        admin_organization_page.click_admin_organizations_locations_add_location_zip_field()
+        admin_organization_page.enter_admin_organizations_locations_add_location_zip_value(test_data_location_zip)
+        print(f"Entered the Zip Code ({test_data_location_zip}) - will now select the Country")
+        admin_organization_page.click_admin_organizations_locations_add_location_country_dropdown()
+        admin_organization_page.select_admin_organizations_locations_add_location_country_value()
+        print("Entered the the Country - will enter the Phone Number")
+        admin_organization_page.click_admin_organizations_locations_add_location_phone_field()
+        admin_organization_page.enter_admin_organizations_locations_add_location_phone_field(test_data_location_phone)
+        print(f"Entered the Phone Number ({test_data_location_phone}) - will now click on the Save button")
+        admin_organization_page.click_admin_organizations_locations_add_location_save_button()
+        print("Clicked on the Save button - will now confirm that the record was saved")
+        expect(admin_organization_page.admin_organizations_locations_successfully_saved_message).to_be_visible(timeout=20000)
+    print("Verified that the location was successfully saved message was displayed")
+    print("Ended test_OrganizationLocationsCheckHQLocation transaction")
+
 def test_PIMPageEmployeeListCreateEmployee(shared_page):
     print("\nStarting test_PIMPageEmployeeListCreateEmployee transaction")
 
@@ -226,7 +282,6 @@ def test_PIMPageEmployeeListCreateEmployee(shared_page):
         pim_page.select_pim_employee_edit_employee_location_value(test_data_job_location_name)
         print(f"Selected the Employee Location value ({test_data_job_location_name}) - will now select the Employment Status")
         pim_page.click_pim_employee_edit_employee_employment_status_dropdown()
-        #pim_page.select_pim_employee_edit_employee_employment_status_value()
         pim_page.select_pim_employee_edit_employee_employment_status_value(test_data_employment_status)
         print(f"Selected the Employment Status ({test_data_employment_status}) - will now click on the Save button")
         pim_page.click_pim_employee_edit_employee_save2_button()
