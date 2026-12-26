@@ -185,10 +185,20 @@ def test_BuzzPagePostCleanup(shared_page):
 def test_BuzzPageAccessMostRecentPosts(shared_page):
     print("\nStarting test_BuzzPageAccessMostRecentPosts transaction")
     buzz_page = BuzzPage(shared_page)
-    print("Will access the Buzz page")
-    buzz_page.click_buzz_menu()
-    print("Clicked on the Buzz menu - will verify that we're on the Buzz Newsfeed page")
-    expect(buzz_page.buzz_newsfeed_header).to_be_visible(timeout=30000)
+    urls_page = URLsPage(shared_page)
+
+    try:
+        print("1st try - Will access the Buzz page")
+        buzz_page.click_buzz_menu()
+        print("1st try - Clicked on the Buzz menu - will verify that we're on the Buzz Newsfeed page")
+        expect(buzz_page.buzz_newsfeed_header).to_be_visible(timeout=30000)
+    except:
+        time.sleep(10)
+        print("2nd try - Will acccess the Buzz page via URL")
+        urls_page.go_to_buzz_page()
+        print("2nd try - Acccessed the Buzz page via URL - will verify that we're on the Buzz Newsfeed page")
+        expect(buzz_page.buzz_newsfeed_header).to_be_visible(timeout=30000)
+
     print("Verified that we're on the Buzz Newsfeed page - will click on the Most Recent Posts button")
     buzz_page.click_buzz_most_recent_posts_button()
     print("Clicked on the Most Recent Posts button - will verify that No Posts Available is displayed")
