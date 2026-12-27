@@ -239,6 +239,27 @@ def test_QualificationsLicensesCleanup(shared_page):
         print("There was no record to delete/cleanup - OK to proceed")
     print("\nEnded test_QualificationsLicensesCleanup transaction")
 
+def test_QualificationsLanguageCleanup(shared_page):
+    print("\nStarting test_QualificationsLanguageCleanup transaction")
+    
+    test_data_qualification_language_name = "Turkish"
+    
+    admin_qualifications_page = AdminQualificationsPage(shared_page)
+    urls_page = URLsPage(shared_page)
+
+    try:
+        print("Will go to the Admin -> Qualifications -> Languages page via URL")
+        urls_page.go_to_admin_qualifications_languages_page()
+        print("Accessed the Languages page via URL - will verify that the Languages header is displayed")
+        expect(admin_qualifications_page.qualifications_languages_header).to_be_visible(timeout=30000)
+        print(f"Verified Languages heading is visible on the Languages page - will proceed with deleting the {test_data_qualification_language_name} entry")
+        admin_qualifications_page.delete_qualifications_by_language_name(test_data_qualification_language_name)
+        print(f"Deleted the {test_data_qualification_language_name} entry - will verify that the action was successfully performed")
+        expect(admin_qualifications_page.qualifications_languages_languages_successfully_deleted_message).to_be_visible(timeout=25000)
+    except:
+        print("There was no record to delete/cleanup - OK to proceed")
+    print("Ended test_QualificationsLanguageCleanup transaction")
+
 ############################################################################################
 # END: Cleanup code
 ############################################################################################
@@ -460,6 +481,54 @@ def test_QualificationsLanguages(shared_page):
     expect(admin_qualifications_page.qualifications_languages_header).to_be_visible(timeout=30000)
     print("Verified Languages heading is visible on the Languages page")
     print("Ended test_QualificationsLanguages transaction")
+
+def test_QualificationsLanguagesAddLanguage(shared_page):
+    print("\nStarting test_QualificationsLanguagesAddLanguage transaction")
+    admin_qualifications_page = AdminQualificationsPage(shared_page)
+
+    test_data_qualification_language_name = "Turkish"
+
+    print("Will click on Admin menu")
+    admin_qualifications_page.click_admin_menu()
+    print("Clicked on Admin menu - will click on Qualifications submenu")
+    admin_qualifications_page.click_qualifications_submenu()
+    print("Clicked on Qualifications submenu - will click on Languages submenu")
+    admin_qualifications_page.click_languages_submenu()
+    print("Clicked on Languages submenu - will verify that the Languages header is displayed")
+    expect(admin_qualifications_page.qualifications_languages_header).to_be_visible(timeout=30000)
+    print("Verified Languages heading is visible on the Languages page - will click on the Add button")
+    admin_qualifications_page.click_qualifications_languages_add_button()
+    print("Clicked on the Add button - will verify that we're on the Add Languages page")
+    expect(admin_qualifications_page.qualifications_languages_add_language_header).to_be_visible(timeout=25000)
+    print("Verified that we're on the Add Language page - will click on the Language field")
+    admin_qualifications_page.click_qualifications_languages_add_language_name_field()
+    print(f"Clicked on the Language field - will enter the Language Name ({test_data_qualification_language_name})")
+    admin_qualifications_page.enter_qualifications_languages_add_language_name_value(test_data_qualification_language_name)
+    print(f"Entered the {test_data_qualification_language_name} language - will click on the Save button")
+    admin_qualifications_page.click_qualifications_languages_add_language_save_button()
+    print("Clicked on the Save button - will verify that the action was successfully performed")
+    expect(admin_qualifications_page.qualifications_languages_languages_successfully_added_message).to_be_visible(timeout=25000)
+    print("Ended test_QualificationsLanguagesAddLanguage transaction")
+
+def test_QualificationsLanguagesDeleteLanguage(shared_page):
+    print("\nStarting test_QualificationsLanguagesDeleteLanguage transaction")
+    admin_qualifications_page = AdminQualificationsPage(shared_page)
+
+    test_data_qualification_language_name = "Turkish"
+
+    print("Will click on Admin menu")
+    admin_qualifications_page.click_admin_menu()
+    print("Clicked on Admin menu - will click on Qualifications submenu")
+    admin_qualifications_page.click_qualifications_submenu()
+    print("Clicked on Qualifications submenu - will click on Languages submenu")
+    admin_qualifications_page.click_languages_submenu()
+    print("Clicked on Languages submenu - will verify that the Languages header is displayed")
+    expect(admin_qualifications_page.qualifications_languages_header).to_be_visible(timeout=30000)
+    print(f"Verified Languages heading is visible on the Languages page - will proceed with deleting the {test_data_qualification_language_name} entry")
+    admin_qualifications_page.delete_qualifications_by_language_name(test_data_qualification_language_name)
+    print(f"Deleted the {test_data_qualification_language_name} entry - will verify that the action was successfully performed")
+    expect(admin_qualifications_page.qualifications_languages_languages_successfully_deleted_message).to_be_visible(timeout=25000)
+    print("Ended test_QualificationsLanguagesDeleteLanguage transaction")
 
 def test_QualificationsMemberships(shared_page):
     print("\nStarting test_QualificationsMemberships transaction")

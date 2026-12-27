@@ -50,6 +50,12 @@ class AdminQualificationsPage:
 
         # Languages
         self.qualifications_languages_header = page.locator("xpath=//h6[contains(.,'Languages')]")
+        self.qualifications_languages_add_button = page.locator("xpath=//button[@type='button'][contains(.,'Add')]")
+        self.qualifications_languages_add_language_header = page.locator("xpath=//h6[contains(.,'Add Language')]")
+        self.qualifications_languages_add_language_name_field = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div/form/div[1]/div/div[2]/input")
+        self.qualifications_languages_add_language_save_button = page.locator("xpath=//button[contains(.,'Save')]")
+        self.qualifications_languages_languages_successfully_added_message = page.locator("xpath=//p[contains(.,'Successfully Saved')]")
+        self.qualifications_languages_languages_successfully_deleted_message = page.locator("xpath=//p[contains(.,'Successfully Deleted')]")
 
         # Memberships
         self.qualifications_memberships_header = page.locator("xpath=//h6[contains(.,'Memberships')]")
@@ -149,3 +155,21 @@ class AdminQualificationsPage:
     def click_memberships_submenu(self):
         self.memberships_submenu.click()
         self.page.wait_for_load_state("networkidle")
+
+    # Languages
+    def click_qualifications_languages_add_button(self):
+        self.qualifications_languages_add_button.click()
+
+    def click_qualifications_languages_add_language_name_field(self):
+        self.qualifications_languages_add_language_name_field.click()
+
+    def enter_qualifications_languages_add_language_name_value(self, language_name):
+        self.qualifications_languages_add_language_name_field.fill(language_name)
+
+    def click_qualifications_languages_add_language_save_button(self):
+        self.qualifications_languages_add_language_save_button.click()
+
+    def delete_qualifications_by_language_name(self, language_name):
+        row = self.page.locator(f"xpath=//h6[text()='Languages']/following::div[@class='orangehrm-container'][1]//div[@role='row'][.//*[text()='{language_name}']]")
+        row.locator("button i.bi-trash").click()
+        self.page.get_by_role("button", name="Yes, Delete").click()
