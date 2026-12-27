@@ -49,6 +49,9 @@ class URLsPage:
 
     def go_to_admin_qualifications_memberships_page(self):
         self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/membership", timeout=35000)
+
+    def go_to_admin_qualifications_languages_page(self):
+        self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/admin/viewLanguages", timeout=35000)
     ##############################################################################################################
 
     # PIM

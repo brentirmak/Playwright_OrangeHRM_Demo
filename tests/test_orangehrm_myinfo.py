@@ -232,8 +232,39 @@ def test_CheckLocalizationSetup(shared_page):
 
 ##################################################################################################################
 # START PRECONDITION SETUP - Input Data Required
-# Need to have Spanish available as a language (To Be Added Later)
 # 
+
+def test_CheckQualificationsLanguagesPrequisite(shared_page):
+    print("\nStarting test_CheckQualificationsLanguagesPrequisite transaction")
+    admin_qualifications_page = AdminQualificationsPage(shared_page)
+    urls_page = URLsPage(shared_page)
+
+    test_data_qualification_language_name = "Spanish"
+
+    print("Will access the Admin->Qualifications->Languages page via URL")
+    urls_page.go_to_admin_qualifications_languages_page()
+    print("Accessed the Admin->Qualifications->Languages page via URL - will verify that the Languages header is visible")
+    expect(admin_qualifications_page.qualifications_languages_header).to_be_visible(timeout=30000)
+    print("The Languages header is visible")
+    try:
+        print(f"Will check to see if the {test_data_qualification_language_name} language entry is present")
+        expect(admin_qualifications_page.qualifications_languages_spanish_entry).to_be_visible(timeout=25000)
+        print(f"The {test_data_qualification_language_name} language entry is present - will proceed with the rest of the test")
+    except:
+        print("The Spanish entry is NOT present - will proceed with the creation of it")
+        admin_qualifications_page.click_qualifications_languages_add_button()
+        print("Clicked on the Add button - will verify that we're on the Add Languages page")
+        expect(admin_qualifications_page.qualifications_languages_add_language_header).to_be_visible(timeout=25000)
+        print("Verified that we're on the Add Language page - will click on the Language field")
+        admin_qualifications_page.click_qualifications_languages_add_language_name_field()
+        print(f"Clicked on the Language field - will enter the Language Name ({test_data_qualification_language_name})")
+        admin_qualifications_page.enter_qualifications_languages_add_language_name_value(test_data_qualification_language_name)
+        print(f"Entered the {test_data_qualification_language_name} language - will click on the Save button")
+        admin_qualifications_page.click_qualifications_languages_add_language_save_button()
+        print("Clicked on the Save button - will verify that the action was successfully performed")
+        expect(admin_qualifications_page.qualifications_languages_languages_successfully_added_message).to_be_visible(timeout=25000)
+    print("Ended test_CheckQualificationsLanguagesPrequisite transaction")
+
 def test_CheckSkillPrerequisite(shared_page):
     print("\nStarting test_CheckSkillPrerequisite transaction")
 

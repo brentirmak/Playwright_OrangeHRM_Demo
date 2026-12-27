@@ -50,6 +50,7 @@ class AdminQualificationsPage:
 
         # Languages
         self.qualifications_languages_header = page.locator("xpath=//h6[contains(.,'Languages')]")
+        self.qualifications_languages_spanish_entry = page.locator("xpath=//div[@class='oxd-table-cell oxd-padding-cell'][contains(.,'Spanish')]")
         self.qualifications_languages_add_button = page.locator("xpath=//button[@type='button'][contains(.,'Add')]")
         self.qualifications_languages_add_language_header = page.locator("xpath=//h6[contains(.,'Add Language')]")
         self.qualifications_languages_add_language_name_field = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div/form/div[1]/div/div[2]/input")
