@@ -247,6 +247,41 @@ def test_AdminConfigEmailLeaveAssignmentsSubscriberCleanup(shared_page):
         print("There was no record to delete - proceeding with the test")
     print("Ended test_AdminConfigEmailLeaveAssignmentsSubscriberCleanup transaction")
 
+def test_AdminConfigEmailLeaveCancellationsSubscriberCleanup(shared_page):
+    print("\nStarting test_AdminConfigEmailLeaveCancellationsSubscriberCleanup transaction")
+
+    test_data_subscriber_notification_type = "Leave Cancellations" 
+
+    admin_configuration_page = AdminConfigurationPage(shared_page)
+    print("Will click on admin option on the menu")
+    admin_configuration_page.click_admin_menu()
+    print("Clicked on admin option on the menu - will click on the configuration submenu")
+    admin_configuration_page.click_configuration_submenu()
+    print("Clicked on configuration submenu - will click on the Email Subscription submenu")
+    admin_configuration_page.click_email_subscription_submenu()
+    print("Clicked on email subscription submenu - will verify that the Email Subscriptions header is visible")
+    expect(admin_configuration_page.admin_configuration_email_subscriptions_header).to_be_visible(timeout=25000)
+    print(f"Verified that the Email Subscriptions header is visible - will click on the {test_data_subscriber_notification_type} icon")
+    admin_configuration_page.click_admin_configuration_email_subscriptions_notification_type(test_data_subscriber_notification_type)    
+    print(f"Clicked on the {test_data_subscriber_notification_type} icon - will verify that we're on the Subscribers: {test_data_subscriber_notification_type} page")
+    expect(admin_configuration_page.admin_configuration_email_subscriptions_leave_cancellations_header).to_be_visible(timeout=25000)
+    try:
+        print(f"Verified that we're on the Subscribers: {test_data_subscriber_notification_type} page - will verify that there's a record found")
+        expect(admin_configuration_page.admin_configuration_email_subscriptions_record_found_header.or_(admin_configuration_page.admin_configuration_email_subscriptions_multiple_records_found_header)).to_be_visible(timeout=25000)
+        print("Verified that there's a record (or records) found - will proceed with the (bulk) deletion")
+        admin_configuration_page.click_admin_configuration_email_subscriptions_delete_all_checkbox()
+        print("Checked the checkbox to delete all records - will click on the Delete Selected button")
+        admin_configuration_page.click_admin_configuration_email_subscriptions_delete_selected_button()
+        print("Clicked on the Delete Selected button - will verify that the confirmation window is displayed")
+        expect(admin_configuration_page.admin_configuration_email_subscriptions_delete_subscriber_confirmation_header).to_be_visible(timeout=25000)
+        print("Verified that the confirmation window is displayed - will click on the 'Yes, Delete' button")
+        admin_configuration_page.click_admin_configuration_email_subscriptions_delete_subscriber_delete_button()
+        print("Clicked on the Delete button - will verify that the successfully deleted toast message is displayed")
+        expect(admin_configuration_page.admin_configuration_email_subscriptions_delete_subscriber_successfully_deleted_message).to_be_visible(timeout=25000)
+    except:
+        print("There was no record to delete - proceeding with the test")
+    print("Ended test_AdminConfigEmailLeaveCancellationsSubscriberCleanup transaction")
+
 ##################################################################################################################
 # END PRECONDITION SETUP - No Input Data Required
 #
@@ -405,6 +440,75 @@ def test_AdminConfigEmailAddLeaveAssignmentsSubscriber(shared_page):
     expect(admin_configuration_page.admin_configuration_email_subscriptions_add_subscriber_successfully_saved_message).to_be_visible(timeout=25000)
     print("Verified that the successfully saved toast message is displayed")
     print("Ended test_AdminConfigEmailAddLeaveAssignmentsSubscriber transaction")
+
+def test_AdminConfigEmailAddLeaveCancellationsSubscriber(shared_page):
+    print("\nStarting test_AdminConfigEmailAddLeaveCancellationsSubscriber transaction")
+
+    test_data_subscriber_name = "Test2User2Test2"
+    test_data_subscriber_email = "test2@test2.com"
+    test_data_subscriber_notification_type = "Leave Cancellations"
+
+    admin_configuration_page = AdminConfigurationPage(shared_page)
+    print("Will click on admin option on the menu")
+    admin_configuration_page.click_admin_menu()
+    print("Clicked on admin option on the menu - will click on the Configuration submenu")
+    admin_configuration_page.click_configuration_submenu()
+    print("Clicked on configuration submenu - will click on the Email Subsciption submenu")
+    admin_configuration_page.click_email_subscription_submenu()
+    print("Clicked on email subscription submenu - will verify that the Email Subscriptions header is displayed")
+    expect(admin_configuration_page.admin_configuration_email_subscriptions_header).to_be_visible(timeout=25000)
+    print(f"Verified that the Email Subscriptions header is displayed - will click on the {test_data_subscriber_notification_type} icon")
+    admin_configuration_page.click_admin_configuration_email_subscriptions_notification_type(test_data_subscriber_notification_type)
+    print(f"Clicked on the {test_data_subscriber_notification_type} icon - will verify that we're on the Subscribers: {test_data_subscriber_notification_type} page")
+    expect(admin_configuration_page.admin_configuration_email_subscriptions_leave_cancellations_header).to_be_visible(timeout=25000)
+    print(f"We're on the Subscribers: {test_data_subscriber_notification_type} page - will click on the Add button")
+    admin_configuration_page.click_admin_configuration_email_subscriptions_add_subscriber_button()
+    print("Clicked on the Add button - will verify that we're on the Add Subscriber window/popup")
+    expect(admin_configuration_page.admin_configuration_email_subscriptions_add_subscriber_header).to_be_visible(timeout=25000)
+    print("Verified that we're on the Add Subscriber window/popup - will click on the Name field")
+    admin_configuration_page.click_admin_configuration_email_subscriptions_add_subscriber_name_field()
+    print("Clicked on the Name field - will enter the Name value")
+    admin_configuration_page.enter_admin_configuration_email_subscriptions_add_subscriber_name_field_value(test_data_subscriber_name)
+    print(f"Entered the Name value ({test_data_subscriber_name}) - will click on the Email field")
+    admin_configuration_page.click_admin_configuration_email_subscriptions_add_subscriber_email_field()
+    print("Clicked on the Email field - will enter the Email value")
+    admin_configuration_page.enter_admin_configuration_email_subscriptions_add_subscriber_email_field_value(test_data_subscriber_email)
+    print(f"Entered the Email value ({test_data_subscriber_email}) - will click on the Save button")
+    admin_configuration_page.click_admin_configuration_email_subscriptions_add_subscriber_save_button()
+    print("Clicked on the Save button - will verify that the successfully saved toast message is displayed")
+    expect(admin_configuration_page.admin_configuration_email_subscriptions_add_subscriber_successfully_saved_message).to_be_visible(timeout=25000)
+    print("Verified that the successfully saved toast message is displayed")
+    print("Ended test_AdminConfigEmailAddLeaveCancellationsSubscriber transaction")
+
+def test_AdminConfigEmailDeleteLeaveCancellationsSubscriber(shared_page):
+    print("\nStarting test_AdminConfigEmailDeleteLeaveCancellationsSubscriber transaction")
+
+    test_data_subscriber_notification_type = "Leave Cancellations"
+
+    admin_configuration_page = AdminConfigurationPage(shared_page)
+    print("Will click on admin option on the menu")
+    admin_configuration_page.click_admin_menu()
+    print("Clicked on admin option on the menu - will click on the Configuration submenu")
+    admin_configuration_page.click_configuration_submenu()
+    print("Clicked on configuration submenu - will click on the Email Subscription submenu")
+    admin_configuration_page.click_email_subscription_submenu()
+    print("Clicked on email subscription submenu - will verify that the Email Subscriptions header is visible")
+    expect(admin_configuration_page.admin_configuration_email_subscriptions_header).to_be_visible(timeout=25000)
+    print("Verified that the Email Subscriptions header is visible - will click on the Leave Applications icon")
+    admin_configuration_page.click_admin_configuration_email_subscriptions_notification_type(test_data_subscriber_notification_type)
+    print(f"Clicked on the {test_data_subscriber_notification_type} icon - will verify that we're on the Subscribers: {test_data_subscriber_notification_type} page")
+    expect(admin_configuration_page.admin_configuration_email_subscriptions_leave_cancellations_header).to_be_visible(timeout=25000)
+    print(f"Verified that we're on the Subscribers: {test_data_subscriber_notification_type} page - will verify that there's a record found")
+    expect(admin_configuration_page.admin_configuration_email_subscriptions_record_found_header).to_be_visible(timeout=25000)
+    print("Verified that there's a record found - will proceed with the deletion and click on the Delete Subscriber icon")
+    admin_configuration_page.click_admin_configuration_email_subscriptions_delete_subscriber_icon()
+    print("Clicked on the Delete Subscriber icon - will verify that the confirmation window is displayed")
+    expect(admin_configuration_page.admin_configuration_email_subscriptions_delete_subscriber_confirmation_header).to_be_visible(timeout=25000)
+    print("Verified that the confirmation window is displayed - will click on the 'Yes, Delete' button")
+    admin_configuration_page.click_admin_configuration_email_subscriptions_delete_subscriber_delete_button()
+    print("Clicked on the Delete button - will verify that the successfully deleted toast message is displayed")
+    expect(admin_configuration_page.admin_configuration_email_subscriptions_delete_subscriber_successfully_deleted_message).to_be_visible(timeout=25000)
+    print("Ended test_AdminConfigEmailDeleteLeaveCancellationsSubscriber transaction")
 
 def test_AdminConfigEmailDeleteLeaveAssignmentsSubscriber(shared_page):
     print("\nStarting test_AdminConfigEmailDeleteLeaveAssignmentsSubscriber transaction")
