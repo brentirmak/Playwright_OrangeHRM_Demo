@@ -72,6 +72,9 @@ class URLsPage:
     def go_to_myinfo_salary_page(self):
         self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewSalaryList/empNumber/7", timeout=35000)
 
+    def go_to_myinfo_qualifications_page(self):
+        self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewQualifications/empNumber/7", timeout=35000)
+    
     def go_to_myinfo_memberships_page(self):
         self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/pim/viewMemberships/empNumber/7", timeout=35000)
 
