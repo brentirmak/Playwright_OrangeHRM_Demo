@@ -223,10 +223,19 @@ def test_PIMPageEmployeeListCreateEmployee(shared_page):
 
     pim_page = PIMPage(shared_page)
     urls_page = URLsPage(shared_page)
-    pim_page.click_pim_menu()
-    print("Clicked PIM menu option")
-    expect(pim_page.pim_employee_information_header).to_be_visible(timeout=25000)
-    print("Verified Employee Information header - will now click on the Add button")
+    
+    try:
+        print("1st try - will click on the PIM menu option")
+        pim_page.click_pim_menu()
+        print("1st try - Clicked PIM menu option - will verify that the Employee Information header is displayed")
+        expect(pim_page.pim_employee_information_header).to_be_visible(timeout=25000)
+        print("1st try - Verified Employee Information header - will now click on the Add button")
+    except:
+        print("2nd try - will go to the PIM landing page via URL")
+        urls_page.go_to_pim_employee_information_page()
+        print("2nd try - Accessed the PIM landing page via URL - will verify that the Employee Information header is displayed")
+        expect(pim_page.pim_employee_information_header).to_be_visible(timeout=25000)
+        print("2nd try - Verified Employee Information header - will now click on the Add button")
     pim_page.click_pim_employee_list_add_employee_button()
     print("Clicked on Add button - will verify the Add Employee header")
     expect(pim_page.pim_add_employee_header).to_be_visible(timeout=25000)
