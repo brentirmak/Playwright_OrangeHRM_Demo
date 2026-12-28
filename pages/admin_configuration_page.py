@@ -33,6 +33,7 @@ class AdminConfigurationPage:
         self.admin_configuration_email_subscriptions_leave_approvals_header = page.locator("xpath=//h6[contains(.,'Subscribers: Leave Approvals')]")
         self.admin_configuration_email_subscriptions_leave_assignments_header = page.locator("xpath=//h6[contains(.,'Subscribers: Leave Assignments')]")
         self.admin_configuration_email_subscriptions_leave_cancellations_header = page.locator("xpath=//h6[contains(.,'Subscribers: Leave Cancellations')]")
+        self.admin_configuration_email_subscriptions_leave_rejections_header = page.locator("xpath=//h6[contains(.,'Subscribers: Leave Rejections')]")
         self.admin_configuration_email_subscriptions_add_subscriber_button = page.locator("xpath=//button[contains(.,'Add')]")
         self.admin_configuration_email_subscriptions_add_subscriber_header = page.locator("xpath=//p[contains(.,'Add Subscriber')]")
         self.admin_configuration_email_subscriptions_add_subscriber_name_field = page.locator("xpath=/html/body/div[1]/div[1]/div[2]/div[2]/div/div[2]/div/div/div/form/div[1]/div/div[2]/input")
