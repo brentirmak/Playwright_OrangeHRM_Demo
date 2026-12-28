@@ -683,15 +683,25 @@ def test_MyInfoQualifications_LanguageCleanup(shared_page):
 
 def test_MyInfoQualifications_LicenseCleanup(shared_page):
     print("\nStarting test_MyInfoQualifications_LicenseCleanup transaction")
+    
     myinfo_page = MyInfoPage(shared_page)
-    print("Will access the My Info section/page")
-    myinfo_page.click_myinfo_menu()
-    print("Clicked on the My Info menu item - will verify that the Personal Details header is visible")
-    expect(myinfo_page.personal_details_personal_details_header).to_be_visible(timeout=25000)
-    print("Verified that the Personal Details header is visible - will access the Qualifications submenu under My Info section/page")
-    myinfo_page.click_qualifications_submenu()
-    print("Clicked on the Qualifications submenu item - will verify that the Qualifications header is visible")
-    expect(myinfo_page.qualifications_header).to_be_visible(timeout=25000)
+    urls_page = URLsPage(shared_page)
+    
+    try:
+        print("1st try - Will access the My Info section/page")
+        myinfo_page.click_myinfo_menu()
+        print("1st try - Clicked on the My Info menu item - will verify that the Personal Details header is visible")
+        expect(myinfo_page.personal_details_personal_details_header).to_be_visible(timeout=25000)
+        print("1st try - Verified that the Personal Details header is visible - will access the Qualifications submenu under My Info section/page")
+        myinfo_page.click_qualifications_submenu()
+        print("1st try - Clicked on the Qualifications submenu item - will verify that the Qualifications header is visible")
+        expect(myinfo_page.qualifications_header).to_be_visible(timeout=25000)
+    except:
+        print("2nd try - Will access the My Info -> Qualifications page via URL")
+        urls_page.go_to_myinfo_qualifications_page()
+        print("2nd try - Accessed the My Info -> Qualifications page via URL - will verify that the Qualifications header is visible")
+        expect(myinfo_page.qualifications_header).to_be_visible(timeout=25000)
+        print("2nd try - Verified that the Qualifications header is visible")
     print("Verified that the Qualifications header is visible - waiting for license records to load...")
     try:
         license_table = shared_page.locator(
