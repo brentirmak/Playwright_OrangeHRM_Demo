@@ -1,5 +1,5 @@
 '''
-(12/28) - 28 Tests
+(12/28) - 29 Tests
 
 1 - HomePage
 2 - LoginPage
@@ -55,7 +55,8 @@
 25 - AdminConfigurationSocialMediaAuthentication
 26 - AdminConfigurationRegisterOAuthClient
 27 - AdminConfigurationLDAPConfiguration
-28 - Logout
+28 - AdminConfigurationWorkspaceNotificationConfiguration
+29 - Logout
 
 '''
 from playwright.sync_api import Page, expect
@@ -824,6 +825,20 @@ def test_AdminConfigurationLDAPConfiguration(shared_page):
     expect(admin_configuration_page.admin_configuration_ldap_configuration_header).to_be_visible(timeout=25000)
     print("Verified LDAP Configuration heading is visible on the admin page")
     print("Ended test_AdminConfigurationLDAPConfiguration transaction")
+
+def test_AdminConfigurationWorkspaceNotificationConfiguration(shared_page):
+    print("\nStarting test_AdminConfigurationWorkspaceNotificationConfiguration transaction")
+    admin_configuration_page = AdminConfigurationPage(shared_page)
+    print("Will click on admin option on the menu")
+    admin_configuration_page.click_admin_menu()
+    print("Clicked on admin option on the menu - will click on the Configuration submenu")
+    admin_configuration_page.click_configuration_submenu()
+    print("Clicked on configuration submenu - will click on the Ldap Configuration submenu")
+    admin_configuration_page.click_admin_configuration_workspace_notification_configuration_submenu()
+    print("Clicked on the workspace notification configuration submenu - will verify that the Workspace Notification Configruation header is displayed")
+    expect(admin_configuration_page.admin_configuration_workspace_notification_configuration_header).to_be_visible(timeout=25000)
+    print("Verified Workspace Notification heading is visible")
+    print("Ended test_AdminConfigurationWorkspaceNotificationConfiguration transaction")
 
 def test_Logout(shared_page):
     print("\nStarting test_Logout transaction")

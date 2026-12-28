@@ -22,6 +22,7 @@ class AdminConfigurationPage:
         self.social_media_authentication_submenu = page.get_by_role("menuitem", name="Social Media Authentication")
         self.register_oauth_client_submenu = page.get_by_role("menuitem", name="Register OAuth Client")
         self.ldap_configuration_submenu = page.get_by_role("menuitem", name="LDAP Configuration")
+        self.admin_configuration_workspace_notification_configuration_submenu = page.locator("xpath=//a[contains(.,'Workspace Notification Configuration')]")
 
         # Configuration - Email Subscriptions
         self.admin_configuration_email_subscriptions_leave_applications_subscriber_icon = page.locator("xpath=(//i[@class='oxd-icon bi-person-plus-fill'])[1]")
@@ -101,6 +102,9 @@ class AdminConfigurationPage:
         # Configuration - LDAP Configuration
         self.admin_configuration_ldap_configuration_header = page.locator("xpath=//h6[contains(.,'LDAP Configuration')]")
 
+        # Configuration - Workspace Notification Configuration
+        self.admin_configuration_workspace_notification_configuration_header = page.locator("xpath=//h6[contains(.,'Workspace Notification Configuration')]")
+        
         self.admin_configuration_localization_save_button = page.locator("xpath=//button[@type='submit']")
     #####################################################################################################################
     # Admin page/section methods
@@ -150,6 +154,9 @@ class AdminConfigurationPage:
         self.ldap_configuration_submenu.click()
         self.page.wait_for_load_state("networkidle")    
 
+    def click_admin_configuration_workspace_notification_configuration_submenu(self):
+        self.admin_configuration_workspace_notification_configuration_submenu.click()
+        
     #
     # Admin/Configuration - Email Subscriptions
     #
