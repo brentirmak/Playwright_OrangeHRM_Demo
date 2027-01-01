@@ -45,7 +45,7 @@ class MyInfoPage:
         self.contact_details_country_dropdown_menu = page.get_by_text("-- Select --")
         self.contact_details_country_dropdown_US_value = page.get_by_role("option", name="United States", exact=True)
         self.contact_details_work_email_field = page.locator("div:nth-child(9) > .oxd-grid-3 > div > .oxd-input-group > div:nth-child(2) > .oxd-input").first
-        self.contact_details_save_button = page.get_by_role("button", name="Save")
+        self.contact_details_save_button = page.get_by_role("button", name="Save").first
 
         # Emergency Contacts
         self.emergency_contacts_header = page.locator("xpath=//h6[@class='oxd-text oxd-text--h6 orangehrm-main-title'][contains(.,'Assigned Emergency Contacts')]")
