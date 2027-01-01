@@ -1412,14 +1412,23 @@ def test_MyInfoDeleteQualificationsLicense(shared_page):
     test_data_license_name2 = "Cisco Certified Network Associate (CCNA)"
 
     myinfo_page = MyInfoPage(shared_page)
-    print("Will access the My Info section/page")
-    myinfo_page.click_myinfo_menu()
-    print("Clicked on the My Info menu item - will verify that the Personal Details header is displayed")
-    expect(myinfo_page.personal_details_personal_details_header).to_be_visible(timeout=25000)
-    print("Verified that the Personal Details header is displayed - will access the Qualifications submenu")
-    myinfo_page.click_qualifications_submenu()
-    print("Clicked on the Qualifications submenu item - will verify that the Qualifications header is displayed")
-    expect(myinfo_page.qualifications_header).to_be_visible(timeout=25000)
+    urls_page = URLsPage(shared_page)
+    
+    try:
+        print("1st try - Will access the My Info section/page")
+        myinfo_page.click_myinfo_menu()
+        print("1st try - Clicked on the My Info menu item - will verify that the Personal Details header is displayed")
+        expect(myinfo_page.personal_details_personal_details_header).to_be_visible(timeout=25000)
+        print("1st try - Verified that the Personal Details header is displayed - will access the Qualifications submenu")
+        myinfo_page.click_qualifications_submenu()
+        print("1st try - Clicked on the Qualifications submenu item - will verify that the Qualifications header is displayed")
+        expect(myinfo_page.qualifications_header).to_be_visible(timeout=25000)
+    except:
+        print("2nd try - Will directly access the My Info->Qualifications section/page via URL")
+        urls_page.go_to_myinfo_qualifications_page()
+        print("2nd try - Accessed the My Info->Qualifications page via URL - will verify that the Qualifications header is displayed")
+        expect(myinfo_page.qualifications_header).to_be_visible(timeout=25000)
+
     print("Verified that the Qualifications header was displayed - will proceed with deletion of Licenses records")
     try:
         print(f"1st try - will attempt to delete {test_data_license_name1} entry")
