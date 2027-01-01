@@ -158,6 +158,41 @@ def test_CheckLocalizationSetup(shared_page):
 ##################################################################################################################
 # END PRECONDITION SETUP - No Input Data Required
 #
+
+def test_CheckProjectInfoPrerequisite(shared_page):
+    print("\nStarting test_CheckProjectInfoPrerequisite transaction")
+
+    test_data_customer_name = "ACME Ltd"
+    test_data_customer_description = "ACME Ltd"
+
+    time_page = TimePage(shared_page)
+    urls_page = URLsPage(shared_page)
+
+    urls_page.go_to_time_project_info_customers_page()
+    print("Accessed the Time->Project Info->Customers page via URL - will verify that the Customers header is visible")
+    expect(time_page.time_project_info_customers_header).to_be_visible(timeout=25000)
+    print("Verified that the Customers heading was displayed - will check to see if the ACME customer exists")
+    try:
+        expect(time_page.time_project_info_customers_ACME_customer).to_be_visible(timeout=2500)
+        print("ACME customer exists - no further action is needed")
+    except AssertionError:
+        print("The ACME customer does NOT exist - will proceed to create the entry")
+        time_page.click_time_project_info_customers_add_button()
+        print("Clicked on the Add button - will verify that we're on the Add Customer page")
+        expect(time_page.time_project_info_customers_add_customer_header).to_be_visible(timeout=25000)
+        print("Verified that the Add Customer header is visible - will enter Customer Name")
+        time_page.click_time_project_info_customers_add_customer_name_field()
+        time_page.enter_time_project_info_customers_add_customer_name_value(test_data_customer_name)
+        print(f"Entered Customer Name ({test_data_customer_name}) - will enter the Customer Description")
+        time_page.click_time_project_info_customers_add_customer_description_field()
+        time_page.enter_time_project_info_customers_add_customer_description_value(test_data_customer_description)
+        print(f"Entered Customer Description ({test_data_customer_description}) - will now click on the Save button")
+        time_page.click_time_project_info_customers_add_customer_save_button()
+        print("Clicked on the Save button - will verify that the Successfully saved message is displayed")
+        expect(time_page.time_project_info_customers_add_customer_successfully_saved_message).to_be_visible(timeout=25000)
+        print("Customer was successfully created")    
+    print("\nEnded test_CheckProjectInfoPrerequisite transaction")
+
 def test_AccessProjectInfoCustomerCleanup(shared_page):
     print("\nStarting test_AccessProjectInfoCustomerCleanup transaction")
 
