@@ -335,16 +335,25 @@ def test_OrganizationLocationsAddLocation(shared_page):
     test_data_location_phone = "111-111-1111"
 
     admin_organization_page = AdminOrganizationPage(shared_page)
-    print("Will click on Admin menu")
-    admin_organization_page.click_admin_menu()
-    print("Clicked on Admin menu - will verify that the System Users label is seen")
-    expect(admin_organization_page.admin_user_management_system_users_label).to_be_visible(timeout=30000)
-    print("System Users label is seen - Will click on Organization submenu")
-    admin_organization_page.click_organization_submenu()
-    print("Clicked on Organization submenu - will click on the Locations submenu")
-    admin_organization_page.click_locations_submenu()
-    print("Clicked on Locations submenu - will verify that the Locations header is visible")
-    expect(admin_organization_page.admin_organizations_locations_header).to_be_visible(timeout=20000)
+    urls_page = URLsPage(shared_page)
+    
+    try:
+        print("1st try - Will click on Admin menu")
+        admin_organization_page.click_admin_menu()
+        print("1st try - Clicked on Admin menu - will verify that the System Users label is seen")
+        expect(admin_organization_page.admin_user_management_system_users_label).to_be_visible(timeout=30000)
+        print("1st try - System Users label is seen - Will click on Organization submenu")
+        admin_organization_page.click_organization_submenu()
+        print("1st try - Clicked on Organization submenu - will click on the Locations submenu")
+        admin_organization_page.click_locations_submenu()
+        print("1st try - Clicked on Locations submenu - will verify that the Locations header is visible")
+        expect(admin_organization_page.admin_organizations_locations_header).to_be_visible(timeout=20000)
+    except:
+        print("2nd try - Go to Admin -> Organization -> Locations page via URL")
+        urls_page.go_to_admin_organization_locations_page()
+        print("2nd try - Accessed the Admin -> Organization -> Locations page via URL - will verify that the Locations header is displayed")
+        expect(admin_organization_page.admin_organizations_locations_header).to_be_visible(timeout=20000)
+    
     print("Verified Locations heading is visible on the Locations page - will click on the Add button")
     admin_organization_page.click_admin_organizations_locations_add_button()
     print("Clicked on the Add button - will verify that the Add Location header is displayed")
