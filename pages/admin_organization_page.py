@@ -36,7 +36,7 @@ class AdminOrganizationPage:
 
         # Location identifiers
         self.admin_organizations_locations_header = page.locator("xpath=//h5[contains(.,'Locations')]")
-        self.admin_organizations_locations_hq_ca_usa_entry = page.locator("xpath=//div[@class='oxd-table-cell oxd-padding-cell'][contains(.,'HQ - CA, USA')]")
+        self.admin_organizations_locations_hq_ca_usa_entry = page.locator("xpath=//div[@class='oxd-table-cell oxd-padding-cell'][contains(.,'HQ - CA, USA')]").first
 
         # Search Location identifiers
         self.admin_organization_locations_country_dropdown = page.locator("xpath=//i[@class='oxd-icon bi-caret-down-fill oxd-select-text--arrow']")
