@@ -75,6 +75,7 @@ class TimePage:
         #####################################################################################################################
         # Customers
         self.time_project_info_customers_header = page.locator("xpath=//h6[contains(.,'Customers')]")
+        self.time_project_info_customers_ACME_customer = page.locator("xpath=//div[@class='oxd-table-cell oxd-padding-cell'][contains(.,'ACME Ltd')]")
         self.time_project_info_customers_records_found = page.locator("xpath=//span[contains(.,'Record Found')] | //span[contains(.,'Records Found')]")
         self.time_project_info_customers_add_button = page.locator("xpath=//button[@type='button'][contains(.,'Add')]")
         self.time_project_info_customers_add_customer_header = page.locator("xpath=//h6[contains(.,'Add Customer')]")
