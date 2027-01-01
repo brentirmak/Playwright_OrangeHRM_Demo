@@ -85,6 +85,9 @@ class URLsPage:
     # Time
     def go_to_time_employee_timesheet_page(self):
         self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/time/viewEmployeeTimesheet", timeout=35000)
+
+    def go_to_time_project_info_customers_page(self):
+        self.page.goto("https://opensource-demo.orangehrmlive.com/web/index.php/time/viewCustomers", timeout=35000)
     ##############################################################################################################
     # Claim
     def go_to_claim_configuration_events_page(self):
